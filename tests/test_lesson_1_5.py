@@ -124,6 +124,13 @@ class Cases(unittest.TestCase):
                     f'"午餐{FW}120元" -> "午餐",120\n" 早餐 65元 " -> "早餐", 65\n"飲料 50" -> "飲料", 50\n')
         self.assertTrue(all(r.ok for r in out.results), [(r.id, r.detail) for r in out.results])
 
+    def test_single_quotes_work_like_double_quotes(self):
+        """影片第①圈（v15）教了單引號、雙引號都可以：案例表用單引號寫，check 一樣認得（補充.md 第 4 節）。"""
+        out = cases(TEACHER.replace('"', "'"))
+        self.assertTrue(all(r.ok for r in out.results), [(r.id, r.detail) for r in out.results])
+        out = cases(BEAR6.replace('"午餐 120元" -> "午餐", 120', "'午餐 120元' -> \"午餐\", 120"))   # 左右用不一樣的引號也可以（每一邊前後一樣就好）
+        self.assertTrue(part(out, "count").ok and part(out, "wheat").ok, part(out, "count").detail)
+
     def test_beginner_mistakes_get_plain_messages(self):
         for text, want in (('"午餐 120元" "午餐", 120\n', "少了箭頭"),
                            ('午餐 120元 -> "午餐", 120\n', "前後要加引號"),

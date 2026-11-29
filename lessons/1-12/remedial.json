@@ -91,7 +91,7 @@
      "lesson": "1-10",
      "title": "while 迴圈",
      "time": "3:15",
-     "chapter": "第①圈 記到打 q 為止、果凍兔停不下來（Control C）"
+     "chapter": "第①圈 記到打 q 為止、果凍兔的版本"
     },
     {
      "lesson": "1-6",
@@ -136,7 +136,7 @@
      "lesson": "1-7",
      "title": "讀懂錯誤訊息：Traceback 從最下面看",
      "time": "3:42",
-     "chapter": "第①圈 跑到才當掉的錯、錯在別的地方"
+     "chapter": "第①圈 另外四種錯、錯在別的地方"
     }
    ],
    "practice": "p_name.py",
@@ -168,7 +168,7 @@
      "lesson": "1-10",
      "title": "while 迴圈",
      "time": "3:15",
-     "chapter": "第①圈 記到打 q 為止、果凍兔停不下來（Control C）"
+     "chapter": "第①圈 記到打 q 為止、果凍兔的版本"
     }
    ],
    "practice": "p_loop.py",

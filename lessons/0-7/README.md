@@ -97,7 +97,7 @@ Already up to date.
 | `Make sure you configure your "user.name" and "user.email" in git.` | git 不知道你是誰 | 照第 3 節打那兩行 `git config --global`，再按一次 Commit |
 | `Author identity unknown` `*** Please tell me who you are.` | 同上（終端機的版本） | 同上 |
 | 帳本現在有 1 個存檔點，這一關要至少 2 個 | 還差一個存檔點 | 寫好作答檔、存檔，在原始碼控制寫說明、按 Commit |
-| lessons/0-7/quiz.txt 改過之後還沒按存檔點 | 作答檔存了（⌘S）但還沒按 Commit | 到原始碼控制按 Commit |
+| lessons/0-7/quiz.txt 改過之後還沒按存檔點 | 作答檔存了（⌘S）但還沒按 Commit；之前的存檔點存的是改之前的樣子 | 到原始碼控制按 Commit |
 | `fatal: destination path 'plusform-course' already exists and is not an empty directory.` | `~/code` 裡已經有 `plusform-course`（舊的 ZIP 版還沒改名） | 先打 `mv plusform-course plusform-course-old`，再 clone |
 | `fatal: not a git repository` | 在 ZIP 版的課程資料夾裡打 `git pull` | 換成 `git clone` 下載的版本（第 3 節） |
 

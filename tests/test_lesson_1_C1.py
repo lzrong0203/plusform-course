@@ -207,7 +207,7 @@ class Flow(unittest.TestCase):
         self.assertIn("你猜 9 題，實際過了 7 題：高估了 2 題", out)
         self.assertIn("（開始前你猜 8 題，做完猜 9 題，實際 7 題。）", out)
         self.assertIn("這次沒過。矯正包在帳本的 lessons/1-C1/矯正包.md：", out)
-        self.assertIn("  追蹤第 2 題 → 1-1 影片 1:48 起", out)
+        self.assertIn("  追蹤第 2 題 → 1-1 影片 1:45 起", out)
         self.assertIn("  修好：印出來的不一樣 → 1-4 影片 1:46 起", out)
         self.assertIn("  手寫：金額換了就不對 → 1-4 影片 3:53 起", out)
         self.assertIn("練完，明天以後考卷 B：uv run check.py start 1-C1B", out)

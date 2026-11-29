@@ -7,7 +7,7 @@
     {
      "lesson": "1-1",
      "title": "print、註解、程式一行一行跑",
-     "time": "1:48",
+     "time": "1:45",
      "chapter": "第①圈 子目標範例、先猜再跑：print、sep、end、註解"
     }
    ],
@@ -65,7 +65,7 @@
     {
      "lesson": "1-1",
      "title": "print、註解、程式一行一行跑",
-     "time": "4:47",
+     "time": "4:45",
      "chapter": "第①圈（下）自己寫收據抬頭、少一個引號的 SyntaxError"
     }
    ],
@@ -92,7 +92,7 @@
      "lesson": "1-3",
      "title": "資料型別：int、float、str、bool、None",
      "time": "3:37",
-     "chapter": "第①圈 讀 TypeError、帳本的一筆帳"
+     "chapter": "第①圈 午餐加飲料會印出什麼、帳本的一筆帳"
     }
    ],
    "practice": "p_type_error.py",

@@ -2808,7 +2808,9 @@ class GitCheck(Check):
             p = procs.run([git, "status", "--porcelain", "--", rel], cwd=ledger, env=env, timeout=30)
             if p.returncode == 0 and p.stdout.strip():
                 # 一行寫得完（終端機 70 欄、Git Bash 80 欄不折行；0-C 影片錄到這一行）
-                r.detail = f"{rel} 改過之後還沒按存檔點。到原始碼控制面板按存檔點（commit）。"
+                # 第二行（2026-11-30 0-7 學生留言：「前面有存其他的存檔點了」還是卡住）：講清楚舊存檔點存的是改之前的樣子
+                r.detail = (f"{rel} 改過之後還沒按存檔點。到原始碼控制面板按存檔點（commit）。\n"
+                            "  之前的存檔點存的是改之前的樣子，改完要再按一次。")
                 return
         r.ok = True
         r.note = self.spec.get("ok_note") or f"帳本有 {count} 個存檔點"
