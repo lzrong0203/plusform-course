@@ -1008,6 +1008,10 @@ def build(cfg: dict, write: bool = True, only: list = None) -> None:
     (DIST / "assets").mkdir(exist_ok=True)
     for name in MASCOTS:
         shutil.copyfile(SITE / "assets" / f"{name}.webp", DIST / "assets" / f"{name}.webp")
+    # site/root/ 裡的檔原樣放到網站根目錄（Google Search Console 的驗證檔 google*.html；驗證後也不能刪）
+    for f in sorted((SITE / "root").glob("*")) if (SITE / "root").is_dir() else []:
+        if f.is_file():
+            shutil.copyfile(f, DIST / f.name)
     print(f"完成：site/dist/（首頁＋{len(pages)} 個課頁：{'、'.join(pages) or '無'}）")
 
 
