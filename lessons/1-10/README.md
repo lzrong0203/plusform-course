@@ -1,5 +1,7 @@
 # 1-10　while 迴圈
 
+> 影片：https://youtu.be/nLF7v9wNsPQ｜網頁版：https://lzrong0203.github.io/plusform-course/1-10/
+
 這課大約 45 分鐘。三圈比例 70／20／10。Windows 同學：指令在 Git Bash 照打，⌘ 換成 Ctrl（安裝見 0-W）；程式停不下來的時候，一樣按 Ctrl+C。
 要會的：`input()` 和 `int()`（1-6）、比較 `<`、`<=`、`!=`（1-8）、`if`（1-9）。
 
@@ -46,7 +48,7 @@ git pull
 uv run check.py start 1-10
 ```
 
-它會把起點檔複製到你的帳本 `lessons/1-10/`：`loops.txt`、`record.py`、`max10.py`、`lead_quiz.txt`、`lead.md`、`inputs.txt`、`expected.txt`。
+它會把起點檔複製到你的帳本 `lessons/1-10/`：`loops.txt`、`record.py`、`max10.py`、`lead_quiz.txt`、`lead.md`、`inputs.txt`、`expected.txt`，還有影片第①圈果凍兔的 `rabbit.py`（不用交，想跟著影片練 Control C，可以直接 `uv run lessons/1-10/rabbit.py`）。
 
 用 VS Code 打開帳本，寫完存檔，在 VS Code 下面的終端機（帳本資料夾）自己跑跑看：
 

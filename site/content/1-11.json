@@ -1,0 +1,124 @@
+{
+  "_說明": "1-11 課頁的文字（手寫），照 content/1-6.json、1-7.json 的範本與 DESIGN.md「課頁導流原則」寫。影片 ID、章節、作業、依據由 build.py 從 videos.json（sync 產生）與說明欄、README 帶入；影片公開前 site.json 已經列了這課也沒關係，產生網站時會先跳過，check 用製作稿的說明欄暫代。思考站的程式照 course/production/1-11/script.json 的 trace 卡。quiz 的 t＝題目畫面第一次出現那句的開始秒數取整數減 1（c111 時間軸 s028 177.81、s047 277.00、s063 361.10、s095 585.94（家教在網頁上出第 3 題）、s122 761.50（熊的 facts.txt））。這課沒放範例程式：五題思考站已經有程式。",
+  "updated": "2026-12-02",
+  "seo_title": "Python for 迴圈教學：range(1, 8) 會數到 8 嗎？range、enumerate、兩層迴圈",
+  "title_suffix": "｜Python 零基礎課 1-11",
+  "h1": "Python for 迴圈教學：range(1, 8) 會數到 8 嗎？range、enumerate、兩層迴圈",
+  "meta_description": "免費 Python 零基礎教學 1-11：for 迴圈從一串東西裡一個一個拿出來；range 的結束那個數不算，第三個數是每次加多少。用一週七天的花費練累加、計數、找最大值，enumerate 編號、兩層迴圈；請 AI 家教出追蹤題，先寫下答案再驗收 AI 的預算表。附影片章節、思考站題目與作業。",
+  "teaches": [
+    "Python for 迴圈",
+    "range()",
+    "累加、計數、找最大值",
+    "enumerate()",
+    "兩層迴圈",
+    "先寫下答案再驗收 AI"
+  ],
+  "homework_minutes": 50,
+  "watch_tip": "**先看影片、先猜再看。**影片裡出現「思考站」就按暫停，想好再看答案。",
+  "learn": [
+    "**for** 從一串東西裡一個一個拿出來，每拿一個做一次；**range** 給你一串數字，結束那個數不算。這一課用一週七天的花費練累加、計數、找最大值，再學 enumerate 編號和兩層迴圈。",
+    "第②圈請 AI 家教出「這個迴圈印幾行」的追蹤題；第③圈先寫下答案，再驗收 AI 寫的預算表。"
+  ],
+  "quiz_intro": "先在紙上寫下答案，再按「從影片看這一題」：從出題那一秒開始，半分鐘左右揭曉。這一頁不放解答。",
+  "quiz": [
+    {
+      "t": 176,
+      "q": "這個迴圈，會印出哪幾個數？",
+      "code_label": "step.py",
+      "code": "for n in range(1, 10, 3):\n    print(n)",
+      "spoilers": [
+        "1、4、7",
+        "每次加 3",
+        "一共印三次"
+      ]
+    },
+    {
+      "t": 276,
+      "q": "果凍兔的版本，印出多少？",
+      "lead": "果凍兔也寫了一支，把 total = 0 搬進了迴圈裡面：",
+      "code_label": "果凍兔的 rabbit.py",
+      "code": "week = [120, 85, 200, 95, 150, 60, 180]\nfor cost in week:\n    total = 0\n    total = total + cost\nprint(\"一週一共\", total, \"元\")",
+      "options": [
+        "890 元",
+        "180 元",
+        "0 元"
+      ],
+      "spoilers": [
+        "total 都被歸零",
+        "就只剩 180"
+      ]
+    },
+    {
+      "t": 360,
+      "q": "第一行，會印出什麼？",
+      "lead": "熊想印出第幾天、花多少：",
+      "code_label": "number.py",
+      "code": "week = [120, 85, 200, 95, 150, 60, 180]\nfor day, cost in enumerate(week):\n    print(\"第\", day, \"天\", cost, \"元\")",
+      "options": [
+        "第 0 天 120 元",
+        "第 1 天 120 元",
+        "第 1 天 85 元"
+      ],
+      "spoilers": [
+        "沒特別寫的話，從 0 開始",
+        "看起來怪怪的"
+      ]
+    },
+    {
+      "t": 584,
+      "q": "一共印幾行？",
+      "lead": "家教出的第 3 題：先不要跑，在紙上追。",
+      "code_label": "第 3 題（家教出的）",
+      "code": "for i in range(1, 4):\n    for j in range(i):\n        print(\"*\")",
+      "options": [
+        "3 行",
+        "6 行",
+        "9 行"
+      ],
+      "spoilers": [
+        "1 加 2 加 3",
+        "熊真的錯了",
+        "家教是對的"
+      ]
+    },
+    {
+      "t": 760,
+      "q": "第 3 天晚餐那格，應該是多少？",
+      "lead": "預算表每餐早 60、午 120、晚 150，每一格是到這一餐為止，這週一共：",
+      "code_label": "facts.txt（熊寫的）",
+      "code": "應該有幾列：7\n第 3 天晚餐那格：？",
+      "options": [
+        "150",
+        "330",
+        "990"
+      ],
+      "spoilers": [
+        "330 乘 3",
+        "三天加起來"
+      ]
+    }
+  ],
+  "homework_lead": "作業在課程資料夾（0-7 用 git clone 下載過）。在終端機打這三行，把這課的起點檔複製到你的帳本：",
+  "homework_rows": [
+    "第①圈：range.txt 先別跑追 4 題；week.py、number.py、table.py；拼圖 parsons.py。",
+    "第②圈：請家教出三題「這個迴圈印幾行」，在紙上追完再對，記在 tutor.md；trace_quiz.txt 三題。",
+    "第③圈：facts.txt 先別跑程式，寫下預算表應該有幾列、第 3 天晚餐那格是多少。"
+  ],
+  "windows": "指令在 Git Bash 照打（安裝見 0-W），⌘ 換成 Ctrl。",
+  "homework_ask": "**第③圈交件前問自己：**你寫下的兩個數字，自己算過一遍了嗎？",
+  "key_points": [
+    "range(1, 8) 是 1 到 7，結束那個數不算；第三個數是每次加多少。",
+    "累加的起點放在迴圈外面，只做一次；先自己算出應該是多少，再跟印出來的比。",
+    "enumerate 的編號沒寫 start 就從 0 開始，要從 1 開始加 start=1。",
+    "兩層迴圈：內層跑完一整圈，外層才往下；內層次數會變，就一輪一輪列出來加總。",
+    "驗收前先寫下應該是多少；只看列數，抓不到每天從 0 重新算的版本。"
+  ],
+  "supplement": "家教出題的完整對話、range 和 enumerate 的細節、for 跟 while、拼圖怎麼做",
+  "reference": [
+    {
+      "text": "week.py 的正確版",
+      "path": "lessons/1-11/reference/week.py",
+      "note": "number.py、table.py、plan.py 也在同一個資料夾，做完作業再看"
+    }
+  ]
+}
