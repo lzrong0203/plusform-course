@@ -1,0 +1,121 @@
+{
+  "_說明": "1-7 課頁的文字（手寫），照 content/1-6.json 的範本與 DESIGN.md「課頁導流原則」寫。影片 ID、章節、作業、依據由 build.py 從 videos.json（sync 產生）與說明欄、README 帶入：影片公開前 site.json 已經列了這課也沒關係，產生網站時會先跳過，check 用製作稿的說明欄暫代。思考站的程式與錯誤訊息照 course/production/1-7/rec/src/python_3.13.18_outputs.txt 與 lessons/1-7/補充.md；這課沒放範例程式：錯誤訊息很長，四題思考站已經有程式和錯誤訊息，加了範例會超過字數目標（試過 2,569 字）。程式面板會自動從 1 標行號，第 4 題的節錄改放黑框、自己寫行號。chapter_labels 只是把兩個長章名縮短（不是洩題）。",
+  "updated": "2026-12-03",
+  "seo_title": "Python 錯誤訊息教學：Traceback 一大段紅字，該從哪一行看起？",
+  "title_suffix": "｜Python 零基礎課 1-7",
+  "h1": "Python 錯誤訊息教學：Traceback 一大段紅字，該從哪一行看起？",
+  "meta_description": "免費 Python 零基礎教學 1-7：程式當掉時跳出的一大段 Traceback 怎麼讀，從最後一行的錯誤種類和原因往上看；八支小程式先猜再修，認得 SyntaxError、IndentationError、NameError、TypeError、ValueError、ZeroDivisionError，再學跟 AI 求救要貼哪四樣。附影片章節、思考站題目與作業。",
+  "teaches": [
+    "讀懂 Traceback（錯誤訊息）",
+    "SyntaxError、IndentationError",
+    "NameError、TypeError",
+    "ValueError、ZeroDivisionError",
+    "跟 AI 求救要貼的四樣東西",
+    "VS Code 跳到第幾行"
+  ],
+  "homework_minutes": 45,
+  "watch_tip": "**先看影片、先猜再看。**影片裡出現「思考站」就按暫停，想好再看答案。",
+  "chapter_labels": {
+    "0:00": "這一課要解決的問題",
+    "10:52": "第③圈 只靠錯誤訊息找 bug"
+  },
+  "learn": [
+    "程式當掉時那一大段字叫 **Traceback**（錯誤訊息）。這一課學從最下面往上讀：最後一行是錯誤的種類和原因，往上是哪一行程式、哪個檔案。",
+    "八支各藏一個錯的小程式先猜、再跑、再修；再比較跟 AI 家教求救的兩種問法，最後只靠錯誤訊息，修好 AI 交回的 20 行程式。"
+  ],
+  "quiz_intro": "先寫下答案，再按「從影片看這一題」：從出題那一秒開始，半分鐘左右揭曉。這一頁不放解答。",
+  "quiz": [
+    {
+      "t": 221,
+      "q": "p4 跑起來，畫面會先印出什麼？",
+      "code_label": "p4.py",
+      "code": "# 印出午餐、晚餐，再印出一共多少\nlunch = 120\ndinner = 150\nprint(\"午餐\", lunch, \"晚餐\", dinner)\ntotal = lunch + dinner\nprint(\"一共\", totl, \"元\")",
+      "options": [
+        "什麼都沒印，直接是錯誤訊息",
+        "先印午餐 120 晚餐 150，再出錯",
+        "印出一共 270 元"
+      ],
+      "spoilers": [
+        "已經跑了",
+        "跑到那一行才"
+      ]
+    },
+    {
+      "t": 371,
+      "q": "p8 當掉了。真正要改的，是第幾行？",
+      "code_label": "p8.py",
+      "code": "# 從一筆帳拿出金額，算這週還剩多少\nline = \"2026-11-07 午餐 120\"\nparts = line.split()\namount = parts[1]\nleft = 3000 - int(amount)\nprint(\"這週還剩\", left, \"元\")",
+      "code2": "ValueError: invalid literal for int() with base 10: '午餐'",
+      "options": [
+        "第 5 行",
+        "第 3 行",
+        "第 4 行"
+      ],
+      "spoilers": [
+        "拿錯了一段",
+        "parts[2]",
+        "第 4 行設的",
+        "第四行設的"
+      ],
+      "lead": "錯誤訊息說出事的是第 5 行：",
+      "code2_label": "錯誤訊息的最後一行"
+    },
+    {
+      "t": 563,
+      "q": "照家教的方法驗證，會印出什麼？",
+      "lead": "家教請熊先驗證 `1450 // 4` 的型別：",
+      "code": "print(type(1450 // 4))",
+      "options": [
+        "<class 'int'>",
+        "<class 'float'>",
+        "<class 'str'>"
+      ],
+      "spoilers": [
+        "確實是整數",
+        "整數不是問題",
+        "(not \"int\")"
+      ]
+    },
+    {
+      "t": 688,
+      "q": "照 Did you mean 改成 day1，對嗎？",
+      "lead": "AI 交回的 trip.py 第 19 行當掉了：",
+      "code_label": "trip.py 的第 3、4、19 行",
+      "code": " 3  day_count = 3\n 4  day1 = 1280\n19  per_day = each // days",
+      "code2_label": "錯誤訊息的最後一行",
+      "code2": "NameError: name 'days' is not defined. Did you mean: 'day1'?",
+      "options": [
+        "對，照 Python 猜的改",
+        "不對，要除的是天數",
+        "不對，把這一行刪掉"
+      ],
+      "spoilers": [
+        "不一定對",
+        "each // day_count",
+        "第一天的花費"
+      ]
+    }
+  ],
+  "homework_lead": "作業在課程資料夾（0-7 用 git clone 下載過）。在終端機打這三行，把這課的起點檔複製到你的帳本：",
+  "homework_rows": [
+    "第①圈：p1.py～p8.py 每支先猜、再跑、再修好；match.txt 把 6 行錯誤訊息配上原因。",
+    "第②圈：ai_help.txt 對照兩種求救；my_help.md 拿自己的錯誤訊息，照四樣東西問家教。",
+    "第③圈（計時，關掉 AI）：打 uv run check.py timer 1-7，只靠錯誤訊息修好 shop.py。"
+  ],
+  "windows": "指令在 Git Bash 照打（安裝見 0-W）；跳到第幾行，Windows 是 Ctrl＋G。",
+  "homework_ask": "**計時開始前問自己：**錯誤訊息那麼長，你會先看哪一行？",
+  "key_points": [
+    "先看最後一行的種類和原因；有尖角或波浪，就看它指哪裡，再找檔名和行號。",
+    "寫法的錯（SyntaxError 這類）一行都不跑；其他四種跑到那一行才當掉，前面已經跑了。",
+    "錯誤出現的那一行不一定要改：引號裡的值不對，往上找它是哪一行設的；Did you mean 也不一定對。",
+    "跟 AI 求救一次給四樣：出事的程式、完整的錯誤訊息（第一行貼到最後一行）、我猜的原因、我試過什麼。"
+  ],
+  "supplement": "兩段家教對話的逐字紀錄、八支程式的錯誤訊息原文、官方文件原文、trip.py",
+  "reference": [
+    {
+      "text": "p8 的正確版",
+      "path": "lessons/1-7/reference/p8.py",
+      "note": "p1～p8 的正確版都在同一個資料夾，做完作業再看"
+    }
+  ]
+}

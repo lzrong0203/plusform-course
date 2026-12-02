@@ -6,6 +6,9 @@
   python3 site/build.py sync      （老師用）先從製作專案更新 site/content/videos.json，再產生
   python3 site/build.py check [課號…]  只跑檢查、印課頁字數，不寫 site/dist/（寫課頁內容時用；給課號就只查那幾頁）
 
+site.json 的 pages 可以先列排程中的課：影片還沒公開時，產生網站會先跳過那一課（公開後 sync 就出現），
+check 會用製作稿的說明欄暫代影片資料來檢查（影片 ID 先用 PENDING_ID0）。
+
 只用 Python 內建的功能，Python 3.9 以上都能跑，不連網。
 讀的東西：course.json、lessons/<課號>/README.md、docs/route_map.png、site/content/*.json、
 site/style.css、site/site.js、site/assets/（吉祥物圖）。設計的由來在 site/DESIGN.md。
@@ -960,6 +963,27 @@ def report_length(pages: list, files: dict) -> None:
             print(f"警告：{lid} 課頁超過目標 {LESSON_TEXT_TARGET:,} 字，看看哪一段在重講影片")
 
 
+PENDING_ID = "PENDING_ID0"  # 還沒公開的課在 check 時暫用的影片 ID（跟真的一樣 11 個字）
+
+
+def preview_video(lid: str):
+    """還沒公開的課：用製作稿（course/production/<課號>/）的說明欄和腳本標題做一份暫代的影片資料，只給 check 用。
+    公開 repo 裡沒有製作稿，回 None（那就跳過這課）。"""
+    prod = REPO.parent / "production" / lid
+    desc = prod / "description.txt"
+    if not desc.exists():
+        return None
+    d = parse_description(desc.read_text(encoding="utf-8"))
+    try:
+        sc = load(prod / "script.json")
+    except (OSError, ValueError):
+        sc = {}
+    last = d["chapters"][-1][0] if d.get("chapters") else 0
+    dur = max(float((sc.get("duration_est") or {}).get("seconds") or 0), last + 30.0)
+    return {"youtube_id": PENDING_ID, "published_at": dt.datetime.now(TW).isoformat(timespec="minutes"),
+            "duration_s": dur, "yt_title": sc.get("title", ""), "desc": d, "preview": True}
+
+
 def build(cfg: dict, write: bool = True, only: list = None) -> None:
     """write=False（python3 site/build.py check）：照樣跑完所有檢查、印字數，但不動 site/dist/。
     only：只檢查這幾課的課頁（check 1-3 1-4），其他課頁照樣當連結。"""
@@ -968,6 +992,16 @@ def build(cfg: dict, write: bool = True, only: list = None) -> None:
     videos_file = CONTENT / "videos.json"
     videos = load(videos_file)["lessons"] if videos_file.exists() else {}
     pages = [p for p in cfg.get("pages", []) if (CONTENT / f"{p}.json").exists()]
+    # 排程中的課（site.json 已經列了、影片還沒公開）：產生網站時先跳過，公開後 sync 就會出現；
+    # check 時用製作稿的說明欄暫代影片資料（只有製作專案裡有），上架前就能檢查課頁
+    for p in [p for p in pages if p not in videos]:
+        pv = None if write else preview_video(p)
+        if pv:
+            videos[p] = pv
+            print(f"{p}：影片還沒公開，用製作稿的說明欄暫代檢查（影片 ID 先用 {PENDING_ID}）")
+        else:
+            pages.remove(p)
+            print(f"{p}：影片還沒公開，課頁先跳過（公開後跑 python3 site/build.py sync 再產生）")
     ctx = Ctx(cfg, lessons, videos, pages)
     if only:
         missing = [p for p in only if p not in pages]

@@ -8,7 +8,8 @@
   "repo_url": "https://github.com/lzrong0203/plusform-course",
   "google_site_verification": "",
   "pages": ["0-1", "0-2", "0-3", "0-W", "0-4", "0-5", "0-6", "0-7", "0-8", "0-C",
-           "1-1", "1-2", "1-3", "1-4", "1-C1", "1-5", "1-6"],
+           "1-1", "1-2", "1-3", "1-4", "1-C1", "1-5", "1-6", "1-7",
+           "1-8", "1-9", "1-C2", "1-10", "1-11"],
   "extra_lessons": [
     {"id": "0-W", "title": "Windows 同學先看：Git Bash、uv、VS Code 一次裝好", "after": "0-3"}
   ],

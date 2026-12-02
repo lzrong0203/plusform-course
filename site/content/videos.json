@@ -1,6 +1,6 @@
 {
  "_說明": "由 site/build.py sync 從製作專案產生（只收已公開的課），手改會被蓋掉。",
- "synced_at": "2026-12-02T16:27+08:00",
+ "synced_at": "2026-12-02T21:14+08:00",
  "lessons": {
   "0-0": {
    "youtube_id": "WXXZDcxTIgI",
@@ -946,6 +946,69 @@
     "cheatsheet": "函式＝別人寫好的一段程式；寫名字加括號是呼叫，括號裡放的是引數，交回來的是回傳值；print(len(\"午餐\")) 先算裡面再交給外面。input(\"品項：\") 先印提示的字，等你打字、按 Enter。int()、float() 把資料換成整數、小數，叫型別轉換。uv run add.py < inputs.txt 叫重新導向：把檔案裡的字當成你在鍵盤打的，一行一行餵給程式。input 交回什麼、ValueError 怎麼修、從檔案餵進去畫面長怎樣，影片裡都先猜再看。",
     "windows": "指令在 Git Bash 照打（安裝見 0-W），⌘ 換成 Ctrl，畫面一樣；< 只能在 Git Bash 用，PowerShell 不行（check.py 不靠 <，PowerShell 也跑得動）。",
     "sources": "Python 3.13 官方文件（內建函式 input、int、float、len；內建例外 ValueError；術語表的引數、函式、回傳值）、GNU Bash 手冊 3.6.1 Redirecting Input、Microsoft Learn about_Redirection（PowerShell）。影片裡的輸出都是用 Python 3.13 實際跑出來的。"
+   }
+  },
+  "1-7": {
+   "youtube_id": "-_xv5cU7YP4",
+   "published_at": "2026-12-02T21:14:00+08:00",
+   "duration_s": 858.27,
+   "yt_title": "Python 錯誤訊息教學：Traceback 一大段紅字，該從哪一行看起？SyntaxError、NameError、TypeError｜AI 時代的 Python 零基礎課 1-7",
+   "desc": {
+    "intro": "Python 錯誤訊息教學：程式當掉時跳出的一大段紅字叫 Traceback，該從哪一行看起？這一課學怎麼讀錯誤訊息：從最下面往上看，最後一行是錯誤的種類和原因，往上是哪一段、哪一行程式，再往上是哪個檔案、第幾行。八支各藏一個錯的小程式先猜、再跑、再修，認得 SyntaxError、IndentationError、NameError、TypeError、ValueError、ZeroDivisionError；有錯的程式跑起來，畫面會先印出什麼？第 8 支真正要改的是第幾行？再看同一個錯、兩種求救的差別：只說「不能跑」，和一次給四樣（出事的程式、完整的錯誤訊息、我猜的原因、我試過什麼）。第③圈 AI 交回的 20 行程式當掉了，錯誤訊息後面的 Did you mean 猜了一個名字，照著改對嗎？影片裡都先猜再看，最後只靠錯誤訊息找到 bug。",
+    "chapters": [
+     [
+      0,
+      "0:00",
+      "這一課要解決的問題：錯誤訊息從最下面往上讀"
+     ],
+     [
+      43,
+      "0:43",
+      "前情提要"
+     ],
+     [
+      74,
+      "1:14",
+      "第①圈 錯誤訊息的五行、一行都不跑的錯"
+     ],
+     [
+      222,
+      "3:42",
+      "第①圈 另外四種錯、錯在別的地方"
+     ],
+     [
+      475,
+      "7:55",
+      "第②圈 只說不能跑 vs 四樣一次給"
+     ],
+     [
+      652,
+      "10:52",
+      "第③圈 20 行的程式，只靠錯誤訊息找 bug"
+     ],
+     [
+      787,
+      "13:07",
+      "作業"
+     ],
+     [
+      821,
+      "13:41",
+      "下一課"
+     ]
+    ],
+    "homework_heading": "作業（大約 45 分鐘，完整步驟在課程資料夾的 lessons/1-7/README.md）",
+    "homework": [
+     "一、第①圈：p1.py～p8.py 每支先猜、再跑（uv run lessons/1-7/p1.py）、再照錯誤訊息修好，印出註解寫的東西；match.txt 把 6 行錯誤訊息配上原因。",
+     "二、第②圈：ai_help.txt 對照兩種求救（3 題）；my_help.md 拿你自己的錯誤訊息，照四樣東西問家教，這一件是自評。",
+     "三、第③圈（計時，關掉 AI）：準備好了再到課程資料夾打 uv run check.py timer 1-7，它把 20 行的 shop.py 複製到帳本、開始計時；只靠錯誤訊息修好它。計時算到你最後一次存檔：只記錄、不扣分。",
+     "做完回到課程資料夾打 uv run check.py 1-7。"
+    ],
+    "stations": "影片裡有六個思考站：出現「思考站」或「換你做」的時候可以按暫停，想好、做完再回來看答案。",
+    "before": "在課程資料夾打 git pull，再打 uv run check.py start 1-7，影片裡的 p1.py～p8.py 和第③圈的 trip.py 會複製到帳本的 lessons/1-7，可以跟著跑。第一次看這門課：課程資料夾和帳本在 0-5 到 0-7 建好（從 0-1 課程導覽開始看最完整）。",
+    "cheatsheet": "錯誤訊息從最下面看。先看最後一行：冒號前面是種類、後面是原因；有尖角 ^ 或波浪 ~，就看它指哪裡；再找檔名和行號（File \"…\", line 幾）。SyntaxError、IndentationError 是寫法的錯，一行都不跑，也沒有 Traceback 那一行。NameError 是名字還沒有，TypeError 像是字串和數字用 + 接，ValueError 是種類對、內容不對（像 int(\"120元\")），ZeroDivisionError 是除以 0。有錯的程式跑起來會先印出什麼、真正要改的是哪一行、Did you mean 能不能照著改，影片裡都先猜再看。跟 AI 求救一次給四樣：出事的程式、完整的錯誤訊息（從第一行貼到最後一行）、我猜的原因、我試過什麼。VS Code 跳到第幾行：點一下程式，按 Control G（Windows 是 Ctrl＋G），打行號。",
+    "windows": "指令在 Git Bash 照打（安裝見 0-W），⌘ 換成 Ctrl，畫面一樣。",
+    "sources": "Python 3.13 官方文件（教學第 8 章 Errors and Exceptions、內建例外 Built-in Exceptions、traceback 模組、What's New 3.10 的 Did you mean、3.13 的錯誤訊息顏色）。影片裡的錯誤訊息都是用 Python 3.13 實際跑出來的。"
    }
   },
   "1-C1": {
