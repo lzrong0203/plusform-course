@@ -1,6 +1,6 @@
 {
  "_說明": "由 site/build.py sync 從製作專案產生（只收已公開的課），手改會被蓋掉。",
- "synced_at": "2026-12-02T21:14+08:00",
+ "synced_at": "2026-12-02T22:32+08:00",
  "lessons": {
   "0-0": {
    "youtube_id": "WXXZDcxTIgI",
@@ -1009,6 +1009,74 @@
     "cheatsheet": "錯誤訊息從最下面看。先看最後一行：冒號前面是種類、後面是原因；有尖角 ^ 或波浪 ~，就看它指哪裡；再找檔名和行號（File \"…\", line 幾）。SyntaxError、IndentationError 是寫法的錯，一行都不跑，也沒有 Traceback 那一行。NameError 是名字還沒有，TypeError 像是字串和數字用 + 接，ValueError 是種類對、內容不對（像 int(\"120元\")），ZeroDivisionError 是除以 0。有錯的程式跑起來會先印出什麼、真正要改的是哪一行、Did you mean 能不能照著改，影片裡都先猜再看。跟 AI 求救一次給四樣：出事的程式、完整的錯誤訊息（從第一行貼到最後一行）、我猜的原因、我試過什麼。VS Code 跳到第幾行：點一下程式，按 Control G（Windows 是 Ctrl＋G），打行號。",
     "windows": "指令在 Git Bash 照打（安裝見 0-W），⌘ 換成 Ctrl，畫面一樣。",
     "sources": "Python 3.13 官方文件（教學第 8 章 Errors and Exceptions、內建例外 Built-in Exceptions、traceback 模組、What's New 3.10 的 Did you mean、3.13 的錯誤訊息顏色）。影片裡的錯誤訊息都是用 Python 3.13 實際跑出來的。"
+   }
+  },
+  "1-8": {
+   "youtube_id": "RS0tjRX5TJQ",
+   "published_at": "2026-12-02T22:32:00+08:00",
+   "duration_s": 927.63,
+   "yt_title": "Python 比較運算與 assert 教學：== 和 = 差在哪？and、or、not、短路求值｜AI 時代的 Python 零基礎課 1-8",
+   "desc": {
+    "intro": "Python 比較運算與 assert 教學：一個等號 = 和兩個等號 == 差在哪？剛好花到預算，算不算超過？這一課學 Python 的比較（大於、小於、大於等於、小於等於、== 和 !=）、and、or、not 和真假值：比較的結果一定是 True 或 False，一個等號是「放進去」、兩個等號是「問一樣嗎」；先猜四行比較、自己填 or 的真值表、寫「是週末嗎」，看懂 or 只寫一個「日」為什麼會出錯。接著用 assert 寫下「一定要成立的事」：成立什麼都不印，不成立跳出 AssertionError。第②圈熊問 AI 家教為什麼除以 0 沒有當掉（短路求值），再用自己的例子驗證它說得對不對；第③圈從這一課起用 assert 驗收 AI 寫的 over_budget()：熊寫了五條，還是有一個壞版本溜過去，要補哪一條才抓得到？",
+    "chapters": [
+     [
+      0,
+      "0:00",
+      "這一課要解決的問題：讓程式自己判斷是或不是"
+     ],
+     [
+      47,
+      "0:47",
+      "前情提要"
+     ],
+     [
+      77,
+      "1:17",
+      "第①圈 比較，先猜四行"
+     ],
+     [
+      245,
+      "4:05",
+      "第①圈 and、or、not、真假值"
+     ],
+     [
+      369,
+      "6:09",
+      "第①圈 assert 與 over_budget"
+     ],
+     [
+      508,
+      "8:28",
+      "第②圈 短路求值：用自己的例子驗證家教"
+     ],
+     [
+      702,
+      "11:42",
+      "第③圈 用 assert 驗收 AI 寫的 over_budget"
+     ],
+     [
+      853,
+      "14:13",
+      "作業"
+     ],
+     [
+      888,
+      "14:48",
+      "下一課"
+     ]
+    ],
+    "homework_heading": "作業（大約 45 分鐘，完整步驟在課程資料夾的 lessons/1-8/README.md）",
+    "homework": [
+     "一、第①圈：truth.txt 填真值表 4 題（remind = over and not weekend）；over.py 用 input 問花了多少、預算多少，印出「超過預算了嗎？」（剛好花到預算不算超過）；weekend.py 印出「是週末嗎？」（星期六或星期日）。寫完在帳本資料夾跑 uv run lessons/1-8/over.py。",
+     "二、第②圈：ai_check.txt 照家教對短路求值的說法猜 3 題，再自己跑跑看；my_test.md 問家教一個 and 或 or 的問題，自己寫兩三行程式驗證，這一件是自評。",
+     "三、第③圈：checks_budget.py 寫至少 5 條 assert，呼叫課程寫好的 over_budget(spent, budget)（budget.py 不用改，也不用看懂 def 那一行），正確版上全部成立、三個壞版本都要抓到。",
+     "做完回到課程資料夾打 uv run check.py 1-8。"
+    ],
+    "stations": "影片裡有六個思考站：出現「思考站」或「換你做」的時候可以按暫停，想好、做完再回來看答案。",
+    "before": "在課程資料夾打 git pull，再打 uv run check.py start 1-8，把作業複製到帳本的 lessons/1-8。第一次看這門課：課程資料夾和帳本在 0-5 到 0-7 建好（從 0-1 課程導覽開始看最完整）。",
+    "cheatsheet": "比較的結果一定是 True 或 False。一個等號 = 是把右邊放進左邊，兩個等號 == 是問兩邊一樣嗎；input 交回的是字串，要跟數字比，先用 int 轉成整數。and 兩邊都成立才成立、or 有一邊成立就成立、not 反過來，not 先算再算 and。0、空字串、None 會被當成假；判斷是不是週末這種寫法，or 的兩邊都要寫完整的比較（day == \"六\" or day == \"日\"）。短路求值：and 的左邊已經是 False、or 的左邊已經是 True，右邊就不算，所以「budget 大於 0」要寫在 spent / budget 前面。assert 這件事＝這件事一定要成立：成立什麼都不印，不成立跳出 AssertionError，往上看是哪一行。熊的五條 assert 為什麼讓一個壞版本溜過去、要補哪一條，影片裡先猜再看。",
+    "windows": "指令在 Git Bash 照打（安裝見 0-W），⌘ 換成 Ctrl，畫面一樣。",
+    "sources": "Python 3.13 官方文件（Built-in Types 的 Truth Value Testing、Boolean Operations、Comparisons；Language Reference 的 Boolean operations 與 assert 陳述式；官方教學 5.7 深入了解條件）。影片裡的輸出都是用 Python 3.13 實際跑出來的。"
    }
   },
   "1-C1": {

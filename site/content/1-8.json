@@ -1,0 +1,102 @@
+{
+  "_說明": "1-8 課頁的文字（手寫），照 content/1-7.json 與 DESIGN.md「課頁導流原則」寫。影片 ID、章節、依據由 build.py 從 videos.json（sync 產生）與說明欄、README 帶入；影片公開前 site.json 已經列了這課也沒關係，產生網站時會先跳過，check 用製作稿的說明欄暫代。思考站收影片裡四個「先猜」的站（兩個「換你做」是作業，不收），程式與輸出照 course/production/1-8/rec/src/python_3.13.18_outputs.txt；t 是題目畫面第一次出現那句的開始秒數減 1（第 4 題從 check 結果講到熊的五條那句 s127 算起）。沒放範例程式：四題思考站已經有程式，加了會超過字數目標（試過 2,570 字）；第 4 題熊的五條 assert 改成一句 lead。",
+  "updated": "2026-12-02",
+  "seo_title": "Python 比較運算與 assert 教學：== 和 = 差在哪？and、or、not 與短路求值",
+  "title_suffix": "｜Python 零基礎課 1-8",
+  "h1": "Python 比較運算與 assert 教學：== 和 = 差在哪？and、or、not 與短路求值",
+  "meta_description": "免費 Python 零基礎教學 1-8：比較運算子（>、<、>=、<=、==、!=）的結果一定是 True 或 False，分清楚一個等號和兩個等號；and、or、not、真值表、真假值和短路求值，再用 assert 寫下一定要成立的事，驗收 AI 寫的 over_budget()。附影片章節、思考站題目與作業。",
+  "teaches": [
+    "比較運算子：> < >= <= == !=",
+    "一個等號和兩個等號",
+    "and、or、not 與真值表",
+    "真假值（0、空字串、None）",
+    "短路求值",
+    "assert 與 AssertionError"
+  ],
+  "homework_minutes": 45,
+  "watch_tip": "**先看影片、先猜再看。**影片裡出現「思考站」就按暫停，想好再看答案。",
+  "learn": [
+    "比較（`>`、`<`、`>=`、`<=`、`==`、`!=`）的結果一定是 **True** 或 **False**。一個等號是「放進去」，兩個等號是「問一樣嗎」；再用 **and、or、not** 把判斷接起來。",
+    "用 **assert** 寫下一定要成立的事：成立什麼都不印，不成立跳出 AssertionError。最後用它驗收 AI 寫的 `over_budget()`，抓出壞版本。"
+  ],
+  "quiz_intro": "先在紙上寫下答案，再按「從影片看這一題」：從出題那一秒開始，半分鐘左右揭曉。這一頁不放解答。",
+  "quiz": [
+    {
+      "t": 192,
+      "q": "這四行各印出什麼？",
+      "code_label": "guess.py",
+      "code": "a = 1000\nprint(a > 999)\nprint(a <= 1000)\nprint(a != 1000)\nprint(\"1000\" == a)",
+      "spoilers": [
+        "True、True、False、False",
+        "True, True, False, False",
+        "字串跟整數，永遠不一樣"
+      ]
+    },
+    {
+      "t": 270,
+      "q": "or 的真值表：這四行各印出什麼？",
+      "code_label": "or.py",
+      "code": "print(True or True)\nprint(True or False)\nprint(False or True)\nprint(False or False)",
+      "spoilers": [
+        "True、True、True、False",
+        "True, True, True, False",
+        "前三行都是 True"
+      ]
+    },
+    {
+      "t": 649,
+      "q": "照家教說的短路求值，哪一行會當掉？",
+      "lead": "熊用 1 除以 0 當偵測器，真的算了就會當掉：",
+      "code_label": "my_test.py",
+      "code": "print(False and 1 / 0)\nprint(True and 1 / 0)",
+      "options": [
+        "第一行",
+        "第二行",
+        "兩行都會"
+      ],
+      "spoilers": [
+        "第二行會當掉",
+        "第一行左邊是 False，已經決定答案",
+        "右邊沒有算"
+      ]
+    },
+    {
+      "t": 793,
+      "q": "還有一個壞版本溜過去。熊要補哪一條？",
+      "lead": "熊寫的五條都成立：多的測了 1200、3500、1050，少的測了 800、0。",
+      "options": [
+        "花 1000、預算 1000，要是 False",
+        "花 1000、預算 1000，要是 True",
+        "花 2000、預算 1000，要是 True"
+      ],
+      "spoilers": [
+        "大於寫成了大於等於",
+        "要補 A",
+        "over_budget(1000, 1000) == False"
+      ]
+    }
+  ],
+  "homework_lead": "作業在課程資料夾（0-7 用 git clone 下載過）。在終端機打這三行，把這課的起點檔複製到你的帳本：",
+  "homework_rows": [
+    "第①圈：truth.txt 填真值表 4 題；over.py 印出超過預算了嗎；weekend.py 印出是週末嗎。",
+    "第②圈：ai_check.txt 照家教的說法猜 3 題再跑；my_test.md 問家教一個 and 或 or 的問題，自己驗證。",
+    "第③圈：checks_budget.py 寫至少 5 條 assert，呼叫 over_budget()，三個壞版本都要抓到。"
+  ],
+  "windows": "指令在 Git Bash 照打（安裝見 0-W），⌘ 換成 Ctrl。",
+  "homework_ask": "**交件前問自己：**你的每一條 assert，各抓得到哪一個壞版本？",
+  "key_points": [
+    "比較的結果一定是 True 或 False；= 是放進去，== 是問一樣嗎。\"1000\" 跟 1000 永遠不一樣。",
+    "and 兩邊都成立才成立、or 有一邊成立就成立、not 反過來；not 先算，再算 and。",
+    "是不是週末要寫 day == \"六\" or day == \"日\"；只寫 or \"日\"，右邊會被當成真。",
+    "短路求值：and 左邊是 False、or 左邊是 True，右邊就不算，所以 budget > 0 寫在前面。",
+    "assert 成立什麼都不印。寫驗收時，剛好等於的那一種情況也要有一條。"
+  ],
+  "supplement": "家教的完整對話、Python 官方文件原文、and／or 交回的其實是其中一邊的值、python -O 會略過 assert",
+  "reference": [
+    {
+      "text": "over_budget 的正確版",
+      "path": "lessons/1-8/reference/budget.py",
+      "note": "over.py、weekend.py 的正確版也在同一個資料夾，做完作業再看"
+    }
+  ]
+}

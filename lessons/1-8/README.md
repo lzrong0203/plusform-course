@@ -1,5 +1,7 @@
 # 1-8　比較、邏輯與 assert
 
+> 影片：https://youtu.be/RS0tjRX5TJQ｜網頁版：https://lzrong0203.github.io/plusform-course/1-8/
+
 這課大約 45 分鐘。三圈比例 70／20／10。Windows 同學：指令在 Git Bash 照打，⌘ 換成 Ctrl（安裝見 0-W）。
 要會的：`print`、變數（1-2）、資料型別 `bool`（1-3）、`input()` 和 `int()`（1-6）、錯誤訊息從最下面看（1-7）。
 
