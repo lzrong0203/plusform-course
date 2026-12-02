@@ -364,7 +364,10 @@ def layout(ctx: Ctx, *, title, description, canonical, body, depth, og_image, og
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="{e(FONT_MONO)}">
-{hand}<link rel="stylesheet" href="{up}style.css">
+{hand}<link rel="icon" href="{up}favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="{up}favicon-96.png">
+<link rel="apple-touch-icon" href="{up}apple-touch-icon.png">
+<link rel="stylesheet" href="{up}style.css">
 <script src="{up}site.js" defer></script>
 {jsonld(ld) if ld else ""}
 </head>
