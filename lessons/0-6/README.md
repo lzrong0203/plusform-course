@@ -1,5 +1,7 @@
 # 0-6　裝 VS Code，打開你的專案
 
+> 影片：https://youtu.be/maTK6YcPNA4｜網頁版：https://lzrong0203.github.io/plusform-course/0-6/
+
 這課大約 40 分鐘。三圈比例 75／20／5。
 
 > Windows：先看 0-W 第 3 章（裝 VS Code、內建終端機改成 Git Bash），再照這一節最後的「Windows」小節。

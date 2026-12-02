@@ -1,0 +1,110 @@
+{
+  "_說明": "0-6 課頁文字，寫法照 1-6.json 的 _說明與 DESIGN.md「課頁導流原則」；quiz 的 t＝題目畫面第一次出現那句的開始秒數取整數減 1。",
+  "updated": "2026-12-02",
+  "seo_title": "VS Code Python 安裝設定教學：打開專案、選對直譯器、存檔，順便關掉內建 AI",
+  "title_suffix": "｜Python 零基礎課 0-6",
+  "h1": "VS Code Python 安裝設定教學：打開專案、選對直譯器、存檔，順便關掉內建 AI",
+  "meta_description": "免費 Python 零基礎教學 0-6：裝好 VS Code，先關掉內建的 AI，用 code . 打開帳本、裝 Python 擴充、選對右下角的 Python（直譯器），最後學會存檔和自動存檔；第③圈驗收 agent 說「設好了」的畫面。附影片章節、思考站題目與作業。",
+  "teaches": [
+    "VS Code 安裝",
+    "關掉 VS Code 內建 AI",
+    "code 指令打開資料夾",
+    "Workspace Trust 受限模式",
+    "Python 擴充與選直譯器",
+    "存檔與自動存檔"
+  ],
+  "homework_minutes": 40,
+  "watch_tip": "**先看影片、先猜再看。**影片裡出現「思考站」就按暫停，想好再看答案；第①圈的「換你做」做完再往下看。",
+  "learn": [
+    "這一課裝好 **VS Code**（寫程式用的編輯器），先關掉內建的 AI，再用 `code .` 打開上一課的帳本。",
+    "接著裝 Python 擴充、選對右下角的 Python、學會存檔和自動存檔；第③圈看 agent 說設好了，你自己怎麼驗收。"
+  ],
+  "example": {
+    "title": "範例：右下角的 3.13 從哪裡來",
+    "lead": "上一課 `uv python pin 3.13` 釘好的版本，寫在帳本的 `.python-version` 裡。在 VS Code 下面的終端機看一眼：",
+    "code_label": "在終端機打",
+    "code": "cat .python-version",
+    "output": "3.13"
+  },
+  "quiz_intro": "先在紙上寫下答案，再按「從影片看這一題」：從出題那一秒開始，看完題目就按暫停自己想。這一頁不放解答。",
+  "quiz": [
+    {
+      "t": 289,
+      "q": "這個帳本，要按 Trust 嗎？",
+      "lead": "第一次打開帳本，VS Code 先進了受限模式（Restricted Mode）。",
+      "options": [
+        "要，帳本是自己建的",
+        "不要，先維持受限模式"
+      ],
+      "spoilers": [
+        "作者就是你",
+        "要，按 Trust"
+      ]
+    },
+    {
+      "t": 360,
+      "q": "擴充搜尋 python 跑出好幾個，要怎麼認出官方的那一個？",
+      "options": [
+        "名字裡有 Python 就好",
+        "看作者是不是 Microsoft"
+      ],
+      "spoilers": [
+        "作者要是 Microsoft",
+        "藍色勾勾"
+      ]
+    },
+    {
+      "t": 460,
+      "q": "還沒存檔，打 uv run main.py 會印出哪一句？",
+      "lead": "把 ledger 改成 PyPy，分頁上的檔名旁邊多了一個圓點。",
+      "code_label": "main.py",
+      "code": "def main():\n    print(\"Hello from PyPy!\")\n\n\nif __name__ == \"__main__\":\n    main()",
+      "options": [
+        "Hello from ledger!",
+        "Hello from PyPy!"
+      ],
+      "spoilers": [
+        "答案是舊的",
+        "跑的還是舊的"
+      ]
+    },
+    {
+      "t": 619,
+      "q": "一般的 AI 回了三條，哪一條先不要照做？",
+      "lead": "右下角改選內建的 3.9，uv run 還是照跑。",
+      "options": [
+        "選帳本 .venv 的 3.13",
+        "反正都用 uv run，選哪個都沒差",
+        "官方寫系統 Python 不支援"
+      ],
+      "spoilers": [
+        "第二條先不要",
+        "只對了一半的是"
+      ]
+    },
+    {
+      "t": 676,
+      "q": "B 這台的右下角版本也是 3.13。除了 3.13，還要看什麼？",
+      "lead": "agent 說兩台電腦都設好了，各交回一張右下角的畫面。",
+      "spoilers": [
+        "前面的名字",
+        "要寫著 ledger"
+      ]
+    }
+  ],
+  "homework_lead": "先照官方說明裝好 VS Code、關掉內建 AI、加入 code 指令，再打這兩行打開帳本：",
+  "homework_rows": [
+    "第①圈：在自己的電腦做五步：裝 VS Code、關掉內建 AI、打開帳本、裝 Python 擴充、改字存檔。",
+    "對答：打 `uv run check.py start 0-6` 拿作答檔，`screen_read.txt` 兩題截圖判讀。"
+  ],
+  "windows": "先照 0-W 第 3 章裝好 VS Code、內建終端機改成 Git Bash；裝完先關掉 VS Code，從開始選單重新打開。",
+  "homework_ask": "**下次 agent 說設好了，先問自己：**右下角應該看到什麼？",
+  "supplement": "完整步驟、設定的名字、為什麼先關 AI、Windows、官方出處",
+  "key_points": [
+    "第一次打開 VS Code 就關掉內建 AI：第①圈要練的是你自己寫得出來。",
+    "自己建的帳本按 Trust；從網路下載、不認得的資料夾先維持受限模式。",
+    "Python 擴充看作者是不是 Microsoft、旁邊有沒有藍色勾勾。",
+    "右下角要寫著 ledger（帳本自己的 .venv），不能只看版本號。",
+    "檔名旁的圓點是改了還沒存檔，這時候跑的還是舊的內容；按 ⌘S 存檔。"
+  ]
+}

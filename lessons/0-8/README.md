@@ -1,5 +1,7 @@
 # 0-8　跟 AI 學的正確姿勢：白海豹的家教協定
 
+> 影片：https://youtu.be/KjIHYiwRzws｜網頁版：https://lzrong0203.github.io/plusform-course/0-8/
+
 這課大約 40 分鐘。三圈比例 75／20／5。家教協定的全文在 [家教協定.txt](家教協定.txt)；完整的 AI 對話逐字紀錄、Windows 與桌面 App、ChatGPT 的做法、名詞小抄和官方來源，寫在 [補充.md](補充.md)。
 
 ## 1. 題目

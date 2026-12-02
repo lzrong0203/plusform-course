@@ -1,0 +1,55 @@
+{
+  "_說明": "0-W 課頁文字，寫法照 1-6.json 的 _說明與 DESIGN.md「課頁導流原則」；quiz 的 t＝題目畫面第一次出現那句的開始秒數取整數減 1。安裝課：版本輸出要在 Windows 上跑，這台電腦跑不出一樣的結果，所以沒有範例程式；課程資料夾沒有 README，作業段放影片三個「換你做」。7:42 章名「內建終端機改成 Git Bash」等於第 1 題的答案，課頁換成不洩題的說法。",
+  "updated": "2026-12-02",
+  "seo_title": "Windows 安裝 Python 教學：Git Bash、uv、VS Code 一次裝好",
+  "title_suffix": "｜Python 零基礎課 0-W",
+  "h1": "Windows 安裝 Python 教學：Git Bash、uv、VS Code 一次裝好",
+  "meta_description": "免費 Python 零基礎教學 0-W：用 Windows 的同學先看這一課，從官方網站裝好 Git for Windows（Git Bash）、uv、VS Code，再設定 VS Code 內建的終端機。全程是 Windows 11 的實際畫面，每一步講看哪裡、按哪個；x64 與 ARM 的差別、沒有管理員權限怎麼辦在補充說明。附影片章節與思考站題目。",
+  "teaches": [
+    "Windows 安裝 Python 開發環境",
+    "Git for Windows 與 Git Bash",
+    "安裝 uv",
+    "安裝 VS Code",
+    "VS Code 內建的終端機"
+  ],
+  "watch_tip": "**先看影片、跟著做。**出現「換你做」就按暫停，在自己的電腦裝一遍再回來；出現「思考站」先想好再看答案。",
+  "chapter_labels": {
+    "7:42": "第 3 章 裝 VS Code、設定內建的終端機（0-6 用）"
+  },
+  "learn": [
+    "用 Windows 的同學先看這一課：從官網裝好 **Git for Windows**（打開 Git Bash）、**uv**、**VS Code**，再設定 VS Code 內建的終端機。全程是 Windows 11 實際畫面。",
+    "三章各對到一課（Git Bash 給 0-4、uv 給 0-5、VS Code 給 0-6），可以一次看完，也可以用到再回來看。Mac 同學直接看 [[0-4|0-4]]。"
+  ],
+  "quiz_intro": "先想好答案，再按「從影片看這一題」：從出題那一秒開始，十幾秒後揭曉。這一頁不放解答。",
+  "quiz": [
+    {
+      "t": 582,
+      "q": "VS Code 下面多了一塊終端機。這是 Git Bash 嗎？",
+      "lead": "裝好 VS Code，第一次打開內建的終端機，看到這一行：",
+      "code_label": "VS Code 裡的終端機",
+      "code": "PS C:\\Users\\bear>",
+      "options": [
+        "是",
+        "不是"
+      ],
+      "spoilers": [
+        "這個是 PowerShell",
+        "最後是錢字號"
+      ]
+    }
+  ],
+  "homework_lead": "跟著影片在自己的電腦裝一遍。建議用自己的電腦；公司的電腦先問資訊人員，沒有管理員權限的電腦先看補充說明的免安裝版。",
+  "homework_rows": [
+    "第 1 章：看系統類型下載對的安裝檔，裝好 Git for Windows，在 Git Bash 打 `git --version`。",
+    "第 2 章：在 Git Bash 貼上 uv 的安裝指令，關掉再開一個新的 Git Bash，打 `uv --version`。",
+    "第 3 章：裝好 VS Code，設定內建的終端機，重新打開 VS Code 再打 `uv --version`。"
+  ],
+  "homework_ask": "**裝完問自己：**VS Code 裡的終端機，是你要的那一種嗎？",
+  "supplement": "安裝精靈每一頁怎麼選、x64 和 ARM 的差別、找不到指令怎麼辦、免安裝版",
+  "key_points": [
+    "三樣都從官方網站下載：Git for Windows（裡面有 Git Bash）、uv、VS Code。",
+    "大部分的電腦是 x64，下載選 x64；ARM 的電腦要 Windows 11，選 ARM64。",
+    "VS Code 內建的終端機一開始是 PowerShell，最後是大於符號；把預設改成 Git Bash。",
+    "裝好以後開一個新的終端機，`git --version`、`uv --version` 都印出版本就是裝好了。"
+  ]
+}

@@ -1,5 +1,7 @@
 # 1-4　數字與運算：分帳的零頭
 
+> 影片：https://youtu.be/_J7Sp6gPekk｜網頁版：https://lzrong0203.github.io/plusform-course/1-4/
+
 這課大約 40 分鐘。三圈比例 70／20／10。Windows 同學：指令在 Git Bash 照打，⌘ 換成 Ctrl（安裝見 0-W）。
 沒看過前面幾課也可以做：要會的只有 `print`、變數（等號把右邊的資料放進左邊的名字）、整數和小數（帳本的錢一律存成整數元）。
 

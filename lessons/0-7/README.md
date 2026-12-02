@@ -1,5 +1,7 @@
 # 0-7　存檔點：讓 AI 改壞了也不怕
 
+> 影片：https://youtu.be/6PC3Zff38FA｜網頁版：https://lzrong0203.github.io/plusform-course/0-7/
+
 這課大約 30 分鐘。三圈比例 75／20／5。每一步在做什麼、畫面跟影片不一樣怎麼辦、Windows 的做法、名詞小抄和官方來源，寫在 [補充.md](補充.md)。
 
 ## 1. 題目

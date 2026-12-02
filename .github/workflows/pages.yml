@@ -1,0 +1,29 @@
+# 課程網站自動上線：push 到 main（改到 site/、lessons/、course.json、路線圖）時，GitHub 跑 site/build.py，把 site/dist 放到 GitHub Pages。
+name: 課程網站
+on:
+  push:
+    branches: [main]
+    paths: ["site/**", "lessons/**", "course.json", "docs/route_map.png"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 site/build.py
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site/dist
+      - id: deployment
+        uses: actions/deploy-pages@v4

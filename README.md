@@ -3,7 +3,9 @@
 這是 YouTube 頻道「不會寫程式 plusForm」的「AI 時代的 Python 零基礎課」課程資料夾，給完全沒寫過程式的人。
 每一課都練三圈：第①圈自己寫、第②圈跟 AI 學、第③圈把事情交出去再驗收。這個資料夾放的是每一課的作業，和幫你檢查作業的程式。
 
-> 影片已上架：第 0 級（新手村）0-1～0-8、0-W（Windows 同學先看）、0-C（Lv0 關卡），以及 1-1。資料夾裡第 1、2 級各課的作業已經先放上來，影片陸續上架（[課程播放清單](https://www.youtube.com/playlist?list=PLfD9vlo8h2ME)）。
+> 影片已上架：第 0 級（新手村）0-1～0-8、0-W（Windows 同學先看）、0-C（Lv0 關卡），第 1 級 1-1～1-6 和檢核站 1-C1；其他課的作業已經先放上來，影片陸續上架（[課程播放清單](https://www.youtube.com/playlist?list=PLfD9vlo8h2ME)）。
+>
+> 網頁版（每課的重點、章節、思考站題目、作業）：https://lzrong0203.github.io/plusform-course/
 
 
 ## 依目標選路線
@@ -58,6 +60,7 @@
 | `engine/` | check.py 用的零件，不用打開 |
 | `tools/` | 老師用的工具 |
 | `tests/` | 這個課程資料夾自己的自動測試 |
+| `site/` | 課程網站的產生器（老師用：`python3 site/build.py`），網站在 https://lzrong0203.github.io/plusform-course/ |
 
 ## 第一次使用（0-5 那一課會一步一步帶你做）
 

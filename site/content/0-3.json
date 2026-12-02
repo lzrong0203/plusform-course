@@ -1,0 +1,95 @@
+{
+  "_說明": "0-3 課頁文字，寫法照 1-6.json 的 _說明與 DESIGN.md「課頁導流原則」；quiz 的 t＝題目畫面第一次出現那句的開始秒數取整數減 1（第 3 題是同一張圖上的第三問，從問出來那句算）。這一課不用安裝、不寫程式：沒有範例程式；課程資料夾沒有 README，作業段只放影片的作業，題目和答案在說明欄。",
+  "updated": "2026-12-02",
+  "seo_title": "檔案路徑是什麼？絕對路徑、相對路徑教學：零基礎一次看懂",
+  "title_suffix": "｜Python 零基礎課 0-3",
+  "h1": "檔案路徑是什麼？絕對路徑、相對路徑教學：零基礎一次看懂",
+  "meta_description": "免費 Python 零基礎教學 0-3：檔案路徑是什麼？不用安裝任何東西，Mac 用 Finder、Windows 用檔案總管並排教：在家目錄蓋出帳本資料夾，看懂路徑，分清楚絕對路徑和相對路徑，認識兩個點和波浪號，再打開副檔名和隱藏檔，最後驗收 AI 畫的資料夾樹。附影片章節、思考站題目與作業。",
+  "teaches": [
+    "檔案與資料夾",
+    "家目錄",
+    "絕對路徑",
+    "相對路徑、兩個點（..）、波浪號（~）",
+    "副檔名與隱藏檔",
+    "讀資料夾樹"
+  ],
+  "homework_minutes": 20,
+  "watch_tip": "**先看影片、先猜再看。**影片裡出現「思考站」就按暫停，想好再看答案。",
+  "learn": [
+    "同一個資料夾，你看到的是藍色圖示，電腦看到的是一串地址，叫做**路徑**。這一課不用安裝任何東西，Mac 用 Finder、Windows 用檔案總管，在家目錄蓋出帳本的資料夾。",
+    "接著分清楚**絕對路徑**和**相對路徑**，認識兩個點和波浪號，再打開副檔名和隱藏檔；最後驗收 AI 畫的資料夾樹。"
+  ],
+  "quiz_intro": "先在紙上寫下答案，再按「從影片看這一題」：從出題那一秒開始，看到揭曉。這一頁不放解答。",
+  "quiz": [
+    {
+      "t": 397,
+      "q": "notes 跟 practice 在同一層，notes 的完整地址怎麼寫？",
+      "lead": "家目錄是 /Users/bear，practice 在 code/ledger 裡。",
+      "options": [
+        "/Users/bear/code/ledger/notes",
+        "/Users/bear/notes",
+        "notes/ledger/code/bear/Users"
+      ],
+      "spoilers": [
+        "前面的路都一樣"
+      ]
+    },
+    {
+      "t": 553,
+      "q": "如果你在家目錄，要找 practice，相對路徑怎麼寫？",
+      "options": [
+        "/code/ledger/practice",
+        "code/ledger/practice",
+        "../code/ledger/practice"
+      ],
+      "spoilers": [
+        "往裡面走三層"
+      ]
+    },
+    {
+      "t": 825,
+      "q": "白海豹出的第三題：你在 data 裡，要找 code，怎麼寫？",
+      "options": [
+        "..",
+        "/code",
+        "../.."
+      ],
+      "spoilers": [
+        "每一組兩個點往上一層"
+      ]
+    },
+    {
+      "t": 882,
+      "q": "AI 畫了兩版資料夾樹。照 bear/code/ledger 唸，哪一版畫錯了？",
+      "code_kind": "file",
+      "code_label": "A 版",
+      "code": "bear/\n└── code/\n    └── ledger/\n        ├── data/\n        ├── notes/\n        └── practice/",
+      "code2_kind": "file",
+      "code2_label": "B 版",
+      "code2": "bear/\n├── code/\n└── ledger/\n    ├── data/\n    ├── notes/\n    └── practice/",
+      "options": [
+        "A 版",
+        "B 版"
+      ],
+      "spoilers": [
+        "B 的 ledger",
+        "跟 code 一樣靠左"
+      ]
+    }
+  ],
+  "homework_lead": "不用安裝任何東西，Mac 用 Finder、Windows 用檔案總管。路徑填空的題目和答案在影片說明欄，先做再看。",
+  "homework_rows": [
+    "在家目錄蓋出 code/ledger 和裡面三個資料夾，寫下 practice 的完整地址。",
+    "路徑填空六題（家目錄是 /Users/bear）：絕對路徑、波浪號開頭、相對路徑。",
+    "收尾：把 ledger 裡的三個資料夾丟到垃圾桶，code 和 ledger 留著，下一課用打字再蓋一次。"
+  ],
+  "homework_ask": "**寫完問自己：**每一題，你是從哪一個資料夾出發算的？",
+  "windows": "用檔案總管；C:\\Users\\你的名字 在 0-W 裝的 Git Bash 裡寫成 /c/Users/你的名字。",
+  "supplement": "思考站的解說、Mac 與 Windows 的按法小抄、名詞小抄、AI 家教的完整對話",
+  "key_points": [
+    "路徑是電腦找檔案的地址；斜線開頭、從最上面寫起的叫絕對路徑。",
+    "相對路徑從你現在的位置算起；兩個點（`..`）是上一層，波浪號（`~`）是家目錄。",
+    "打開副檔名，才不會把 todo.txt 存成 todo.txt.txt。",
+    "AI 畫的資料夾樹，照每一層唸出地址；ledger 該在 code 裡面，畫成並排就錯了。"
+  ]
+}

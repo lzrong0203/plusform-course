@@ -1,5 +1,7 @@
 # 0-4　終端機不可怕，順便看懂 agent 要下的指令
 
+> 影片：https://youtu.be/Y5aSvXwbIms｜網頁版：https://lzrong0203.github.io/plusform-course/0-4/
+
 > Windows：先看 0-W 第 1 章（裝好 Git for Windows、打開 Git Bash），這一課的指令都一樣。
 
 這課大約 40 分鐘。三圈比例 75／20／5。

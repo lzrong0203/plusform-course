@@ -1,5 +1,7 @@
 # 1-6　input、型別轉換，第一次認識函式呼叫
 
+> 影片：https://youtu.be/aSuwe2wkqvg｜網頁版：https://lzrong0203.github.io/plusform-course/1-6/
+
 這課大約 40 分鐘。三圈比例 70／20／10。Windows 同學：指令在 Git Bash 照打，⌘ 換成 Ctrl（安裝見 0-W）；第③圈的 `<` 只能在 Git Bash 用，PowerShell 不行（見第 2 節）。
 要會的：`print`、變數、資料型別（1-3）、`//` 和 `%`（1-4）、字串的 `strip()`、`replace()`、f-string（1-5）。
 

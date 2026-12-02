@@ -1,0 +1,16 @@
+{
+  "_說明": "課程網站的共同設定。base_url 換網域時只改這裡；pages 是要產生課頁的課號（課頁內容在 content/<課號>.json；還沒寫內容的課會先跳過，照課表順序排）。",
+  "base_url": "https://lzrong0203.github.io/plusform-course/",
+  "course_name": "AI 時代的 Python 零基礎課",
+  "channel_name": "不會寫程式 plusForm",
+  "channel_url": "https://www.youtube.com/@plusFormMathison",
+  "playlist_url": "https://www.youtube.com/playlist?list=PLfD9vlo8h2ME",
+  "repo_url": "https://github.com/lzrong0203/plusform-course",
+  "google_site_verification": "",
+  "pages": ["0-1", "0-2", "0-3", "0-W", "0-4", "0-5", "0-6", "0-7", "0-8", "0-C",
+           "1-1", "1-2", "1-3", "1-4", "1-C1", "1-5", "1-6"],
+  "extra_lessons": [
+    {"id": "0-W", "title": "Windows 同學先看：Git Bash、uv、VS Code 一次裝好", "after": "0-3"}
+  ],
+  "video_keys": {"0-0": "long"}
+}

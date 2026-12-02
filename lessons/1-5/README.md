@@ -1,5 +1,7 @@
 # 1-5　字串：索引、切片、方法、f-string
 
+> 影片：https://youtu.be/j5EEAPTNSW0｜網頁版：https://lzrong0203.github.io/plusform-course/1-5/
+
 這課大約 40 分鐘。三圈比例 70／20／10。Windows 同學：指令在 Git Bash 照打，⌘ 換成 Ctrl（安裝見 0-W）。
 要會的：`print`、變數、加了引號就是文字 `str`（1-3）、`int()` 把金額文字變成整數（1-3 第③圈用過）。
 

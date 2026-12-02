@@ -1,0 +1,107 @@
+{
+  "_說明": "1-3 課頁文字，寫法照 1-6.json 的 _說明與 DESIGN.md「課頁導流原則」；quiz 的 t＝題目畫面第一次出現那句的開始秒數取整數減 1。",
+  "updated": "2026-12-02",
+  "seo_title": "Python 資料型別教學：0.1 + 0.2 為什麼不是 0.3？int、float、str、bool、None 一次看懂",
+  "h1": "Python 資料型別教學：0.1 + 0.2 為什麼不是 0.3？",
+  "meta_description": "免費 Python 零基礎教學 1-3：認識五種資料型別 int、float、str、bool、None，用 type() 看資料是哪一種；加了引號的 100 還能跟數字相加嗎？請 AI 家教用記帳的例子解釋 0.1 + 0.2，再替「金額文字轉成整數元」的轉換機寫案例，驗收 AI 寫的程式。附影片章節、思考站題目與作業。",
+  "teaches": [
+    "Python 資料型別",
+    "int、float、str、bool、None",
+    "type()",
+    "浮點誤差",
+    "替程式寫測試案例"
+  ],
+  "homework_minutes": 40,
+  "watch_tip": "**先看影片、先猜再看。**影片裡出現「思考站」就按暫停，想好再看答案。",
+  "learn": [
+    "這一課認識五種**資料型別**：`int` 整數、`float` 小數、`str` 文字、`bool`（True／False）、`None` 還沒有值，用 `type()` 看資料是哪一種。",
+    "果凍兔把加了引號的午餐和飲料加起來；熊請 AI 家教解釋 0.1 + 0.2，再用自己的話寫回去請它挑錯；最後替轉換機寫案例，驗收 AI 寫的程式。"
+  ],
+  "example": {
+    "title": "範例程式：用 type() 看型別",
+    "lead": "影片第①圈的第一支程式。存成 `types.py`，在終端機打 `uv run types.py` 跑跑看。",
+    "filename": "types.py",
+    "code": "print(type(120))\nprint(type(0.1))\nprint(type(\"午餐\"))\nprint(type(True))\nprint(type(None))",
+    "output": "<class 'int'>\n<class 'float'>\n<class 'str'>\n<class 'bool'>\n<class 'NoneType'>"
+  },
+  "quiz_intro": "先在紙上寫下答案，再按「從影片看這一題」：從出題那一秒開始，看完題目再揭曉。這一頁不放解答。",
+  "quiz": [
+    {
+      "t": 153,
+      "q": "這五行各印出哪一種型別？",
+      "code": "print(type(120.0))\nprint(type(\"120\"))\nprint(type(-35))\nprint(type(\"True\"))\nprint(type(\"\"))",
+      "spoilers": [
+        "float、str、int、str、str",
+        "第一行是 float"
+      ]
+    },
+    {
+      "t": 216,
+      "q": "果凍兔把午餐和飲料加起來，會印出什麼？",
+      "code_label": "lunch.py",
+      "code": "lunch = \"100\"\ndrink = 20\nprint(lunch + drink)",
+      "options": [
+        "120",
+        "10020",
+        "錯誤訊息"
+      ],
+      "spoilers": [
+        "會跳出 TypeError",
+        "不能直接跟整數相加"
+      ]
+    },
+    {
+      "t": 469,
+      "q": "熊寫的三句，哪一句跟家教的回答對不上？",
+      "lead": "熊讀完家教對 0.1 + 0.2 的解釋，把自己的理解寫成三句，貼回去請它挑錯：",
+      "options": [
+        "0.1 存不剛好",
+        "只有 0.1 會這樣",
+        "錢存成整數元，就沒問題"
+      ],
+      "spoilers": [
+        "第二句對不上",
+        "不只 0.1"
+      ]
+    },
+    {
+      "t": 652,
+      "q": "熊的四組案例，跟需求卡比，少了哪一種寫法？",
+      "lead": "需求卡寫著：有人打 `120`，有人打 `1,200`，有人打 `85元`。",
+      "code_label": "熊的 cases.txt",
+      "code": "\"120\" -> 120\n\"85元\" -> 85\n\" 35 \" -> 35\n\"0\" -> 0",
+      "spoilers": [
+        "漏了有逗號的金額",
+        "少了 1,200"
+      ]
+    }
+  ],
+  "homework_lead": "作業在課程資料夾（0-7 用 git clone 下載過）。在終端機打這三行，把這課的起點檔複製到你的帳本：",
+  "homework_rows": [
+    "第①圈：types.txt 猜 4 題型別；entry.py 寫帳本的一筆帳，金額、備註、還沒填的發票號碼各用對的型別。",
+    "第②圈：my_words.md 請家教解釋 0.1 + 0.2，用自己的話寫三句請它挑錯（自評）。",
+    "第③圈：cases.txt 替轉換機寫 5 組案例，一組找連正確版都轉不了的金額，行尾加 # 已知會當掉。"
+  ],
+  "homework_ask": "**第③圈交件前問自己：**你寫的每一組，各能抓到哪一個壞版本？",
+  "key_points": [
+    "有引號的是文字 str（`\"120\"`、`\"True\"`、`\"\"` 都是）；有小數點的是 float，`120.0` 也是。",
+    "`True`、`False` 是 bool；`None` 是還沒有值，不是 0。",
+    "`\"100\" + 20` 會跳出 TypeError：文字不能直接跟整數相加，要先拿掉引號。",
+    "大部分的小數電腦存不剛好，不只 0.1；帳本的錢存成整數元，加起來剛好。",
+    "案例要對照需求卡的每一種寫法：熊的四組漏了有逗號的金額。"
+  ],
+  "reference": [
+    {
+      "text": "帳本的一筆帳",
+      "path": "lessons/1-3/reference/entry.py",
+      "note": "第①圈的正確版，做完作業再看"
+    },
+    {
+      "text": "轉換機",
+      "path": "lessons/1-3/reference/to_yuan.py",
+      "note": "第③圈驗收用的正確版，做完作業再看"
+    }
+  ],
+  "supplement": "家教的完整對話、官方文件原文、容易誤會的細節、案例表寫法",
+  "title_suffix": "｜Python 零基礎課 1-3"
+}

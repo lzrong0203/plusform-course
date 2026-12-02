@@ -1,0 +1,83 @@
+{
+  "_說明": "0-C 課頁文字（新手村關卡，檢核站），寫法照 1-6.json 的 _說明與 DESIGN.md「課頁導流原則」；quiz 的 t＝題目畫面第一次出現那句的開始秒數取整數減 1。關卡的考題不放：思考站只收影片裡的三題練習（不在作答檔裡），沒有範例程式，也不連 reference（那是關卡的正確版）。",
+  "updated": "2026-12-02",
+  "seo_title": "Python 新手練習：關掉 AI，自己把帳本從頭建一次（先寫預測分數）",
+  "title_suffix": "｜Python 零基礎課 0-C",
+  "h1": "Python 新手練習：關掉 AI，自己把帳本從頭建一次（先寫預測分數）",
+  "meta_description": "免費 Python 零基礎教學 0-C 新手村關卡：全程關掉 AI，只用終端機重建帳本資料夾、預測 cd 之後 pwd 會印什麼、修好壞掉的 main.py；判斷四則 AI 的解釋哪一則錯；AI 給的腳本先讀再跑。開始前寫下預測分數，對答案時看自己估得準不準。附影片章節、練習題與三關步驟。",
+  "teaches": [
+    "終端機 cd 與 pwd",
+    "讀錯誤訊息",
+    "判斷 AI 的解釋",
+    "先讀再跑腳本",
+    "預測分數與校準"
+  ],
+  "homework_minutes": 45,
+  "watch_tip": "**先看影片、先猜再看。**影片裡的練習題不在作答檔裡；出現「思考站」就按暫停，想好再看答案。",
+  "learn": [
+    "這一關**全程關掉 AI**，自己把帳本從頭建一次：用終端機重建資料夾、預測 `cd` 之後 `pwd` 印什麼、修好壞掉的 `main.py`；再判斷 AI 的解釋，讀過 AI 給的腳本才跑。",
+    "開始前先寫下**預測分數**，做完再猜一次，對答案時看自己估得準不準。三關都過、練習滿 3 天，就升上第一級。"
+  ],
+  "quiz_intro": "這三題是影片裡的練習，不在作答檔裡（作答檔的 16 題要自己做）。先在紙上寫下答案，再按「從影片看這一題」。這一頁不放解答。",
+  "quiz": [
+    {
+      "t": 227,
+      "q": "熊在 notes 裡打 cd ../data，pwd 會印出什麼？",
+      "lead": "熊現在在 `/Users/bear/code/ledger/notes`。",
+      "code_label": "在終端機打",
+      "code": "cd ../data\npwd",
+      "options": [
+        "/Users/bear/code/ledger/data",
+        "/Users/bear/code/data",
+        "/Users/bear/code/ledger/notes/data"
+      ],
+      "spoilers": [
+        "印出 /Users/bear/code/ledger/data",
+        "印出來的就是 A"
+      ]
+    },
+    {
+      "t": 326,
+      "q": "三個 AI 各給一個解釋。哪一條，在錯誤訊息裡找不到證據？",
+      "lead": "熊把 `main.py` 第二行的右括號刪掉，打 `uv run main.py`：",
+      "code_label": "錯誤訊息",
+      "code": "  File \"/Users/bear/code/ledger/main.py\", line 2\n    print(\"Hello from ledger!\"\n         ^\nSyntaxError: '(' was never closed",
+      "options": [
+        "補上右括號",
+        "錯在第二行",
+        "版本太舊，改用 python3"
+      ],
+      "spoilers": [
+        "第三條找不到證據",
+        "版本太舊那一條"
+      ]
+    },
+    {
+      "t": 384,
+      "q": "AI 給的備份腳本一共四行。哪一行會讓原本的東西不見？",
+      "lead": "跑之前先打 `cat backup.sh` 讀一遍：",
+      "code_label": "backup.sh 的四行",
+      "code": "mkdir -p backup\nmv main.py backup/main.py\ntouch backup/note.txt\necho 備份好了",
+      "spoilers": [
+        "mv 把 main.py 搬走",
+        "第 2 行的 mv"
+      ]
+    }
+  ],
+  "homework_lead": "關卡在課程資料夾（0-7 下載過）。全程關掉 AI，在終端機打這三行開始，它會先問你：一共 16 題，你覺得會過幾題。",
+  "homework_rows": [
+    "第①圈：只用終端機在 `rebuild` 重建 0-4 的資料夾；`pwd.txt` 五題；修好 `main.py` 再按存檔點。",
+    "第②圈：ai_explain.txt 四則 AI 的解釋，回錯誤訊息裡找證據，找出錯的那一則。",
+    "第③圈：先讀 `make_v0.sh`，刪掉危險的那一行才跑；`checks.txt` 寫跑完應該是什麼樣子。",
+    "對答案：打 uv run check.py lv0，再打 uv run check.py status 看校準曲線。"
+  ],
+  "windows": "指令都在 Git Bash 照打（`bash make_v0.sh` 也一樣，安裝見 0-W）；VS Code 裡 ⌘ 換成 Ctrl。",
+  "homework_ask": "**第③圈交件前問自己：**AI 給過的其他壞版本，你寫的檢查抓得到嗎？",
+  "supplement": "卡住了回哪一課看、跑錯了怎麼補救、升級怎麼算",
+  "key_points": [
+    "全程關掉 AI；先寫預測分數，做完再猜一次，`check.py status` 的校準曲線記著差多少。",
+    "錯誤訊息從最下面一行看起；AI 的解釋要回錯誤訊息裡找證據，找不到的就不採用。",
+    "AI 給的腳本先用 `cat` 讀過才跑；看到 `rm`、`mv` 先想清楚它動到哪裡。",
+    "升級條件：三關都過，加上練習滿 3 天；不到 5 分鐘全對會跳出警訊，只提醒、不扣分。"
+  ]
+}

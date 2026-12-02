@@ -1,0 +1,146 @@
+{
+  "_說明": "0-5 課頁文字，寫法照 1-6.json 的 _說明與 DESIGN.md「課頁導流原則」；quiz 的 t＝題目畫面第一次出現那句的開始秒數取整數減 1。",
+  "updated": "2026-12-02",
+  "seo_title": "Mac 安裝 Python 教學：用 uv 跑起第一支程式，看懂一行安裝指令能不能信",
+  "title_suffix": "｜Python 零基礎課 0-5",
+  "h1": "Mac 安裝 Python 教學：用 uv 跑起第一支程式，看懂一行安裝指令能不能信",
+  "meta_description": "免費 Python 零基礎教學 0-5：在 Mac 裝好蘋果的開發工具和 uv，把帳本變成 Python 專案，用 uv run 跑起第一支程式；順便弄懂 PATH，學會判斷「curl … | sh」這種安裝指令能不能貼上。附影片章節、思考站題目與作業。",
+  "teaches": [
+    "Mac 安裝 Python",
+    "uv 安裝與 uv run",
+    "PATH 是什麼",
+    "uv init、uv python pin",
+    "系統 Python 與專案自己的 Python",
+    "判斷安裝指令能不能信"
+  ],
+  "homework_minutes": 45,
+  "watch_tip": "**先看影片、先猜再看。**影片裡出現「思考站」就按暫停，想好再看答案。",
+  "learn": [
+    "這一課在自己的 Mac 裝好蘋果的開發工具和 **uv**，把上一課的帳本變成 Python 專案，用 `uv run main.py` 跑起第一支程式。",
+    "順便弄懂 **PATH** 是什麼、電腦上為什麼會有兩份 Python；也學會判斷一行「`curl … | sh`」安裝指令能不能貼上。"
+  ],
+  "example": {
+    "title": "範例程式：uv init 建好的 main.py",
+    "lead": "`uv init` 幫帳本建好的第一支程式。在帳本裡打 `uv run main.py` 跑它：",
+    "filename": "main.py",
+    "code": "def main():\n    print(\"Hello from ledger!\")\n\n\nif __name__ == \"__main__\":\n    main()",
+    "output": "Hello from ledger!"
+  },
+  "quiz_intro": "先在紙上寫下答案，再按「從影片看這一題」：從出題那一秒開始，看完題目就按暫停自己想。這一頁不放解答。",
+  "quiz": [
+    {
+      "t": 185,
+      "q": "哪一行比較能放心貼上？",
+      "code_label": "兩行很像的安裝指令",
+      "code": "curl -LsSf https://astral.sh/uv/install.sh | sh\ncurl -LsSf http://uv.example.com/install | sh",
+      "options": [
+        "第一行：https 開頭、astral.sh",
+        "第二行：http 開頭、沒看過的網址"
+      ],
+      "spoilers": [
+        "第一行比較能放心",
+        "是同一家"
+      ]
+    },
+    {
+      "t": 265,
+      "q": "剛裝好 uv，在同一個視窗打 uv --version，會怎樣？",
+      "code_label": "在終端機打",
+      "code": "uv --version",
+      "options": [
+        "印出 uv 的版本",
+        "找不到這個指令"
+      ],
+      "spoilers": [
+        "command not found",
+        "找不到 uv 這個指令"
+      ]
+    },
+    {
+      "t": 347,
+      "q": "python3 --version 印出的是哪一份 Python？",
+      "lead": "第一步裝的開發工具，順便帶了一份 Python。",
+      "code_label": "在終端機打",
+      "code": "python3 --version",
+      "options": [
+        "這門課要用的 3.13",
+        "開發工具帶來的那一份"
+      ],
+      "spoilers": [
+        "Python 3.9.6",
+        "印出 3.9"
+      ]
+    },
+    {
+      "t": 604,
+      "q": "一般的 AI 回了三條，哪一條先不要照做？",
+      "lead": "果凍兔隔天開新的終端機，打 `uv run main.py` 跑不起來：",
+      "code_label": "果凍兔貼給家教的錯誤訊息",
+      "code": "error: Failed to spawn: main.py\ncause: No such file or directory",
+      "options": [
+        "先打 pwd，看看你在哪裡",
+        "走進放 main.py 的資料夾，再跑一次",
+        "改打 python3 main.py 就好"
+      ],
+      "spoilers": [
+        "第三條先不要",
+        "改打 python3 會用到系統"
+      ]
+    },
+    {
+      "t": 694,
+      "q": "第三行，用的是系統 Python 嗎？",
+      "lead": "熊先寫下 doctor.py 在帳本裡用 uv run 跑，應該印出的三行：",
+      "code_label": "熊寫下的預期",
+      "code": "Python 版本：3.13\n在帳本的環境裡：是\n用的是系統 Python：？",
+      "options": [
+        "否",
+        "是"
+      ],
+      "spoilers": [
+        "用的是系統 Python：否",
+        "不是跟著開發工具來的那一份"
+      ],
+      "code_kind": "file"
+    },
+    {
+      "t": 900,
+      "q": "版本寫成 3.13.18，算對嗎？",
+      "lead": "果凍兔的作答檔，版本那一行照下載時看到的寫：",
+      "code_label": "果凍兔寫的第一行",
+      "code": "Python 版本：3.13.18",
+      "options": [
+        "不算對",
+        "算對"
+      ],
+      "spoilers": [
+        "只有兩段",
+        "要寫得一模一樣"
+      ],
+      "code_kind": "file"
+    }
+  ],
+  "homework_lead": "作業從裝開發工具開始。先在終端機打這兩行（跳出視窗就按「安裝」）：",
+  "homework_rows": [
+    "第①圈：照影片五步裝好 uv、把帳本變成 Python 專案，`uv run main.py` 印出 `Hello from ledger!`。",
+    "下載課程資料夾，照 README 搬好，打 `uv run check.py setup ~/code/ledger`。",
+    "第③圈：寫兩個作答檔：錯誤訊息配對 3 題、`doctor.py` 應該印出的三行。"
+  ],
+  "windows": "先看 0-W 第 1、2 章裝好 Git Bash 和 uv，再從這一課第①圈的第四步接著看；其他差別寫在補充。",
+  "homework_ask": "**第③圈交件前問自己：**你寫的預期，能抓到哪一個寫錯的 doctor.py？",
+  "supplement": "指令與名詞小抄、畫面跟影片不一樣時、Windows、官方來源",
+  "key_points": [
+    "安裝指令貼上前先看網址：官方網域、`https` 開頭才貼；uv 的官網是 docs.astral.sh。",
+    "剛裝好 uv 找不到指令，是 PATH 還沒更新：關掉終端機、開新視窗再打。",
+    "開發工具帶來的 `python3` 是系統 Python（3.9）；這門課一律 `uv run`，用帳本的 3.13。",
+    "跑不起來先打 `pwd` 看自己在哪個資料夾，不要改打 `python3` 繞過去。",
+    "預期要跟程式印的一模一樣：程式印 3.13，寫 3.13.18 就對不上。"
+  ],
+  "reference": [
+    {
+      "text": "doctor.py",
+      "path": "lessons/0-5/reference/doctor.py",
+      "note": "第③圈的正確版，做完作業再看"
+    }
+  ]
+}

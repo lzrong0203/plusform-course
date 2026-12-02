@@ -1,0 +1,113 @@
+{
+  "_說明": "1-6 課頁的文字（手寫），也是之後每一課課頁的範本：新課頁複製這份改。課頁的工作是把人帶去看影片，不是取代影片（site/DESIGN.md「課頁導流原則」）。章節、作業、依據由 build.py 從 videos.json（說明欄定稿）與 lessons/<課號>/README.md 自動帶入。作業太長時用 homework_rows 寫短版、windows 寫短版（一句，不用反引號，build.py 自動標程式碼）。思考站只放題目和選項，答案在影片裡；每題的 spoilers 是洩答案的字，build.py 會檢查它們只出現在 key_points（收在「看完影片再打開」）裡，或完全不出現。不要加 answers、notes 這類逐題詳解或完整程式的欄位，build.py 會擋；完整程式用 reference 連到課程資料夾；supplement 寫補充.md 裡有什麼（連結文字「補充：…」）。課程資料夾沒有 README 的課（0-1、0-2 這類）可以省略 example、quiz，有紙筆作業才寫 homework_rows。字數上限寫在 build.py 的 LESSON_LIMITS。行內可以用 `程式碼`、**粗體**、[文字](網址)、[[課號|顯示的字]]。",
+  "updated": "2026-12-02",
+  "seo_title": "Python input 教學：input 拿到的是字串還是數字？型別轉換與 ValueError",
+  "title_suffix": "｜Python 零基礎課 1-6",
+  "h1": "Python input 教學：input 拿到的是字串還是數字？型別轉換與 ValueError",
+  "meta_description": "免費 Python 零基礎教學 1-6：用 input 讓程式停下來問你，第一次認識函式呼叫（len、int、float 放什麼進去、拿回什麼）和型別轉換；記帳程式跳出 ValueError，先弄懂意思再自己修，最後用 inputs.txt 從檔案餵輸入，驗收 AI 寫的程式。附影片章節、思考站題目與作業。",
+  "teaches": [
+    "Python input()",
+    "函式呼叫：引數與回傳值",
+    "len()、int()、float()",
+    "型別轉換",
+    "ValueError",
+    "從檔案餵輸入（重新導向）"
+  ],
+  "homework_minutes": 40,
+  "watch_tip": "**先看影片、先猜再看。**影片裡出現「思考站」就按暫停，想好再看答案。",
+  "chapter_labels": {
+    "3:42": "第①圈 input 讓程式停下來等你打字、熊的記帳程式"
+  },
+  "learn": [
+    "這一課學 `input`：讓程式停下來等你打字，順便第一次把**函式呼叫**講清楚：`len`、`int`、`float` 放什麼進去、拿回什麼。",
+    "打進來的金額要拿去算，會碰到**型別轉換**。熊的記帳程式照收據打了 1,200 就當掉，跳出 ValueError；最後用 `inputs.txt` 從檔案餵輸入，驗收 AI 寫的記帳程式。"
+  ],
+  "example": {
+    "title": "範例程式：函式呼叫長這樣",
+    "lead": "影片第①圈的第一支程式。存成 `call.py`，在終端機打 `uv run call.py` 跑跑看。",
+    "filename": "call.py",
+    "code": "n = len(\"午餐\")\nprint(n)\nx = int(\"120\")\nprint(x + 1)\nprint(len(\"2026-11-07\"))",
+    "output": "2\n121\n10"
+  },
+  "quiz_intro": "先在紙上寫下答案，再按「從影片看這一題」：從出題那一秒開始，二三十秒後揭曉。這一頁不放解答。",
+  "quiz": [
+    {
+      "t": 155,
+      "q": "這三行各印出什麼？",
+      "code": "s = \"85\"\nprint(len(s))\nprint(int(s) + 15)\nprint(float(s))",
+      "spoilers": [
+        "2、100、85.0",
+        "85.0"
+      ]
+    },
+    {
+      "t": 235,
+      "q": "熊打 12 和 3，第三行會印出什麼？",
+      "code": "a = input(\"第一個數字：\")\nb = input(\"第二個數字：\")\nprint(a + b)",
+      "options": [
+        "123",
+        "15",
+        "錯誤訊息"
+      ],
+      "spoilers": [
+        "印出 123",
+        "一定是字串"
+      ]
+    },
+    {
+      "t": 490,
+      "q": "收據打了 1,200，記帳程式當掉了。熊要怎麼改？",
+      "code": "amount = int(input(\"金額：\"))",
+      "code2_label": "錯誤訊息的最後一行",
+      "code2": "ValueError: invalid literal for int() with base 10: '1,200'",
+      "options": [
+        "把 int 換成 float",
+        "把 int 拿掉",
+        "先用 replace 拿掉逗號"
+      ],
+      "spoilers": [
+        ".replace(\",\", \"\")"
+      ]
+    },
+    {
+      "t": 646,
+      "q": "從檔案餵輸入，畫面會長怎樣？",
+      "lead": "熊用 `<` 把 `inputs.txt` 餵給記帳程式：",
+      "code_label": "inputs.txt",
+      "code": "午餐\n1,200",
+      "code2_label": "在終端機打",
+      "code2": "uv run add.py < inputs.txt",
+      "options": [
+        "跟手打的一樣",
+        "提示的字黏在一起",
+        "什麼都不印"
+      ],
+      "spoilers": [
+        "品項：金額：",
+        "黏在結果前面"
+      ]
+    }
+  ],
+  "homework_lead": "作業在課程資料夾（0-7 用 git clone 下載過）。在終端機打這三行，把這課的起點檔複製到你的帳本：",
+  "homework_rows": [
+    "第①圈：guess.txt 先猜 8 題；bill.py 用 input() 做分帳機，總金額打 1,450 也要收得下。",
+    "第②圈：ai_ask.txt 判斷家教對 ValueError 的解釋；my_ask.md 拿自己的錯誤訊息問家教，自己修。",
+    "第③圈：inputs.txt 寫要打的字，expected.txt 寫應該印出來的三行，三個壞版本都要抓到。"
+  ],
+  "windows": "指令在 Git Bash 照打（安裝見 0-W）；< 只能在 Git Bash 用，check.py 不靠它，PowerShell 也能跑。",
+  "homework_ask": "**第③圈交件前問自己：**你準備的輸入，能抓到哪一個錯誤版本？",
+  "key_points": [
+    "函式是別人寫好的一段程式：寫名字加括號是呼叫，括號裡放引數，交回來的是回傳值。",
+    "`input()` 先印提示的字、等你打字，交回來的一定是字串；要拿去算先轉成數字（型別轉換）。",
+    "`int()` 收到有逗號的字串會出現 ValueError，先用 `.replace(\",\", \"\")` 拿掉逗號。",
+    "`uv run add.py < inputs.txt` 從檔案餵輸入（重新導向），提示的字會黏在結果前面。"
+  ],
+  "supplement": "家教的完整對話、官方文件原文、Windows 的小坑",
+  "reference": [
+    {
+      "text": "完整的記帳程式",
+      "path": "lessons/1-6/reference/add.py",
+      "note": "第③圈驗收用的正確版，做完作業再看"
+    }
+  ]
+}

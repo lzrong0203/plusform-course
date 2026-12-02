@@ -1,0 +1,108 @@
+{
+  "_說明": "1-2 課頁文字，寫法照 1-6.json 的 _說明與 DESIGN.md「課頁導流原則」；quiz 的 t＝題目畫面第一次出現那句的開始秒數取整數減 1。",
+  "updated": "2026-12-02",
+  "seo_title": "Python 變數教學：等號不是等於，是「放進去」（追蹤表、中文名字、sum 撞名）",
+  "title_suffix": "｜Python 零基礎課 1-2",
+  "h1": "Python 變數教學：等號不是等於，是「放進去」",
+  "meta_description": "免費 Python 零基礎教學 1-2：變數就是幫資料取名字。看懂 Python 的等號，用追蹤表一行一行追名字裡放了什麼；自己寫三筆花費的合計、看懂打錯大小寫的 NameError；AI 建議用中文名字時先查證再決定，也看懂把名字取成 sum 為什麼會當掉。附影片章節、思考站題目與作業。",
+  "teaches": [
+    "Python 變數",
+    "等號：把值放進名字",
+    "追蹤表",
+    "名字的規定與習慣",
+    "NameError",
+    "不要蓋掉 sum 這類內建名字"
+  ],
+  "homework_minutes": 40,
+  "watch_tip": "**先看影片、先猜再看。**影片裡出現「思考站」就按暫停，想好再看答案。",
+  "learn": [
+    "這一課學**變數**：幫資料取名字。Python 的等號不是「等於」，是把右邊的值「放進」左邊的名字；用**追蹤表**寫出每一行跑完，名字裡放的是什麼。",
+    "接著自己寫三筆花費的合計，看懂打錯大小寫的 NameError；AI 建議改用中文名字時先查證再決定；最後一個一個跑 AI 的三個版本，跟預期比。"
+  ],
+  "example": {
+    "title": "範例程式：用名字把三筆加起來",
+    "lead": "影片第①圈熊寫的 `today.py`（作業檔裡只有每一步的註解，可以跟著打）。在帳本資料夾打 `uv run lessons/1-2/today.py` 跑跑看。",
+    "filename": "today.py",
+    "code": "breakfast = 45\nlunch = 120\nbus = 30\ntotal = breakfast + lunch + bus\nprint(\"今天花了\", total, \"元\")",
+    "output": "今天花了 195 元"
+  },
+  "quiz_intro": "先在紙上寫下答案，再按「從影片看這一題」：從出題那一秒開始，影片會停下來問你，再揭曉。這一頁不放解答。",
+  "quiz": [
+    {
+      "t": 96,
+      "q": "熊的錢包：第四行會印出什麼？",
+      "code_label": "wallet.py",
+      "code": "money = 100\nprint(money)\nmoney = money - 35\nprint(money)",
+      "spoilers": [
+        "印出 65",
+        "六十五"
+      ]
+    },
+    {
+      "t": 203,
+      "q": "果凍兔也寫了一份，少了一樣東西。第三行會印出什麼？",
+      "code": "money = 100\nmoney - 35\nprint(money)",
+      "spoilers": [
+        "印出 100",
+        "money 不會變",
+        "沒有放進任何名字"
+      ]
+    },
+    {
+      "t": 463,
+      "q": "熊決定先不改成中文名字，寫下三個理由。哪一條是站得住的理由？",
+      "lead": "AI 建議把名字改成中文。熊先在 `try.py` 試過，能跑：",
+      "code_label": "try.py",
+      "code": "早餐 = 45\nprint(早餐)",
+      "options": [
+        "切換輸入法，容易打錯符號",
+        "Python 自己規定只用英文，所以是錯的",
+        "程式會跑得比較慢"
+      ],
+      "spoilers": [
+        "第一條站得住",
+        "容易打出全形"
+      ]
+    },
+    {
+      "t": 542,
+      "q": "AI 交回三個版本，第三個也印了六行。跟熊的預期比，哪一行對不上？",
+      "lead": "熊先把收據應該印出的六行寫進預期：",
+      "code_label": "expected.txt",
+      "code": "早餐 45 元\n午餐 120 元\n公車 30 元\n合計 195 元\n飲食 165 元\n錢包剩下 305 元",
+      "spoilers": [
+        "最後一行",
+        "錢包那一行不對"
+      ]
+    }
+  ],
+  "homework_lead": "作業在課程資料夾（0-7 用 git clone 下載過）。在終端機打這三行，把這課的起點檔複製到你的帳本：",
+  "homework_rows": [
+    "第①圈：trace.txt 追蹤表 6 題（先在紙上畫）；total.py 寫果凍兔三筆花費的合計。",
+    "第②圈：ai_review.txt 判斷 4 則 AI 意見；record.md 寫你的第一張判讀紀錄（自評）。",
+    "第③圈：照需求卡，把果凍兔收據的預期輸出寫進 expected.txt，抓出 AI 的三個壞版本。",
+    "對答案：寫好存檔，回到課程資料夾打 uv run check.py 1-2。"
+  ],
+  "windows": "指令在 Git Bash 照打（安裝見 0-W）；VS Code 裡 ⌘ 換成 Ctrl。",
+  "homework_ask": "**第③圈交件前問自己：**你寫的預期，能抓到哪一個壞版本？",
+  "supplement": "等號與追蹤表、中文名字的官方說法、sum 為什麼會當掉",
+  "key_points": [
+    "等號是「放進去」：右邊先算好，再放進左邊的名字；`money = money - 35` 會換掉原本的值。",
+    "只寫 `money - 35`、前面沒有等號：有算出結果，可是沒放進任何名字，money 不會變。",
+    "名字用字母、數字、底線，不能數字開頭；大小寫不同就是不同的名字，打錯是 NameError。",
+    "中文名字 Python 3 可以用；熊先不用，是因為切輸入法容易打出全形括號。",
+    "不要把名字取成 `sum`、`print` 這種 Python 本來就有的名字，會蓋掉原本的功能。"
+  ],
+  "reference": [
+    {
+      "text": "合計",
+      "path": "lessons/1-2/reference/total.py",
+      "note": "第①圈的正確版，做完作業再看"
+    },
+    {
+      "text": "果凍兔的收據",
+      "path": "lessons/1-2/reference/receipt.py",
+      "note": "第③圈驗收用的正確版"
+    }
+  ]
+}

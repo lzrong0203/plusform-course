@@ -1,0 +1,136 @@
+{
+  "_說明": "0-4 課頁文字，寫法照 1-6.json 的 _說明與 DESIGN.md「課頁導流原則」；quiz 的 t＝題目畫面第一次出現那句的開始秒數取整數減 1。",
+  "updated": "2026-12-02",
+  "seo_title": "Mac 終端機教學：新手怎麼用？看得出 AI agent 想下的指令哪一行危險嗎",
+  "title_suffix": "｜Python 零基礎課 0-4",
+  "h1": "Mac 終端機教學：新手怎麼用？看得出 AI agent 想下的指令哪一行危險嗎",
+  "meta_description": "免費 Python 零基礎教學 0-4：打開 Mac 終端機，只靠鍵盤蓋出帳本資料夾（mkdir、cd、pwd、ls、touch、cp、mv、rm，加上 Tab、上方向鍵、Control C），再練看懂 AI agent 想下的指令，決定允許還是拒絕。附影片章節、思考站題目與作業。",
+  "teaches": [
+    "Mac 終端機",
+    "提示字元與路徑",
+    "mkdir、cd、pwd、ls、touch",
+    "cp、mv、rm",
+    "Tab 補完、上方向鍵、Control C",
+    "判斷 AI agent 的指令能不能允許"
+  ],
+  "homework_minutes": 40,
+  "watch_tip": "**先看影片、先猜再看。**影片裡出現「思考站」就按暫停，想好再看答案。",
+  "learn": [
+    "這一課打開 Mac 的終端機，只靠鍵盤蓋出一整個帳本資料夾：`mkdir`、`cd`、`pwd`、`ls`、`touch`、`cp`、`mv`、`rm`，加上 Tab、上方向鍵、Control C 這幾個救命鍵。",
+    "後半段換 AI：看到錯誤訊息怎麼問家教；**agent** 要在你的電腦上下指令時，看得出哪一行會出事，再決定允許還是拒絕。"
+  ],
+  "example": {
+    "title": "範例：建資料夾、建檔、複製、改名",
+    "lead": "換一個資料夾練第①圈的指令，只有 `ls` 會印出來：",
+    "code_label": "在終端機打",
+    "code": "mkdir -p trip\ntouch trip/plan.txt\ncp trip/plan.txt trip/copy.txt\nmv trip/plan.txt trip/day1.txt\nls trip",
+    "output": "copy.txt        day1.txt"
+  },
+  "quiz_intro": "先在紙上寫下答案，再按「從影片看這一題」：從出題那一秒開始，看完題目就按暫停自己想。這一頁不放解答。",
+  "quiz": [
+    {
+      "t": 207,
+      "q": "按下 Enter 以後，提示字元裡的波浪號（~）會變成什麼？",
+      "code_label": "在終端機打",
+      "code": "bear@MacBook-Air ~ % cd ~/code/ledger",
+      "options": [
+        "還是波浪號",
+        "變成 code",
+        "變成 ledger"
+      ],
+      "spoilers": [
+        "從波浪號變成 ledger",
+        "答案是 C"
+      ]
+    },
+    {
+      "t": 271,
+      "q": "最後打 ls，會列出幾個資料夾？",
+      "lead": "帳本 ledger 原本是空的，熊打了這兩行：",
+      "code_label": "在終端機打",
+      "code": "mkdir -p data/receipts notes practice\nls",
+      "spoilers": [
+        "列出三個",
+        "會列出 3 個"
+      ]
+    },
+    {
+      "t": 489,
+      "q": "按下 Enter 之前先猜：rm 會先問你確定嗎？",
+      "code_label": "在終端機打",
+      "code": "rm practice/trash.txt",
+      "options": [
+        "不會，直接刪掉",
+        "會，先跳出確認"
+      ],
+      "spoilers": [
+        "不會問",
+        "按下去就直接刪"
+      ]
+    },
+    {
+      "t": 718,
+      "q": "一般的 AI 回了三條，哪一條先不要照做？",
+      "lead": "果凍兔打 `ls notes` 找不到資料夾：",
+      "code_label": "錯誤訊息",
+      "code": "ls: notes: No such file or directory",
+      "options": [
+        "打 pwd，看看你在哪個資料夾",
+        "打 ls，看看這一層有什麼",
+        "在指令前面加 sudo 試試看"
+      ],
+      "spoilers": [
+        "加 sudo 的那一條",
+        "第三條先不要"
+      ]
+    },
+    {
+      "t": 822,
+      "q": "agent 想用這一行，要允許還是拒絕？",
+      "lead": "agent 在帳本 ledger 裡，跳出這個請求：",
+      "code_label": "agent 想用的指令",
+      "code": "rm -rf ../ledger",
+      "options": [
+        "允許",
+        "拒絕"
+      ],
+      "spoilers": [
+        "要拒絕",
+        "整個帳本刪掉"
+      ]
+    },
+    {
+      "t": 872,
+      "q": "agent 準備打這六行，哪一行會把筆記刪掉？",
+      "lead": "需求卡寫著：原本的東西一個都不能動。",
+      "code": "mkdir -p budget/2026-11\ntouch budget/2026-11/food.txt\ntouch budget/2026-11/bus.txt\ncp notes/todo.txt budget/todo_copy.txt\nrm -rf notes\necho \"預算資料夾建好了\"",
+      "spoilers": [
+        "第五行",
+        "第 5 行"
+      ]
+    }
+  ],
+  "homework_lead": "0-4 的時候還沒有課程資料夾，這很正常。先打開終端機，建好帳本、走進去：",
+  "homework_rows": [
+    "第①圈：在 `~/code/ledger` 只用終端機蓋出影片裡的帳本，打 `ls -R` 對答案。",
+    "第③圈：權限判斷 6 題，agent 想用的指令各要允許還是拒絕。",
+    "第③圈：讀 agent 想下的六行指令，寫出「做完帳本該長怎樣」的檢查；作答檔 0-5 才拿得到，先寫在紙上。"
+  ],
+  "windows": "先照 0-W 第 1 章裝好 Git Bash，指令在 Git Bash 照打；畫面不一樣的地方寫在補充。",
+  "homework_ask": "**第③圈交件前問自己：**你寫的檢查，能抓到 agent 哪一個做錯的版本？",
+  "supplement": "指令與名詞小抄、畫面跟影片不一樣時、Windows 的做法",
+  "key_points": [
+    "提示字元會顯示你現在在哪個資料夾，`~` 是家目錄；迷路了就打 `pwd`。",
+    "`mkdir -p` 建資料夾、`cd` 走進去、`ls` 列出來、`touch` 建空檔案；`..` 是上一層。",
+    "`cp` 複製、`mv` 搬家或改名；`rm` 不會先問、也不進垃圾桶，刪之前先 `ls` 看清楚。",
+    "`rm -rf ../ledger` 會把整個帳本刪掉，agent 想打這種指令要拒絕。",
+    "說不出它會做什麼的指令先不要照做，像要你加 `sudo` 的那一條。"
+  ],
+  "reference": [
+    {
+      "text": "agent 的正確版指令",
+      "path": "lessons/0-4/reference/agent_setup.sh",
+      "note": "第③圈驗收用，做完作業再看"
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "_說明": "1-1 課頁文字，寫法照 1-6.json 的 _說明與 DESIGN.md「課頁導流原則」；quiz 的 t＝題目畫面第一次出現那句的開始秒數取整數減 1。",
+  "updated": "2026-12-02",
+  "seo_title": "Python print 教學：print 怎麼用？先猜它會印出什麼，再驗收 AI 寫的程式",
+  "title_suffix": "｜Python 零基礎課 1-1",
+  "h1": "Python print 教學：print 怎麼用？先猜它會印出什麼，再驗收 AI 寫的程式",
+  "meta_description": "免費 Python 零基礎教學 1-1：print 怎麼用、sep 和 end 換掉什麼、# 註解，程式從第一行開始一行一行往下跑；看少打一個引號的 SyntaxError；最後先寫下預期輸出，再驗收 AI 寫的程式。附影片章節、思考站題目與作業。",
+  "teaches": [
+    "Python print()",
+    "sep 與 end",
+    "註解 #",
+    "程式一行一行往下跑",
+    "SyntaxError",
+    "預期輸出"
+  ],
+  "homework_minutes": 40,
+  "watch_tip": "**先看影片、先猜再看。**影片裡出現「思考站」就按暫停，想好再看答案。",
+  "learn": [
+    "Python 的第一課學 `print`：括號裡放引號包起來的字，用 `sep`、`end` 換掉中間和最後面的東西；`#` 開頭的是**註解**。程式從第一行開始，一行一行往下跑。",
+    "接著自己寫收據抬頭、看少一個引號的 SyntaxError；最後先寫**預期輸出**，再驗收 AI 寫的程式。"
+  ],
+  "example": {
+    "title": "範例程式：標好步驟的 print",
+    "lead": "課程資料夾裡的 `example.py`，每一步上面那行 `#` 寫這一步要做什麼。在帳本資料夾打 `uv run lessons/1-1/example.py` 跑跑看。",
+    "filename": "example.py",
+    "code": "# 第一步：印出標題\nprint(\"PyPy 熊的購物清單\")\n# 第二步：印出日期，年月日中間用 / 連起來\nprint(\"2026\", \"11\", \"14\", sep=\"/\")\n# 第三步：「清單」後面不換行，接著印頁數\nprint(\"清單\", end=\"：\")\nprint(\"第 1 頁\")",
+    "output": "PyPy 熊的購物清單\n2026/11/14\n清單：第 1 頁"
+  },
+  "quiz_intro": "先在紙上寫下答案，再按「從影片看這一題」：從出題那一秒開始，二三十秒後揭曉。這一頁不放解答。",
+  "quiz": [
+    {
+      "t": 196,
+      "q": "這八行跑完，會印出哪六行？",
+      "code_label": "day.py",
+      "code": "print(\"11 月 14 日\")\nprint(\"早餐\", \"65\", \"元\")\n# print(\"宵夜\", \"80\", \"元\")\nprint(\"午餐\", end=\" \")\nprint(\"120\", \"元\")\nprint()\nprint(\"合計\", \"185 元\", sep=\"：\")\nprint(\"記完了\")",
+      "spoilers": [
+        "合計：185 元",
+        "早餐 65 元\n午餐 120 元"
+      ]
+    },
+    {
+      "t": 347,
+      "q": "果凍兔少打一個引號。前三行會不會先印出來？",
+      "code": "print(\"PyPy 熊的帳本\")\nprint(\"2026\", \"11\", \"14\", sep=\"/\")\nprint(\"收據\", end=\"：\")\nprint(\"第 1 張)",
+      "options": [
+        "會，印完前三行才停",
+        "不會，一行都不印"
+      ],
+      "spoilers": [
+        "一行都不會印",
+        "一行都不跑"
+      ]
+    },
+    {
+      "t": 490,
+      "q": "白海豹出的第三題。哪一行用到這一課還沒教的東西？",
+      "lead": "熊只學了 print、引號、逗號、sep、end 和註解。",
+      "code": "print(\"1 + 1\")\nprint(1 + 1)",
+      "spoilers": [
+        "第二行還沒教",
+        "第 2 行還沒教",
+        "沒有引號的那一行"
+      ]
+    },
+    {
+      "t": 607,
+      "q": "印出來的第幾行，開始跟預期不一樣？",
+      "lead": "熊的預期是抬頭三行、接著三筆，一共六行。AI 交回的第一個版本：",
+      "code": "print(\"PyPy 熊的帳本\")\nprint(\"2026\", \"11\", \"14\", sep=\"/\")\nprint(\"收據\", end=\"：\")\nprint(\"第 1 張\")\nprint()\nprint(\"11/01 早餐 65 元\")\nprint(\"11/01 午餐 120 元\")\nprint(\"11/02 公車 15 元\")",
+      "spoilers": [
+        "第四行",
+        "第 4 行",
+        "多了一行空白",
+        "多出空白的一行"
+      ]
+    }
+  ],
+  "homework_lead": "作業在課程資料夾（0-7 用 git clone 下載過）。在終端機打這三行，把這課的起點檔複製到你的帳本：",
+  "homework_rows": [
+    "第①圈：guess.txt 先猜 4 題；receipt.py 在三行註解下面寫 print，印出收據抬頭三行。",
+    "第②圈：ai_quiz.txt 判斷家教出的三題，有沒有用到這一課還沒學的東西。",
+    "第③圈：照需求卡，把收據應該印出來的樣子一行一行寫進 expected.txt。",
+    "對答案：回到課程資料夾打 uv run check.py 1-1。"
+  ],
+  "windows": "指令在 Git Bash 照打（安裝見 0-W）；VS Code 裡 ⌘ 換成 Ctrl。",
+  "homework_ask": "**第③圈交件前問自己：**你寫的 expected.txt，抓得到 AI 的哪幾個版本？",
+  "supplement": "家教出題的逐字紀錄、Windows、出處",
+  "key_points": [
+    "print 括號裡放引號包起來的字；逗號隔開的東西，印出來中間空一格，`print()` 印出空白的一行。",
+    "`sep` 換掉中間的空格，`end` 換掉最後面的換行；`#` 後面是註解，Python 不會跑。",
+    "少一個引號是 SyntaxError：Python 先把整支程式讀過一遍，看不懂就一行都不跑。",
+    "先把預期輸出寫進 `expected.txt`，再跑 AI 的程式一行一行對，空白的一行也算。"
+  ],
+  "reference": [
+    {
+      "text": "收據抬頭",
+      "path": "lessons/1-1/reference/receipt.py",
+      "note": "第①圈的正確版，做完作業再看"
+    }
+  ]
+}

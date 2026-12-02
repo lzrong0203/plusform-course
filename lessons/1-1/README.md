@@ -1,5 +1,7 @@
 # 1-1　print、註解、程式一行一行跑
 
+> 影片：https://youtu.be/kpQ9QYrG7Ao｜網頁版：https://lzrong0203.github.io/plusform-course/1-1/
+
 這課大約 40 分鐘。三圈比例 70／20／10。Windows 同學：指令在 Git Bash 照打，⌘ 換成 Ctrl（安裝見 0-W）。
 
 ## 1. 題目

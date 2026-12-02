@@ -34,7 +34,7 @@
      "lesson": "1-6",
      "title": "input、型別轉換，第一次認識函式呼叫",
      "time": "3:42",
-     "chapter": "第①圈 input 交回字串、熊的記帳程式"
+     "chapter": "第①圈 input 讓程式停下來等你打字、熊的記帳程式"
     }
    ],
    "practice": "p_input.py",
@@ -85,13 +85,13 @@
      "lesson": "1-7",
      "title": "讀懂錯誤訊息：Traceback 從最下面看",
      "time": "3:42",
-     "chapter": "第①圈 跑到才當掉的錯、錯在別的地方"
+     "chapter": "第①圈 另外四種錯、錯在別的地方"
     },
     {
      "lesson": "1-6",
      "title": "input、型別轉換，第一次認識函式呼叫",
      "time": "3:42",
-     "chapter": "第①圈 input 交回字串、熊的記帳程式"
+     "chapter": "第①圈 input 讓程式停下來等你打字、熊的記帳程式"
     }
    ],
    "practice": "p_type_error.py",
@@ -130,7 +130,7 @@
      "lesson": "1-7",
      "title": "讀懂錯誤訊息：Traceback 從最下面看",
      "time": "3:42",
-     "chapter": "第①圈 跑到才當掉的錯、錯在別的地方"
+     "chapter": "第①圈 另外四種錯、錯在別的地方"
     }
    ],
    "practice": "p_name.py",
@@ -162,13 +162,13 @@
      "lesson": "1-9",
      "title": "if／elif／else：預算燈號與 BMI",
      "time": "4:12",
-     "chapter": "第①圈 果凍兔把順序寫反、熊自己寫"
+     "chapter": "第①圈 果凍兔的版本、熊自己寫"
     },
     {
      "lesson": "1-6",
      "title": "input、型別轉換，第一次認識函式呼叫",
      "time": "3:42",
-     "chapter": "第①圈 input 交回字串、熊的記帳程式"
+     "chapter": "第①圈 input 讓程式停下來等你打字、熊的記帳程式"
     }
    ],
    "practice": "p_write.py",

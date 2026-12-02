@@ -1,0 +1,118 @@
+{
+  "_說明": "0-7 課頁文字，寫法照 1-6.json 的 _說明與 DESIGN.md「課頁導流原則」；quiz 的 t＝題目畫面第一次出現那句的開始秒數取整數減 1。",
+  "updated": "2026-12-02",
+  "seo_title": "Git 新手教學：程式改壞了怎麼回去？用 VS Code 按存檔點，讓 AI 改程式也不怕",
+  "title_suffix": "｜Python 零基礎課 0-7",
+  "h1": "Git 新手教學：程式改壞了怎麼回去？用 VS Code 按存檔點，讓 AI 改程式也不怕",
+  "meta_description": "免費 Python 零基礎教學 0-7：設好 git 的名字和信箱，在 VS Code 建立存放庫、按下第一個存檔點（commit），故意改壞程式、看紅綠差異，再學怎麼退回；最後課程資料夾改用 git clone 下載、git pull 更新。附影片章節、思考站題目與作業。",
+  "teaches": [
+    "git 是什麼",
+    "git config 設定名字與信箱",
+    "VS Code 原始碼控制",
+    "commit：存檔點",
+    "看紅綠差異",
+    "Discard Changes",
+    "git clone、git pull"
+  ],
+  "homework_minutes": 30,
+  "watch_tip": "**先看影片、先猜再看。**影片裡出現「思考站」就按暫停，想好再看答案；第①圈的「換你做」做完再往下看。",
+  "learn": [
+    "這一課幫帳本按「**存檔點**」：在終端機設好 git 的名字和信箱，在 VS Code 建立存放庫、按下第一個存檔點，故意改壞、看紅綠差異，再退回去。",
+    "最後把課程資料夾換成 `git clone` 下載的版本。學會以後，讓 AI 改程式也回得去。"
+  ],
+  "example": {
+    "title": "範例：課程資料夾用 git pull 更新",
+    "lead": "課程資料夾換成 `git clone` 下載的版本以後，走進去打 `git pull` 就會更新；已經是最新的，會印：",
+    "code_label": "在終端機打",
+    "code": "cd ~/code/plusform-course\ngit pull",
+    "output": "Already up to date."
+  },
+  "quiz_intro": "先在紙上寫下答案，再按「從影片看這一題」：從出題那一秒開始，看完題目就按暫停自己想。這一頁不放解答。",
+  "quiz": [
+    {
+      "t": 126,
+      "q": "設好信箱按下 Enter，終端機會印出什麼？",
+      "code_label": "在終端機打",
+      "code": "git config --global user.name \"PyPy Bear\"\ngit config --global user.email 你的信箱",
+      "options": [
+        "什麼都不印",
+        "一行設定成功的訊息"
+      ],
+      "spoilers": [
+        "直接回到提示字元",
+        "沒有消息，就是設好了"
+      ]
+    },
+    {
+      "t": 286,
+      "q": "按下 ⌘S 存檔，左邊的原始碼控制會怎樣？",
+      "lead": "按好第一個存檔點，再故意刪掉 main.py 第二行最後的右括號：",
+      "code_label": "main.py",
+      "code": "def main():\n    print(\"Hello from ledger!\"\n\n\nif __name__ == \"__main__\":\n    main()",
+      "options": [
+        "什麼都不變（已經存好了）",
+        "出現 main.py（跟存檔點不一樣）"
+      ],
+      "spoilers": [
+        "清單裡跑出 main.py",
+        "旁邊寫著 M"
+      ]
+    },
+    {
+      "t": 358,
+      "q": "按了 Discard，剛剛的改動保證找得回來嗎？",
+      "lead": "Discard Changes 是丟掉這次的改動，按下去它會再問一次。",
+      "options": [
+        "不保證找得回來",
+        "保證，在垃圾桶"
+      ],
+      "spoilers": [
+        "不會進垃圾桶",
+        "答案是不保證"
+      ]
+    },
+    {
+      "t": 498,
+      "q": "一般的 AI 回了三條，哪一條先不要照做？",
+      "lead": "果凍兔存好檔、沒按存檔點就請 AI 改，午餐 120 被改成 1200。",
+      "options": [
+        "按 Discard，一鍵回到改之前",
+        "手動把 1200 改回 120",
+        "下次 AI 動手前先按存檔點"
+      ],
+      "spoilers": [
+        "第一條先不要",
+        "也一起不見"
+      ]
+    },
+    {
+      "t": 554,
+      "q": "對照預期，agent 這次的改動收不收？",
+      "lead": "熊的預期：只多印一行，Hello 那一行不碰，差異是綠色一行、紅色零行。",
+      "options": [
+        "收下",
+        "不收"
+      ],
+      "spoilers": [
+        "Hello world",
+        "多了一行紅色"
+      ]
+    }
+  ],
+  "homework_lead": "先告訴 git 你是誰（只要做一次）。名字和信箱換成你自己的，信箱先填不介意公開的：",
+  "homework_rows": [
+    "第①圈：在自己的帳本照五步做一遍：設名字信箱、建存放庫、按存檔點、故意改壞、Discard 退回。",
+    "課程資料夾改用 `git clone` 下載，以後用 `git pull` 更新（步驟在 README）。",
+    "對答：`quiz.txt` 四題「改壞了怎麼回去」，寫好按第二個存檔點，再打 `uv run check.py 0-7`。"
+  ],
+  "windows": "git 在 0-W 第 1 章裝好了，指令在 Git Bash 照打；VS Code 的終端機先改成 Git Bash，⌘ 換成 Ctrl。",
+  "homework_ask": "**下次讓 AI 改程式之前問自己：**改壞了，你想退回到哪裡？",
+  "supplement": "按鈕小抄、信箱怎麼填、畫面不一樣時、Windows、官方來源",
+  "key_points": [
+    "存檔點（commit）記下整個資料夾那一刻的樣子；按 ⌘S 只是存檔，不是存檔點。",
+    "設好名字和信箱什麼都不印就是設好了；信箱會寫進每個存檔點，先填不介意公開的。",
+    "跟存檔點不一樣的檔案會出現在原始碼控制的清單，點下去看紅綠差異。",
+    "Discard 退回最近的存檔點，丟掉的改動不會進垃圾桶；存檔點要在 AI 動手之前按。",
+    "驗收 agent 先寫下差異應該長怎樣，順手改了不該改的地方就不收。"
+  ]
+}
