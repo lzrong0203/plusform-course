@@ -1,5 +1,7 @@
 # 1-9　if／elif／else：預算燈號與 BMI
 
+> 影片：https://youtu.be/RYyv3sXh3Og｜網頁版：https://lzrong0203.github.io/plusform-course/1-9/
+
 這課大約 45 分鐘。三圈比例 70／20／10。Windows 同學：指令在 Git Bash 照打，⌘ 換成 Ctrl（安裝見 0-W）。
 要會的：`input()` 和 `int()`（1-6）、比較 `<`、`<=`、`>`、`>=`、`==` 和 assert（1-8）。
 

@@ -1,0 +1,104 @@
+{
+  "_說明": "1-9 課頁的文字（手寫），照 content/1-7.json 與 DESIGN.md「課頁導流原則」寫。影片 ID、章節、依據由 build.py 從 videos.json（sync 產生）與說明欄、README 帶入；影片公開前 site.json 已經列了這課也沒關係，產生網站時會先跳過，check 用製作稿的說明欄暫代。思考站收影片裡四個「先猜」的站（兩個「換你做」是作業，不收），程式照 course/production/1-9/rec/src/python_3.13.18_outputs.txt；t 是題目畫面第一次出現那句的開始秒數減 1（第 3 題從家教回答「把規則變成資料」那句 s086 算起，第 4 題從 check 結果講到熊的六條那句 s116 算起）。chapter_labels 把第③圈章名的「邊界 24」拿掉（說明欄那一行被 1-C2 矯正包引用，不改）。",
+  "updated": "2026-12-02",
+  "seo_title": "Python if 教學：if、elif、else 先寫哪一條都一樣嗎？預算燈號與 BMI 分級",
+  "title_suffix": "｜Python 零基礎課 1-9",
+  "h1": "Python if 教學：if、elif、else 先寫哪一條都一樣嗎？預算燈號與 BMI 分級",
+  "meta_description": "免費 Python 零基礎教學 1-9：if、elif、else 怎麼寫（比較、冒號、往右縮四格），從上往下看、第一個成立的那一條才做，條件的順序為什麼重要；判讀 AI 家教的建議（這條你學過嗎？證據是什麼？），再用 assert 驗收 AI 寫的 BMI 分級。附影片章節、思考站題目與作業。",
+  "teaches": [
+    "if、else 與縮排",
+    "elif 從上往下看",
+    "條件的順序",
+    "邊界值要各測一次",
+    "判讀 AI 的建議",
+    "用 assert 驗收 BMI 分級"
+  ],
+  "homework_minutes": 45,
+  "watch_tip": "**先看影片、先猜再看。**影片裡出現「思考站」就按暫停，想好再看答案。",
+  "chapter_labels": {
+    "10:49": "第③圈 用 assert 驗收 BMI 分級"
+  },
+  "learn": [
+    "**if** 後面接一個比較和冒號，下一行往右縮四格，成立才做；**else** 是不然；**elif** 是「不然的話，再看看這個」。從上往下看，第一個成立的那一條才做。",
+    "再學判讀 AI 的建議：這條你學過嗎？證據是什麼？最後用 assert 驗收 AI 寫的 BMI 分級，抓出壞版本。"
+  ],
+  "quiz_intro": "先在紙上寫下答案，再按「從影片看這一題」：從出題那一秒開始，半分鐘左右揭曉。這一頁不放解答。",
+  "quiz": [
+    {
+      "t": 168,
+      "q": "花 500、800、1000、1001，各亮什麼燈？",
+      "lead": "低於 80% 綠燈，80% 到 100% 黃燈，超過紅燈；預算都是 1000：",
+      "code_label": "light.py",
+      "code": "spent = int(input(\"這個月花了多少？\"))\nbudget = 1000\nratio = spent / budget\nif ratio < 0.8:\n    print(\"綠燈\")\nelif ratio <= 1:\n    print(\"黃燈\")\nelse:\n    print(\"紅燈\")",
+      "spoilers": [
+        "綠燈、黃燈、黃燈、紅燈",
+        "0.8 小於 0.8 嗎？不成立"
+      ]
+    },
+    {
+      "t": 251,
+      "q": "花 1200，果凍兔的版本會印出什麼？",
+      "lead": "果凍兔照每個燈從哪裡開始來寫：",
+      "code_label": "rabbit.py",
+      "code": "spent = int(input(\"這個月花了多少？\"))\nbudget = 1000\nratio = spent / budget\nif ratio >= 0:\n    print(\"綠燈\")\nelif ratio >= 0.8:\n    print(\"黃燈\")\nelif ratio > 1:\n    print(\"紅燈\")",
+      "spoilers": [
+        "答案是綠燈",
+        "不管花多少，都是綠燈",
+        "1.2 大於等於 0"
+      ]
+    },
+    {
+      "t": 573,
+      "q": "把燈號改用清單或字典，熊現在要採用嗎？",
+      "lead": "燈號變成五種時，家教建議：把燈號和門檻放進清單或字典，再用迴圈從頭檢查。",
+      "options": [
+        "採用，現在就改",
+        "要查證，跑跑看",
+        "先不採用，記下來"
+      ],
+      "spoilers": [
+        "清單是 1-13",
+        "字典是 1-15",
+        "熊自己看不懂，也改不動"
+      ]
+    },
+    {
+      "t": 765,
+      "q": "還有一個壞版本溜過去。熊要補哪一條？",
+      "lead": "熊的六條 assert 測了 BMI 16、18.5、22、25、27、30，都成立：",
+      "options": [
+        "BMI 24 → 健康體重",
+        "BMI 24 → 體重過重",
+        "BMI 23 → 健康體重"
+      ],
+      "spoilers": [
+        "答案是 B",
+        "大於等於，寫成了大於",
+        "漏了中間的 24"
+      ]
+    }
+  ],
+  "homework_lead": "作業在課程資料夾（0-7 用 git clone 下載過）。在終端機打這三行，把這課的起點檔複製到你的帳本：",
+  "homework_rows": [
+    "第①圈：budget_light.py 印出綠燈、黃燈或紅燈；trace.txt 先不要跑，追出 4 個 BMI 各印出什麼。",
+    "第②圈：ai_review.txt 把家教的 6 則建議判成採用、不採用或要查證；judgment_card.md 填判讀卡。",
+    "第③圈：checks_bmi.py 寫至少 6 條 assert，呼叫 bmi_level()，三個壞版本都要抓到。"
+  ],
+  "windows": "指令在 Git Bash 照打（安裝見 0-W），⌘ 換成 Ctrl。",
+  "homework_ask": "**交件前問自己：**你的每一條 assert，各抓得到哪一個壞版本？",
+  "key_points": [
+    "if、elif 從上往下看，第一個成立的那一條才做；elif 只有前面都不成立才會看。",
+    "條件的順序很重要：果凍兔把 ratio >= 0 放第一個，不管花多少都是綠燈。",
+    "ratio 是小數：花 800、預算 1000，ratio 是 0.8，不是 80。",
+    "AI 的建議先問：這條我學過嗎？證據是什麼？用到還沒學的，先不採用、記下來。",
+    "邊界最容易寫錯：剛好 18.5、24、27，各寫一條 assert。"
+  ],
+  "supplement": "家教的完整對話、國健署 BMI 標準原文、Python 官方文件原文、elif 和兩個 if 的差別",
+  "reference": [
+    {
+      "text": "預算燈號的正確版",
+      "path": "lessons/1-9/reference/budget_light.py",
+      "note": "bmi_level 的正確版 bmi.py 也在同一個資料夾，做完作業再看"
+    }
+  ]
+}
