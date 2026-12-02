@@ -1,5 +1,7 @@
 # 1-11　for、range、enumerate 與兩層迴圈
 
+> 影片：https://youtu.be/EQB36AjSCDk｜網頁版：https://lzrong0203.github.io/plusform-course/1-11/
+
 這課大約 50 分鐘。三圈比例 70／20／10。Windows 同學：指令在 Git Bash 照打，⌘ 換成 Ctrl（安裝見 0-W）。
 要會的：`print` 的 `end`（1-1）、變數與累加（1-2）、比較（1-8）、`if`（1-9）、`while`（1-10）。
 
