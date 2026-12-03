@@ -1,0 +1,116 @@
+{
+  "_說明": "1-14 課頁的文字（手寫），照 content/1-6.json、1-11.json 的範本與 DESIGN.md「課頁導流原則」寫。影片 ID、章節、作業、依據由 build.py 從 videos.json（sync 產生）與說明欄、README 帶入；影片公開前 site.json 已經列了這課也沒關係，產生網站時會先跳過，check 用製作稿的說明欄暫代。思考站的程式照 course/production/1-14/script.json 的 trace 卡。quiz 的 t＝題目畫面第一次出現那句的開始秒數取整數減 1（c114 v15 時間軸 s018 133.85、s031 222.72、s045 310.15、s078 540.72（熊在網頁上寫 set 會照日期排好）、s109 748.73（熊的 checks_months.py）；v15 s060 重配，s061 以後 +1.000 秒；v16 重配 s055、s058、s104、s110，句後停頓收回，這五句的秒數不變）。這課沒放範例程式：五題思考站已經有程式。標題（seo_title、h1）用 publish.json 的 title_pending；主 session 改了標題要跟著改。2026-12-03 準備。",
+  "updated": "2026-12-03",
+  "seo_title": "Python tuple 和 set 教學：tuple 跟 list 差在哪？拆包、交換、去掉重複",
+  "title_suffix": "｜Python 零基礎課 1-14",
+  "h1": "Python tuple 和 set 教學：tuple 跟 list 差在哪？拆包、交換、去掉重複",
+  "meta_description": "免費 Python 零基礎教學 1-14：tuple 把一筆帳包成一組，索引和 len 跟 list 一樣；拆包一次拆成好幾個名字，a, b = b, a 一行交換；set 去掉重複，取交集、差集。請 AI 家教考你一筆帳該用 tuple 還是 list，再用 assert 驗收 AI 寫的分類小工具。附影片章節、思考站題目與作業。",
+  "teaches": [
+    "Python tuple",
+    "拆包與交換",
+    "set 去掉重複、交集、差集",
+    "用 assert 驗收 AI"
+  ],
+  "homework_minutes": 50,
+  "watch_tip": "**先看影片、先猜再看。**影片裡出現「思考站」就按暫停，想好再看答案。",
+  "learn": [
+    "**tuple** 把一筆帳的日期、項目、金額包成一組，**拆包**一次拆成三個名字；**set** 把重複的拿掉，還能找兩邊都有的、只有一邊有的。",
+    "第②圈請 AI 家教考你一筆帳該用 tuple 還是 list；第③圈用 assert 驗收 AI 寫的分類小工具。"
+  ],
+  "quiz_intro": "先在紙上寫下答案，再按「從影片看這一題」：從出題那一秒開始，一兩分鐘內揭曉。這一頁不放解答。",
+  "quiz": [
+    {
+      "t": 132,
+      "q": "第二行把金額改成 90，會怎樣？",
+      "lead": "熊發現午餐記錯了，其實是 90 元：",
+      "code_label": "record_fix.py",
+      "code": "record = (\"11/03\", \"午餐\", 120)\nrecord[2] = 90\nprint(record)",
+      "options": [
+        "出現錯誤訊息",
+        "金額變成 90",
+        "多一格 90"
+      ],
+      "spoilers": [
+        "TypeError",
+        "裡面就不能改",
+        "第三行也沒跑到"
+      ]
+    },
+    {
+      "t": 221,
+      "q": "最後一行，會印出什麼？",
+      "lead": "熊想把兩個數字互換，先寫 a = b，再寫 b = a：",
+      "code_label": "swap.py",
+      "code": "a = 3\nb = 5\na = b\nb = a\nprint(a, b)",
+      "spoilers": [
+        "印出 5 5",
+        "原本的 3 就被蓋掉了",
+        "兩個變成一樣"
+      ]
+    },
+    {
+      "t": 309,
+      "q": "第三行和第四行，各印出多少？",
+      "lead": "熊這個月六筆帳的分類，想知道花在幾種分類：",
+      "code_label": "kinds_count.py",
+      "code": "kinds = [\"餐飲\", \"交通\", \"餐飲\",\n         \"娛樂\", \"交通\", \"餐飲\"]\nprint(len(kinds))\nprint(len(set(kinds)))",
+      "spoilers": [
+        "6 和 3",
+        "最後剩下餐飲、交通、娛樂"
+      ]
+    },
+    {
+      "t": 539,
+      "q": "家教說的，對不對？",
+      "lead": "熊說 set 印出來會照日期排好，家教說這個說法不太對。",
+      "options": [
+        "家教不對，set 一定會排好",
+        "家教不對，set 照放進去的順序",
+        "家教說得對，順序沒有保證"
+      ],
+      "spoilers": [
+        "沒有照日期排",
+        "熊剛剛以為 set 會幫他排好"
+      ]
+    },
+    {
+      "t": 747,
+      "q": "熊要補哪一條？",
+      "lead": "熊寫了五條 assert，還是有一個壞版本溜過去：",
+      "code_label": "checks_months.py（熊寫的，節錄）",
+      "code": "r = both_months(nov, dec)\nassert \"交通\" in r\nassert \"餐飲\" in r\nassert \"娛樂\" not in r\nassert \"醫療\" not in r\nassert len(r) == 2",
+      "options": [
+        "assert \"交通\" in r and \"餐飲\" in r",
+        "assert r == [\"交通\", \"餐飲\"]",
+        "assert len(set(r)) == 2"
+      ],
+      "spoilers": [
+        "交回的是 set，沒有排序",
+        "連是不是 list 一起比"
+      ]
+    }
+  ],
+  "homework_lead": "作業在課程資料夾（0-7 用 git clone 下載過）。在終端機打這三行，把這課的起點檔複製到你的帳本：",
+  "homework_rows": [
+    "第①圈：predict.txt 先別跑預測 4 題；record.py、swap.py、kinds.py。",
+    "第②圈：請家教考你一筆帳該用 tuple 還是 list，記在 tutor.md；set_quiz.txt 四題。",
+    "第③圈：checks_months.py 用註解和 assert 寫下需求，三個壞版本都要抓到。"
+  ],
+  "windows": "指令在 Git Bash 照打（安裝見 0-W），⌘ 換成 Ctrl。",
+  "homework_ask": "**第③圈交件前問自己：**三個壞版本，各是被你哪一條抓到的？",
+  "key_points": [
+    "tuple 跟 list 一樣用索引拿，可是放進去就不能改，要改就整筆換掉。",
+    "拆包時左邊的名字要跟格子一樣多；a, b = b, a 一行就能交換。",
+    "set 去掉重複、沒有索引；& 取兩邊都有的，- 取這邊有那邊沒有的。",
+    "set 印出來的順序沒有保證；要照順序就用 sorted，交回 list。",
+    "需求說排好序、交回 list，就用 == 比整串，連順序一起驗收。"
+  ],
+  "supplement": "家教考熊的完整對話、set 印出來的順序、for 後面也能拆包、三個壞版本錯在哪",
+  "reference": [
+    {
+      "text": "kinds.py 的正確版",
+      "path": "lessons/1-14/reference/kinds.py",
+      "note": "record.py、swap.py、months.py 也在同一個資料夾，做完作業再看"
+    }
+  ]
+}

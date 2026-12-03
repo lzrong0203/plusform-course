@@ -1,6 +1,6 @@
 {
  "_說明": "由 site/build.py sync 從製作專案產生（只收已公開的課），手改會被蓋掉。",
- "synced_at": "2026-12-03T16:20+08:00",
+ "synced_at": "2026-12-03T16:21+08:00",
  "lessons": {
   "0-0": {
    "youtube_id": "WXXZDcxTIgI",
@@ -902,6 +902,74 @@
     "cheatsheet": "索引從 0 開始，amounts[0] 是第一筆、amounts[-1] 是最後一筆。amounts[1:3] 拿索引 1、2（3 不算），[:2] 從頭開始。append 加在最後面；insert(1, 60) 插在索引 1；remove(85) 刪第一個 85（括號裡是值，不是索引）；pop() 拿走最後一筆並交回它。sorted(a) 交回新的、a 不動；a.sort() 直接改 a。要留著原本的順序就用 sorted。驗收前先用註解寫下要求、用 assert 寫下一定要成立的事。amounts[2:] 印出哪幾筆、insert(0, 50) 再 pop() 剩下什麼、b = a.sort() 的 b 是什麼、家教第 2 題的 nums 印出什麼、要再加哪一條 assert 才抓得到溜過去的版本，影片裡都先猜再看。",
     "windows": "指令在 Git Bash 照打（安裝見 0-W），⌘ 換成 Ctrl。",
     "sources": "Python 3.13 官方文件（官方教學 3.1.3 Lists、5.1 More on Lists、Sorting Techniques、內建型別 Common Sequence Operations 與 Mutable Sequence Types、內建常數 None）。影片裡的輸出都是用 Python 3.13 實際跑出來的。"
+   }
+  },
+  "1-14": {
+   "youtube_id": "bCcW09gTwC0",
+   "published_at": "2026-12-03T16:21:00+08:00",
+   "duration_s": 963.0,
+   "yt_title": "Python tuple 和 set 教學：tuple 跟 list 差在哪？拆包、交換、去掉重複｜AI 時代的 Python 零基礎課 1-14",
+   "desc": {
+    "intro": "Python tuple 和 set 教學：tuple 跟 list 差在哪？這一課學 Python 的 tuple、set 和拆包。tuple 是一組用逗號隔開、通常用圓括號包起來的東西，索引和 len 跟 list 一樣；那用 record[2] = 90 改金額，會怎樣？只有一樣東西時，後面要加逗號。拆包 date, item, amount = record 照順序一次拆成三個名字，a, b = b, a 一行就能交換。set 是一袋不重複的東西：丟進去重複的只留一個，可以用 in 問有沒有，& 取兩邊都有的（交集）、- 取這邊有那邊沒有的（差集）。第②圈請 AI 家教考你一筆帳該用 tuple 還是 list；熊覺得 set 印出來會照日期排好，家教的說法跟他相反，誰說得對？第③圈用 assert 驗收 AI 寫的分類小工具：只檢查分類有沒有在裡面，為什麼有一個壞版本溜過去？影片裡都先猜再看。",
+    "chapters": [
+     [
+      0,
+      "0:00",
+      "這一課要解決的問題：一筆帳存成 tuple、重複的分類用 set 拿掉"
+     ],
+     [
+      51,
+      "0:51",
+      "前情提要"
+     ],
+     [
+      82,
+      "1:22",
+      "第①圈 tuple：record[2] = 90 會怎樣"
+     ],
+     [
+      197,
+      "3:17",
+      "第①圈 拆包與交換：a, b = b, a"
+     ],
+     [
+      310,
+      "5:10",
+      "第①圈 set：去掉重複、交集與差集"
+     ],
+     [
+      434,
+      "7:14",
+      "第②圈 家教考你：一筆帳用 tuple 還是 list、set 會排好嗎"
+     ],
+     [
+      701,
+      "11:41",
+      "第③圈 用 assert 驗收分類小工具"
+     ],
+     [
+      885,
+      "14:45",
+      "作業"
+     ],
+     [
+      924,
+      "15:24",
+      "技能樹與下一課"
+     ]
+    ],
+    "homework_heading": "作業（大約 50 分鐘，完整步驟在課程資料夾的 lessons/1-14/README.md）",
+    "homework": [
+     "一、第①圈：predict.txt 先不要跑，預測 4 題；record.py 用一行拆包把一筆帳拆成三個名字；swap.py 用一行把 a 和 b 交換；kinds.py 用 set 算 11 月有幾種分類，再用交集、差集找兩個月都有的、只有 11 月有的，用 sorted 排好（三支都會被 check 換成別的資料再跑一次）。",
+     "二、第②圈：請家教考你一筆帳該用 tuple 還是 list、一次一題、先不要給答案，記在 tutor.md（自評）；set_quiz.txt 四題，都是 set 的順序。",
+     "三、第③圈：checks_months.py 用註解寫下要求、用 assert 寫下一定要成立的事，呼叫課程寫好的 both_months()，三個壞版本都要抓到。",
+     "做完回到課程資料夾打 uv run check.py 1-14。"
+    ],
+    "stations": "影片裡有七個思考站：出現「思考站」或「換你做」的時候可以按暫停，想好、做完再回來看答案。",
+    "before": "在課程資料夾打 git pull，再打 uv run check.py start 1-14，把作業複製到帳本的 lessons/1-14。第一次看這門課：課程資料夾和帳本在 0-5 到 0-7 建好（從 0-1 課程導覽開始看最完整）。",
+    "cheatsheet": "只有一樣的 tuple 寫 (120,)。拆包時左邊的名字要跟右邊一樣多。a, b = b, a 一行就能交換。set(一串) 去掉重複；set 沒有索引。中文用 sorted 排是照每個字的編號，不是注音或筆畫。驗收前先用註解寫下要求、用 assert 寫下一定要成立的事。record[2] = 90 會怎樣、先寫 a = b 再寫 b = a 印出什麼、丟進 set 剩幾種、set 印出來會不會排好、熊要補哪一條 assert，影片裡都先猜再看。",
+    "windows": "指令在 Git Bash 照打（安裝見 0-W），⌘ 換成 Ctrl。",
+    "sources": "Python 3.13 官方文件（官方教學 5.3 Tuples 和序列、5.4 集合、內建函式 sorted、資料模型 __hash__ 的說明）。影片裡的輸出都是用 Python 3.13 實際跑出來的。"
    }
   },
   "1-2": {
