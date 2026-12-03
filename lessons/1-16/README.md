@@ -1,5 +1,7 @@
 # 1-16　可變與參照：為什麼你的 list 自己變了
 
+> 影片：https://youtu.be/iMhOrYJdnMk｜網頁版：https://lzrong0203.github.io/plusform-course/1-16/
+
 這課大約 45 分鐘。三圈比例 60／25／15。Windows 同學：指令在 Git Bash 照打，⌘ 換成 Ctrl（安裝見 0-W）。
 要會的：變數與等號（1-2）、比較與 assert（1-8）、list 的索引、切片、`append`、`sum`（1-13）、tuple 不能改（1-14）。
 
