@@ -1,0 +1,123 @@
+{
+  "_說明": "1-13 課頁的文字（手寫），照 content/1-6.json、1-11.json 的範本與 DESIGN.md「課頁導流原則」寫。影片 ID、章節、作業、依據由 build.py 從 videos.json（sync 產生）與說明欄、README 帶入；影片公開前 site.json 已經列了這課也沒關係，產生網站時會先跳過，check 用製作稿的說明欄暫代。思考站的程式照 course/production/1-13/script.json 的 trace 卡。quiz 的 t＝題目畫面第一次出現那句的開始秒數取整數減 1（c113 v12 時間軸 s027 189.40、s038 251.42、s051 335.01、s074 501.23（家教在網頁上出第 2 題）、s115 765.25（熊把第 7 行改成先放進 b））。這課沒放範例程式：五題思考站已經有程式。2026-12-03 準備。",
+  "updated": "2026-12-03",
+  "seo_title": "Python list 教學：第一筆是 amounts[1] 嗎？索引、切片、append、sort 和 sorted",
+  "title_suffix": "｜Python 零基礎課 1-13",
+  "h1": "Python list 教學：第一筆是 amounts[1] 嗎？索引、切片、append、sort 和 sorted",
+  "meta_description": "免費 Python 零基礎教學 1-13：list 是一串放在方括號裡、有先後順序的東西；索引從 0 開始，切片的結束那一格不算。用一串帳目練 append、insert、remove、pop、len、in、sum，分清 sort 和 sorted；請 AI 家教追問，再用註解和 assert 驗收 AI 寫的帳目小工具。附影片章節、思考站題目與作業。",
+  "teaches": [
+    "Python list",
+    "索引與切片",
+    "append、insert、remove、pop",
+    "sort 和 sorted",
+    "用 assert 驗收 AI"
+  ],
+  "homework_minutes": 50,
+  "watch_tip": "**先看影片、先猜再看。**影片裡出現「思考站」就按暫停，想好再看答案。",
+  "learn": [
+    "**list** 是一串放在方括號裡、有先後順序的東西：用索引拿一格，用切片拿好幾格。用一串帳目練 append、insert、remove、pop，再分清 sort 和 sorted。",
+    "第②圈請 AI 家教追問 sort 和 sorted；第③圈用 assert 驗收 AI 寫的帳目小工具。"
+  ],
+  "quiz_intro": "先在紙上寫下答案，再按「從影片看這一題」：從出題那一秒開始，一兩分鐘內揭曉。這一頁不放解答。",
+  "quiz": [
+    {
+      "t": 188,
+      "q": "第二行，會印出哪幾筆？",
+      "code_label": "slice2.py",
+      "code": "amounts = [120, 85, 200, 95]\nprint(amounts[2:])",
+      "spoilers": [
+        "200 和 95",
+        "[200, 95]",
+        "一直拿到最後一格"
+      ]
+    },
+    {
+      "t": 250,
+      "q": "跑完，amounts 是什麼？",
+      "code_label": "fix2.py",
+      "code": "amounts = [120, 85, 200]\namounts.insert(0, 50)\namounts.pop()\nprint(amounts)",
+      "options": [
+        "[50, 120, 85]",
+        "[120, 85, 200]",
+        "[50, 85]"
+      ],
+      "spoilers": [
+        "把 50 插在最前面",
+        "拿走的是最後一筆 200"
+      ]
+    },
+    {
+      "t": 334,
+      "q": "果凍兔的 b，印出什麼？",
+      "lead": "果凍兔想拿到排好的那一串：",
+      "code_label": "果凍兔的 rabbit.py",
+      "code": "a = [3, 1, 2]\nb = a.sort()\nprint(b)",
+      "options": [
+        "[1, 2, 3]",
+        "[3, 1, 2]",
+        "None"
+      ],
+      "spoilers": [
+        "交回的是 None",
+        "b 拿到的，不是排好的那一串"
+      ]
+    },
+    {
+      "t": 500,
+      "q": "第三行，nums 印出什麼？",
+      "lead": "家教出的第 2 題，熊的第一行被打回票：",
+      "code_label": "第 2 題（家教出的）",
+      "code": "nums = [3, 1, 2]\nresult = nums.sort()\nprint(nums)\nprint(result)",
+      "options": [
+        "[3, 1, 2]",
+        "[1, 2, 3]",
+        "None"
+      ],
+      "spoilers": [
+        "sort 直接把 nums 本身排好",
+        "熊的第一行真的錯了",
+        "家教是對的"
+      ]
+    },
+    {
+      "t": 764,
+      "q": "要再加哪一條，才抓得到它？",
+      "lead": "還有一個壞版本溜過去。熊把第 7 行改成：",
+      "code_label": "checks_list.py（熊改的那兩行）",
+      "code": "b = [120, 300, 85]\nassert index_of_max(b) == 1",
+      "options": [
+        "assert sum(b) == 505",
+        "assert len(b) == 3",
+        "assert b == [120, 300, 85]"
+      ],
+      "spoilers": [
+        "查完以後，把 b 排好了",
+        "只有 C 看得出順序變了",
+        "多一行 sort()"
+      ]
+    }
+  ],
+  "homework_lead": "作業在課程資料夾（0-7 用 git clone 下載過）。在終端機打這三行，把這課的起點檔複製到你的帳本：",
+  "homework_rows": [
+    "第①圈：index.txt 先別跑預測 4 題；ledger.py、fix.py、sort.py。",
+    "第②圈：請家教追問 sort 和 sorted，記在 tutor.md；sort_quiz.txt 三題。",
+    "第③圈：checks_list.py 用註解和 assert 寫下需求，三個壞版本都要抓到。"
+  ],
+  "windows": "指令在 Git Bash 照打（安裝見 0-W），⌘ 換成 Ctrl。",
+  "homework_ask": "**第③圈交件前問自己：**三個壞版本，各是被你哪一條抓到的？",
+  "key_points": [
+    "索引從 0 開始：amounts[0] 是第一筆，[-1] 是最後一筆。",
+    "切片 [1:3] 拿索引 1、2，結束那一格不算，切出來的是新的一串。",
+    "insert 後面的往後挪；remove 括號裡是值；pop() 拿走最後一筆並交回。",
+    "sorted(a) 交回新的、a 不動；a.sort() 直接改 a，交回 None。",
+    "答案對還不夠：呼叫完再比原本的 list，看順序有沒有被動到。"
+  ],
+  "supplement": "家教追問的完整對話、改 list 會遇到的狀況、三個壞版本錯在哪",
+  "reference": [
+    {
+      "text": "ledger.py 的正確版",
+      "path": "lessons/1-13/reference/ledger.py",
+      "note": "fix.py、sort.py、entries.py 也在同一個資料夾，做完作業再看"
+    }
+  ]
+}

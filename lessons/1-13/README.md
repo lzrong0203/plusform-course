@@ -1,5 +1,7 @@
 # 1-13　list：一串帳目
 
+> 影片：https://youtu.be/V1edhMZ2xeE｜網頁版：https://lzrong0203.github.io/plusform-course/1-13/
+
 這課大約 50 分鐘。三圈比例 60／25／15。Windows 同學：指令在 Git Bash 照打，⌘ 換成 Ctrl（安裝見 0-W）。
 要會的：`print`、變數（1-2）、比較與 assert（1-8）、`for`、`range`、`enumerate`（1-11，那時候方括號先當成「一串數字」，這一課正式講）。
 
@@ -15,7 +17,7 @@ B. 一串帳目（`ledger.py`）。`amounts = [120, 85, 200, 95]` 照記帳的�
 2. 印出「一共 5 筆，合計 650 元」：筆數用 `len`、合計用 `sum`
 3. 印出「第一筆 120 元，最後一筆 150 元」：用索引拿，最後一筆用負的索引
 
-C. 改帳目（`fix.py`）：漏記的 60 用 `insert` 插在索引 1；記錯的 85 用 `remove` 刪掉；最後一筆用 `pop` 拿出來放進 `last`；印出 `last` 和剩下的 `amounts`。一行做一件事，不要整串重寫。
+C. 改帳目（`fix.py`）：漏記的 60 用 `insert` 插在索引 1；記錯的 85 用 `remove` 刪掉；最後一筆用 `pop` 拿出來放進 `last`；印出 `last` 和剩下的 `amounts`。一行做一件事，不要整串重寫。起點檔的 `amounts` 已經有 95（影片裡熊先 `append(95)` 那步已經做好），不用再 append。
 
 D. 排序，原本的也留著（`sort.py`）：印出由小到大排好的樣子，再印出原本的順序。`sort()` 和 `sorted()` 選一個不會動到原本 list 的。
 
@@ -62,7 +64,7 @@ git pull
 uv run check.py start 1-13
 ```
 
-它會把起點檔複製到你的帳本 `lessons/1-13/`：`index.txt`、`ledger.py`、`fix.py`、`sort.py`、`sort_quiz.txt`、`tutor.md`、`entries.py`（課程版本，不用改）、`checks_list.py`。
+它會把起點檔複製到你的帳本 `lessons/1-13/`：`index.txt`、`ledger.py`、`fix.py`、`sort.py`、`sort_quiz.txt`、`tutor.md`、`entries.py`（課程版本，不用改）、`checks_list.py`，還有影片第①圈熊打的 `amounts.py`（第 2、4 行空著，想跟著影片打一次，可以直接 `uv run lessons/1-13/amounts.py`；不用交）。
 
 用 VS Code 打開帳本，寫完存檔，在 VS Code 下面的終端機（帳本資料夾）自己跑跑看：
 
