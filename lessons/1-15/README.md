@@ -1,5 +1,7 @@
 # 1-15　dict：用名字找資料
 
+> 影片：https://youtu.be/eTQI7VE9NdM｜網頁版：https://lzrong0203.github.io/plusform-course/1-15/
+
 這課大約 50 分鐘。三圈比例 60／25／15。Windows 同學：指令在 Git Bash 照打，⌘ 換成 Ctrl（安裝見 0-W）。
 要會的：`print`、變數與等號（1-2）、`round`（1-4）、f-string（1-5）、`if`（1-9）、`break`（1-10）、`for`（1-11）、list（1-13）、tuple 與拆包（1-14）。
 
@@ -33,7 +35,7 @@ C. 預算燈號改成 dict 對照表（`light.py`）。1-9 家教建議「把規
 |---|---|
 | 目標 | 算出各分類占了幾 %：`shares(totals)` |
 | 背景 | `totals` 是各分類的小計（dict：分類 → 金額） |
-| 限制 | 1. 每一類＝小計 ÷ 全部 × 100，用 `round` 留到小數一位　2. 每個分類都要有（花 0 元的是 0.0）　3. 不能動到原本的 `totals`　4. 各分類的占比加總要顯示 100% |
+| 限制 | 1. 每一類＝小計 ÷ 全部 × 100，用 `round` 留到小數一位　2. 每個分類都要有（全部大於 0 時，花 0 元的是 0.0）　3. 不能動到原本的 `totals`　4. 各分類的占比加總要顯示 100% |
 | 怎樣算做完 | 用註解寫下要求、用 assert 寫下一定要成立的事（至少 3 條），在正確版上全部成立，三個壞版本各被至少一條抓到 |
 
 AI 照這張需求卡寫了 `share.py`（課程凍結的版本：正確版在 `reference/`，三個壞版本在 `mutants/`）。你**不用看懂它的程式**（`def` 到 1-18 才教），只要在 `checks_share.py` 裡**呼叫**它：
@@ -76,7 +78,7 @@ git pull
 uv run check.py start 1-15
 ```
 
-它會把起點檔複製到你的帳本 `lessons/1-15/`：`predict.txt`、`totals.py`、`light.py`、`percent.py`、`dict_quiz.txt`、`lead.md`、`share.py`（課程版本，不用改）、`checks_share.py`、`req_fix.txt`。
+它會把起點檔複製到你的帳本 `lessons/1-15/`：`predict.txt`、`totals.py`、`light.py`、`percent.py`、`dict_quiz.txt`、`lead.md`、`share.py`（課程版本，不用改）、`checks_share.py`、`req_fix.txt`，還有影片第①圈熊打的 `subtotal.py`（第 5 行空著，想跟著影片打一次，補上第 5 行、存檔後再跑 `uv run lessons/1-15/subtotal.py`，沒補直接跑會出現 IndentationError；不用交）。
 
 用 VS Code 打開帳本，寫完存檔，在 VS Code 下面的終端機（帳本資料夾）自己跑跑看：
 

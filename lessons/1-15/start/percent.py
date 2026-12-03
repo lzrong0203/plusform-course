@@ -4,5 +4,6 @@
 #   2. for kind, amount in totals.items(): 一類一類拿出來
 #   3. 小計 ÷ 全部 × 100，用 round 留到小數一位，一類印一行，例如「餐飲 42.7 %」
 # check 會把 totals 換成別的再跑一次，所以要用算的，不要把答案直接寫進 print。
+# totals 已經寫好了：從它下面接著寫，不要再寫一次 totals（check 換的是這一行）。
 totals = {"餐飲": 205, "交通": 75, "娛樂": 200}
 

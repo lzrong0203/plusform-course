@@ -6,6 +6,7 @@
 #   2. for name, top in limits.items(): 花的錢 <= top，就把 light 換成 name，再 break 停下來（1-10）
 #   最後印出 light。
 # check 會餵 500、800、1000、1001 各跑一次；還會在 limits 裡多加一燈（橘燈）再跑：把燈號寫死在 if／elif 裡的過不了。
+# spent 和 limits 已經寫好了：spent 用 input 問（影片裡的 spent = 1000 只是示範，不要抄），從 limits 下面接著寫，不要再寫一次這兩行。
 spent = int(input("這個月花了多少？"))
 limits = {"綠燈": 799, "黃燈": 1000}
 

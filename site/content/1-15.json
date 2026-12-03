@@ -1,0 +1,109 @@
+{
+  "_說明": "1-15 課頁的文字（手寫），照 content/1-6.json、1-11.json 的範本與 DESIGN.md「課頁導流原則」寫。影片 ID、章節、作業、依據由 build.py 從 videos.json（sync 產生）與說明欄、README 帶入；影片公開前 site.json 已經列了這課也沒關係，產生網站時會先跳過，check 用製作稿的說明欄暫代。思考站的程式照 course/production/1-15/script.json 的 trace 卡。quiz 的 t＝題目畫面第一次出現那句的開始秒數取整數減 1（c115 v14 時間軸 s028 205.72、s037 262.18、s068 488.82（熊在網頁上寫 total = sum(totals)）、s109 768.34（熊的 checks_share.py））。影片裡「三個占比加起來剛好 100 嗎」那一站只是心算、沒有程式畫面，課頁沒收（字數）。這課沒放範例程式：四題思考站已經有程式。2026-12-03 準備。",
+  "updated": "2026-12-03",
+  "seo_title": "Python dict 字典教學：記帳怎麼照分類加總？鍵和值、get、對照表",
+  "title_suffix": "｜Python 零基礎課 1-15",
+  "h1": "Python dict 字典教學：記帳怎麼照分類加總？鍵和值、get、對照表",
+  "meta_description": "免費 Python 零基礎教學 1-15：dict 是大括號裡一組一組的「鍵: 值」，用名字就找得到資料。用 get 記各分類的小計，把預算燈號改成 dict 對照表；跟 AI 家教「帶我寫」各分類占了幾 %，再驗收 AI 寫的占比小工具。附影片章節、思考站題目與作業。",
+  "teaches": [
+    "Python dict",
+    "鍵和值、get",
+    "各分類的小計",
+    "跟 AI 家教「帶我寫」",
+    "用 assert 驗收 AI"
+  ],
+  "homework_minutes": 50,
+  "watch_tip": "**先看影片、先猜再看。**影片裡出現「思考站」就按暫停，想好再看答案。",
+  "learn": [
+    "**dict** 是一組一組的「鍵: 值」，用名字（鍵）就找得到資料，不用記第幾個。這一課用 dict 記各分類的小計，學 get，再把 1-9 的預算燈號改成對照表。",
+    "第②圈跟 AI 家教「帶我寫」各分類占了幾 %；第③圈驗收 AI 寫的占比小工具。"
+  ],
+  "quiz_intro": "先在紙上寫下答案，再按「從影片看這一題」：從出題那一秒開始，一兩分鐘內揭曉。這一頁不放解答。",
+  "quiz": [
+    {
+      "t": 204,
+      "q": "查一個沒有的鍵，會怎樣？",
+      "lead": "totals 裡沒有醫療，第二行偏偏查醫療：",
+      "code_label": "lookup.py",
+      "code": "totals = {\"餐飲\": 205, \"交通\": 75}\nprint(totals[\"醫療\"])\nprint(\"記好了\")",
+      "options": [
+        "印出 0",
+        "印出 None",
+        "出現錯誤訊息"
+      ],
+      "spoilers": [
+        "KeyError",
+        "找不到醫療這個鍵",
+        "第三行也沒跑到"
+      ]
+    },
+    {
+      "t": 261,
+      "q": "最後一行，會印出什麼？",
+      "lead": "照分類把金額加起來：",
+      "code_label": "count.py",
+      "code": "entries = [(\"餐飲\", 120), (\"交通\", 30),\n           (\"餐飲\", 85), (\"交通\", 45)]\ntotals = {}\nfor kind, amount in entries:\n    now = totals.get(kind, 0)\n    totals[kind] = now + amount\nprint(totals)",
+      "spoilers": [
+        "餐飲 205、交通 75",
+        "{'餐飲': 205, '交通': 75}"
+      ]
+    },
+    {
+      "t": 487,
+      "q": "家教說的，對不對？",
+      "lead": "熊的第一步寫了這行，家教說 sum 拿到的可能不是金額：",
+      "code_label": "熊的第一步",
+      "code": "totals = {\"餐飲\": 205, \"交通\": 75, \"娛樂\": 200}\ntotal = sum(totals)",
+      "options": [
+        "家教說得對，拿到的是鍵",
+        "家教不對，sum 會加 205、75、200",
+        "家教不對，會把鍵和值都加起來"
+      ],
+      "spoilers": [
+        "TypeError",
+        "整數和文字不能相加",
+        "拿到的是鍵，是文字"
+      ]
+    },
+    {
+      "t": 767,
+      "q": "加總 99.9，問題出在哪裡？",
+      "lead": "需求說加總要 100%，這一條在正確版上卻不成立：",
+      "code_label": "checks_share.py（熊寫的，節錄）",
+      "code": "t = {\"餐飲\": 160, \"交通\": 100, \"娛樂\": 40}\nr = shares(t)\nassert r == {\"餐飲\": 53.3, \"交通\": 33.3, \"娛樂\": 13.3}\nassert round(sum(r.values()), 1) == 100",
+      "options": [
+        "AI 的程式算錯了",
+        "需求本身沒定規則",
+        "Python 的 round 算錯了"
+      ],
+      "spoilers": [
+        "少掉的 0.1 要給誰",
+        "誤差歸到最大的一類",
+        "需求有問題"
+      ]
+    }
+  ],
+  "homework_lead": "作業在課程資料夾（0-7 用 git clone 下載過）。在終端機打這三行，把這課的起點檔複製到你的帳本：",
+  "homework_rows": [
+    "第①圈：predict.txt 先別跑預測 5 題；totals.py 算小計和筆數；light.py 改成對照表。",
+    "第②圈：跟家教「帶我寫」占比，寫在 percent.py、lead.md；dict_quiz.txt 三題。",
+    "第③圈：checks_share.py 用註解和 assert 寫下需求，三個壞版本都要抓到，再寫 req_fix.txt。"
+  ],
+  "windows": "指令在 Git Bash 照打（安裝見 0-W），⌘ 換成 Ctrl。",
+  "homework_ask": "**第③圈交件前問自己：**正確版上不成立的那一條，該改的是什麼？",
+  "key_points": [
+    "d[\"餐飲\"] 用鍵拿值；放進新的鍵就多一組，同一個鍵再放一次是換掉值。",
+    "方括號查沒有的鍵會出現 KeyError；要預設值就用 d.get(鍵, 0)。",
+    "小計：d[k] = d.get(k, 0) + 金額；dict 照放進去的順序拿。",
+    "for 和 sum 直接拿 dict，拿到的是鍵；要金額用 d.values()。",
+    "加總不是 100 不一定是程式錯：需求沒說誤差給誰，就先補需求。"
+  ],
+  "supplement": "帶我寫的完整對話、round 剛好一半時怎麼算、加總為什麼是 99.9、三個壞版本錯在哪",
+  "reference": [
+    {
+      "text": "totals.py 的正確版",
+      "path": "lessons/1-15/reference/totals.py",
+      "note": "light.py、percent.py、share.py 也在同一個資料夾，做完作業再看"
+    }
+  ]
+}

@@ -5,5 +5,6 @@
 #   2. counts 放各分類記了幾筆：一樣從 {} 開始，用 counts.get(kind, 0) + 1
 #   3. 用 for kind, amount in totals.items(): 一類印一行，例如「餐飲 205 元，2 筆」（筆數用 counts[kind] 拿）
 # check 會把 entries 換成別的幾筆再跑一次，所以要用算的，不要把答案直接寫進 print。
+# entries 已經寫好了（比影片的 count.py 多一筆娛樂）：從它下面接著寫，不要再寫一次 entries（check 換的是這一行）。
 entries = [("餐飲", 120), ("交通", 30), ("餐飲", 85), ("交通", 45), ("娛樂", 200)]
 
