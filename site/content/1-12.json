@@ -1,0 +1,94 @@
+{
+  "_說明": "1-12 課頁文字（第一級上半的闖關），寫法照 1-C2.json（檢核站）、1-6.json 的 _說明與 DESIGN.md「課頁導流原則」：思考站只收影片裡的練習（water.py、run.py、家教那一段、集點的 points），作答檔的題目和 reference/（考卷的正確版）不上頁面；「三部分同一天都過了能升級嗎」那一站是規則題，課頁沒收（字數）。quiz 的 t＝題目畫面第一次出現那句的開始秒數取整數減 1（c112 v13 時間軸（f2c6a7bee，990.0 秒）s045 279.86、s055 334.49、s108 715.26、s123 846.52；時間軸再改版要重對）。程式照 course/production/1-12/script.json 的 trace 卡與 tapes/env.zsh 的 _points。標題（seo_title、h1）用 publish.json 的 title_pending；主 session 改了標題要跟著改。影片公開前 site.json 已經列了這課也沒關係，產生網站時會先跳過，check 用製作稿的說明欄暫代。2026-12-03 準備。",
+  "updated": "2026-12-03",
+  "seo_title": "Python 新手練習題：關掉 AI 45 分鐘，你寫得出記帳程式嗎？（第一級上半闖關）",
+  "title_suffix": "｜Python 零基礎課 1-12",
+  "h1": "Python 新手練習題：關掉 AI 45 分鐘，你寫得出記帳程式嗎？（第一級上半闖關）",
+  "meta_description": "免費 Python 零基礎課第一級上半的闖關：關掉 AI，確認 1-1 到 1-11 不靠 AI 也會。考卷 20 題（讀程式 14 題、從零寫帳本 v0.1 6 題），請家教只問三個問題自評，再替分帳寫 assert 抓藏起來的壞版本；開始前先寫預測分數，沒過有矯正包和卷 B。附影片章節、練習題與開始的指令。",
+  "teaches": [
+    "Python 練習題",
+    "預測輸出、拼圖、修好程式",
+    "從零寫帳本 v0.1",
+    "用 assert 抓壞版本"
+  ],
+  "homework_minutes": 45,
+  "watch_tip": "**先看影片、再開始闖關。**影片裡的練習題不在作答檔裡，出現就按暫停，想好再看答案。",
+  "learn": [
+    "**第一級上半的闖關**：關掉 AI，確認 1-1 到 1-11 不靠 AI 也會。考卷 20 題，讀程式 14 題、從零寫帳本 v0.1 6 題，第一次交卷過 16 題以上就過了。",
+    "接著請家教只問你三個問題（自評），再替分帳寫 assert 抓藏起來的壞版本；三部分都過、練習滿 7 天就升級。"
+  ],
+  "quiz_intro": "影片裡每一部分先做一題練習，練習不在作答檔裡。先在紙上寫下答案，再按「從影片看這一題」。這一頁不放解答，作答檔的題目也不放。",
+  "quiz": [
+    {
+      "t": 278,
+      "q": "最後印出什麼？",
+      "lead": "考卷「預測輸出」的練習：先不要跑，用眼睛一行一行追。",
+      "code_label": "water.py",
+      "code": "water = 0\nwhile True:\n    water = water + 1\n    if water == 3:\n        break\nprint(\"喝了\", water, \"杯\")",
+      "spoilers": [
+        "喝了 3 杯",
+        "break 跳出迴圈"
+      ]
+    },
+    {
+      "t": 333,
+      "q": "哪一行要縮進 for 底下？",
+      "lead": "拼圖的練習：只能搬動和縮排，排好要印出一共 10 公里。",
+      "code_label": "run.py（四行被打亂了）",
+      "code": "for day in range(5):\nkm = 0\nprint(\"一共\", km, \"公里\")\nkm = km + 2",
+      "spoilers": [
+        "每跑一次都要加 2 公里",
+        "只做一次，放最上面"
+      ]
+    },
+    {
+      "t": 714,
+      "q": "不確定的那一題，接下來怎麼做最好？",
+      "lead": "第二部分：家教問打 abc 會怎樣，熊照實說不太確定。",
+      "options": [
+        "請家教直接給答案",
+        "先不管它",
+        "自己跑一次，打 abc 看看"
+      ],
+      "spoilers": [
+        "家教也這樣建議",
+        "熊的推測是對的"
+      ]
+    },
+    {
+      "t": 845,
+      "q": "哪一條抓得到這個壞版本？",
+      "lead": "第三部分的練習：每滿 100 元集 1 點，藏起來的壞版本用 round。",
+      "code_label": "checks_points.py",
+      "code": "# 需求：每滿 100 元集 1 點\nfrom points import points\nassert points(260) == 2\nassert points(200) == 2\nassert points(0) == 0",
+      "code2_label": "points.py（藏起來的壞版本）",
+      "code2": "def points(spent):\n    return round(spent / 100)",
+      "options": [
+        "assert points(260) == 2",
+        "assert points(200) == 2",
+        "assert points(0) == 0"
+      ],
+      "spoilers": [
+        "會把 2.6 取成 3",
+        "兩百六十元就變成三點"
+      ]
+    }
+  ],
+  "homework_lead": "全程關掉 AI。在課程資料夾打這三行，check 會把考卷的四個作答檔複製到帳本的 `lessons/1-12/`，再問你猜會過幾題：",
+  "homework_rows": [
+    "第一部分 考卷：trace.txt 9 題、parsons.py 2 題、fix.py 3 題、ledger.py 從零寫 6 題。",
+    "交卷：回到課程資料夾打 uv run check.py 1-12；第一次交卷過 16 題以上就過。",
+    "第二部分：把 ledger.py 貼給家教，請它只問三個問題，問題和回答記在 tutor.md。",
+    "第三部分：checks_share.py 寫至少 5 條 assert，三個壞版本都要抓到；做完再打一次 check。"
+  ],
+  "windows": "指令在 Git Bash 照打（安裝見 0-W）；VS Code 裡 ⌘ 換成 Ctrl。",
+  "homework_ask": "**交卷前再猜一次：**二十題你會過幾題？跟開始前寫的一樣嗎？",
+  "key_points": [
+    "全程關掉 AI：讀程式 14 題、從零寫 6 題，第一次交卷過 16 題以上就過。",
+    "預測輸出先不要跑，一行一行追；while True 靠 break 停。",
+    "拼圖：每一圈都要做的才縮進 for 底下，只做一次的放外面。",
+    "不確定的，不要硬寫，也不要直接要答案：自己跑一次看看。",
+    "assert 要每一種情況各想一條；三部分都過、練習滿 7 天才升級。"
+  ],
+  "supplement": "怎麼判分、家教實錄的逐字紀錄、卡住了回哪一課看、矯正包和卷 B、升級的天數怎麼算、出處"
+}
