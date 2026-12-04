@@ -1,5 +1,7 @@
 # 1-22　錯誤處理：try／except／else／finally 與 raise
 
+> 影片：https://youtu.be/UZBq0hWc_8U｜網頁版：https://lzrong0203.github.io/plusform-course/1-22/
+
 這課大約 45 分鐘。三圈比例 60／25／15。Windows 同學：指令在 Git Bash 照打，⌘ 換成 Ctrl；按 Control C 停下程式，Mac 和 Windows 都一樣（安裝見 0-W）。
 要會的：def、return（1-18）、`from money import …`、`if __name__ == "__main__":`（1-21）、while True 加 break（1-10）、f-string（1-5）、assert（1-8）。
 
@@ -17,12 +19,13 @@ uv run lessons/1-22/money.py
 
 印出 1200 以後跳出 Traceback。從最下面往上讀：最後一行是什麼錯（`ValueError`，'一百' 變不成整數）、往上一層是在哪一行丟出來的（第 4 行 `return int(text)`）、再往上是誰呼叫它（第 9 行）。
 
-接著改 `to_yuan`：`return int(text)` 改成兩步，先 `amount = int(text)`；金額是負數時 `raise ValueError(f"金額不能是負數：{text}")`（訊息裡放進那個值）；不是負數才 `return amount`。看不懂的「一百」照樣讓 `int` 丟出 ValueError，**不要在 to_yuan 裡把它接住**：看不懂就說出來，接不接住交給呼叫它的人。
+接著改 `to_yuan`：`return int(text)` 改成兩步，先 `amount = int(text)`；金額是負數時 `raise ValueError(f"金額不能是負數：{text}")`（訊息裡放進那個值）；不是負數才 `return amount`。看不懂的「一百」照樣讓 `int` 丟出 ValueError，**不要在 to_yuan 裡把它接住**：看不懂就說出來，接不接住交給呼叫它的人。想跟影片一樣試負數，`print(to_yuan("-35"))` 要放在最下面的 `if __name__ == "__main__":` 底下（往右縮四格），直接跑這個檔才會試；那裡原本試「一百」的那一行會先丟出 ValueError、程式就停了，所以把那行換成 `print(to_yuan("-35"))`，或把 -35 這行放在它上面；放在最外層的話，`add.py` 一匯入 money 就會丟出 ValueError。
 
-C. 亂輸入不再當掉（`add.py`）。用 `try` 包住 `amount = to_yuan(text)`：
+C. 亂輸入不再當掉（`add.py`）。用 `try` 包住 `amount = to_yuan(text)`（起點檔的說明放在檔尾，程式的行號跟影片一樣）：
 
-- `except ValueError as e:` 印出「請再輸入一次。」和 `e`（錯誤訊息），迴圈再問一次；
-- `else:`（try 裡沒出錯）印出「記下 120 元」這樣的一行，再 `break` 停下來。
+- 第 5 行 `amount = to_yuan(text)` 往右縮四格，上面加一行 `try:`；
+- `print` 和 `break` 也往右縮四格，上面加一行 `else:`（try 裡沒出錯才走：印出「記下 120 元」這樣的一行，再 `break` 停下來）；
+- `try` 和 `else` 中間加 `except ValueError as e:`，下一行印出「請再輸入一次。」和 `e`（錯誤訊息），迴圈再問一次。
 
 **第②圈：AI 叫你用一個 except: 全部接住，問家教。** AI 給熊的建議長這樣（範例示意）：
 

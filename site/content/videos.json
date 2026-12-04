@@ -1488,6 +1488,69 @@
     "sources": "Python 3.13 官方文件（官方教學 6 Modules、6.1.1 Executing modules as scripts、6.1.2 The Module Search Path、6.1.3 Compiled Python files；datetime 的 strftime() and strptime() Format Codes；random.randint；math.ceil；pathlib；ModuleNotFoundError）。AI 會編出不存在的套件名稱：Spracklen 等，USENIX Security 2025（https://arxiv.org/abs/2406.10279）。影片裡的輸出都是用 Python 3.13 實際跑出來的；影片和作業裡 AI 編出來的那種套件名稱，都是課程準備的假名字（2026-11-16 查過 PyPI，查詢紀錄在補充），以後就算有人註冊了也不要裝。"
    }
   },
+  "1-22": {
+   "youtube_id": "UZBq0hWc_8U",
+   "published_at": "2026-12-04T18:35:00+08:00",
+   "duration_s": 906.53,
+   "yt_title": "Python try except 錯誤處理教學：程式一出錯就當掉？Traceback 怎麼讀、錯誤在哪裡被接住？｜AI 時代的 Python 零基礎課 1-22",
+   "desc": {
+    "intro": "Python try except 錯誤處理教學：程式一出錯就當掉嗎？這一課先讀懂 Traceback（從最下面往上讀：最後一行是錯誤的種類和原因，往上是錯誤從哪一行丟出來、再往上是哪一行呼叫它），回頭修好 1-3 留下的「已知會當掉」——國字的「一百」交給轉換機 to_yuan，int 丟出 ValueError。用 try 包住會出錯的那一行、except ValueError 接住它；try 裡出錯以後哪幾行還會跑、else 和 finally 什麼時候走，影片裡都先猜，再跑給你看。金額是負數，就自己 raise ValueError，訊息裡放進那個值。第②圈 AI 建議用一個光禿禿的 except 全部接住，家教反過來問了兩題：按 Control C 會怎樣？打錯字的 bug 還看得到嗎？熊實際試過，再決定收不收。第③圈用 try 寫檢查，驗收「該丟的錯有沒有丟」：AI 寫錯的版本負數丟錯了類型，熊的三條檢查抓得到嗎？",
+    "chapters": [
+     [
+      0,
+      "0:00",
+      "這一課要解決的問題：亂輸入不再當掉"
+     ],
+     [
+      58,
+      "0:58",
+      "前情提要"
+     ],
+     [
+      91,
+      "1:31",
+      "第①圈 讀 Traceback、try 和 except"
+     ],
+     [
+      260,
+      "4:20",
+      "第①圈 else、finally、raise"
+     ],
+     [
+      455,
+      "7:35",
+      "第②圈 AI 叫你用光禿禿的 except 全部接住"
+     ],
+     [
+      651,
+      "10:51",
+      "第③圈 用 try 寫檢查，驗收該丟的錯"
+     ],
+     [
+      829,
+      "13:49",
+      "作業"
+     ],
+     [
+      869,
+      "14:29",
+      "技能樹與下一課"
+     ]
+    ],
+    "homework_heading": "作業（大約 45 分鐘，完整步驟在課程資料夾的 lessons/1-22/README.md）",
+    "homework": [
+     "一、第①圈：predict.txt 3 題，先不要跑；先跑一次 money.py 讀 Traceback，再在 to_yuan 加上「負數就 raise ValueError，訊息裡放進那個值」；add.py 用 try、except ValueError、else 改寫，打一百、-35、120 都不會當掉。",
+     "二、第②圈：拿 AI「一個 except: 全部接住」的建議（起點檔 ai_bare.py）問家教，記在 tutor.md；bare.txt 3 題。",
+     "三、第③圈：在 checks_money.py 用 try 寫至少 3 條檢查（一般的金額、看不懂的要丟 ValueError、負數要丟 ValueError 而且訊息裡有那個值），抓到課程藏的 3 個 AI 寫錯的版本。",
+     "做完回到課程資料夾打 uv run check.py 1-22。"
+    ],
+    "stations": "影片裡有六個思考站：出現「思考站」或「換你做」的時候可以按暫停，想好、做完再回來看答案。",
+    "before": "在課程資料夾打 git pull，再打 uv run check.py start 1-22，把作業複製到帳本的 lessons/1-22。第一次看這門課：課程資料夾和帳本在 0-5 到 0-7 建好（從 0-1 課程導覽開始看最完整）。",
+    "cheatsheet": "Traceback 從下往上讀：最後一行是種類和原因，往上是丟出來的那一行，再往上是呼叫它的那一行。except ValueError as e：e 就是接住的錯誤，印出它就是訊息。raise ValueError(f\"金額不能是負數：{text}\")：值不合理就丟 ValueError（型別對、值不恰當）。檢查「應該丟出錯誤」：try 裡呼叫，except ValueError as e 檢查訊息，else 寫 assert False，整段算一條。try 裡出錯以後哪幾行還會跑、else 和 finally 什麼時候走、光禿禿的 except 會接住什麼，影片裡先猜再跑，規則和官方原文在補充。",
+    "windows": "指令在 Git Bash 照打（安裝見 0-W），⌘ 換成 Ctrl。",
+    "sources": "Python 3.13 官方文件（官方教學 8.2 Exceptions、8.3 Handling Exceptions、8.4 Raising Exceptions、8.7 Defining Clean-up Actions；Built-in Exceptions 的 ValueError、TypeError；語言參考 8.4 try 陳述式）、PEP 8（bare except）。影片裡的輸出都是用 Python 3.13 實際跑出來的。"
+   }
+  },
   "1-3": {
    "youtube_id": "5kyVG8zd_IQ",
    "published_at": "2026-11-26T21:40:00+08:00",

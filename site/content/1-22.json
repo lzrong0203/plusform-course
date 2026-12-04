@@ -1,0 +1,91 @@
+{
+  "_說明": "1-22 課頁的文字（手寫），照 content/1-6.json、1-13.json 的範本與 DESIGN.md「課頁導流原則」寫。影片 ID、章節、作業、依據由 build.py 從 videos.json（sync 產生）與說明欄、README 帶入；影片公開前 site.json 已經列了這課也沒關係，產生網站時會先跳過，check 用製作稿的說明欄暫代。思考站的程式照 course/production/1-22/script.json 的 trace 卡與補充.md。quiz 的 t＝題目畫面（或題目的程式）第一次出現那句的開始秒數取整數減 1（c122 v12 時間軸 s024 184.70、s057 465.10（AI 的建議第一次出現）、s088 702.11（AI 寫錯的版本；v11 是 699.11，s075 重配長 3 秒）；時間軸再改版要重對）。else／finally 那站（s038）沒收：字數（可見字數上限 2,300）；「換你寫」和作業兩站不收。這課沒放範例程式：思考站已經有程式。2026-12-03 準備。",
+  "updated": "2026-12-04",
+  "seo_title": "Python try except 錯誤處理教學：程式一出錯就當掉？Traceback 怎麼讀、錯誤在哪裡被接住？",
+  "title_suffix": "｜Python 零基礎課 1-22",
+  "h1": "Python try except 錯誤處理教學：程式一出錯就當掉？Traceback 怎麼讀、錯誤在哪裡被接住？",
+  "meta_description": "免費 Python 零基礎教學 1-22：讀懂 Traceback（從最下面往上讀），用 try 和 except 把錯誤接住，else、finally 什麼時候走，值不合理就自己 raise ValueError。判斷 AI 建議的光禿禿 except 該不該照用，再用 try 寫檢查，驗收該丟的錯有沒有丟。附影片章節、思考站題目與作業。",
+  "teaches": [
+    "Python try except",
+    "讀 Traceback",
+    "else、finally、raise",
+    "檢查該丟的錯有沒有丟"
+  ],
+  "homework_minutes": 45,
+  "watch_tip": "**先看影片、先猜再看。**影片裡出現「思考站」就按暫停，想好再看答案。",
+  "learn": [
+    "**錯誤處理**：讀懂 Traceback（從最下面往上讀），用 try 和 except 把錯誤接住，else、finally 決定接住以後走哪條路，值不合理就自己 raise。",
+    "第②圈 AI 建議用一個 except 全部接住，家教反問兩題；第③圈用 try 寫檢查，驗收該丟的錯有沒有丟。"
+  ],
+  "quiz_intro": "先在紙上寫下答案，再按「從影片看這一題」，一兩分鐘內揭曉。這一頁不放解答。",
+  "quiz": [
+    {
+      "t": 183,
+      "q": "一百交進去，會印出什麼？",
+      "code_label": "try.py",
+      "code": "def to_yuan(text):\n    text = text.replace(\",\", \"\")\n    return int(text)\ntry:\n    amount = to_yuan(\"一百\")\n    print(\"記下\", amount, \"元\")\nexcept ValueError:\n    print(\"看不懂這個金額\")\nprint(\"下一筆\")",
+      "options": [
+        "記下多少元，再印下一筆",
+        "只印出看不懂這個金額",
+        "看不懂這個金額，再印下一筆"
+      ],
+      "spoilers": [
+        "第六行被跳過",
+        "從整段後面繼續"
+      ]
+    },
+    {
+      "t": 464,
+      "q": "按 Control C，會怎樣？",
+      "lead": "AI 建議用一個 except 全部接住。程式在問金額時按 Control C：",
+      "code_label": "AI 的建議 ai_bare.py",
+      "code": "while True:\n    try:\n        text = input(\"金額：\")\n        amount = to_yuan(text)\n        print(\"記下\", amount, \"元\")\n        break\n    except:\n        print(\"請再輸入一次\")",
+      "options": [
+        "程式停下來",
+        "印出請再輸入一次，又問一次",
+        "跳出 Traceback"
+      ],
+      "spoilers": [
+        "連 Control C 也接住",
+        "停不下來"
+      ]
+    },
+    {
+      "t": 701,
+      "q": "熊的三條檢查，抓得到這個版本嗎？",
+      "code_label": "AI 寫錯的版本 money.py",
+      "code": "def to_yuan(text):\n    text = text.replace(\",\", \"\")\n    text = text.replace(\"元\", \"\")\n    amount = int(text)\n    if amount < 0:\n        raise TypeError(f\"金額不能是負數：{text}\")\n    return amount",
+      "options": [
+        "只有第三條抓得到",
+        "第二條和第三條都抓得到",
+        "三條都抓不到"
+      ],
+      "spoilers": [
+        "不會走到負數那一行",
+        "接不到 TypeError"
+      ]
+    }
+  ],
+  "homework_lead": "作業在課程資料夾（0-7 用 git clone 下載過）。在終端機打這三行，把這課的起點檔複製到你的帳本：",
+  "homework_rows": [
+    "第①圈：predict.txt 先別跑，預測 3 題；money.py 加上 raise；add.py 用 try 改寫。",
+    "第②圈：拿 AI「一個 except 全部接住」的建議問家教，記在 tutor.md；bare.txt 三題。",
+    "第③圈：checks_money.py 用 try 寫至少 3 條檢查，抓到課程藏的 3 個 AI 寫錯的版本。"
+  ],
+  "windows": "指令在 Git Bash 照打（安裝見 0-W），⌘ 換成 Ctrl。",
+  "homework_ask": "**第③圈交件前問自己：**三個 AI 寫錯的版本，各是被你哪一條抓到的？",
+  "key_points": [
+    "Traceback 從下往上讀：最後一行是種類和原因，往上是丟出來的那一行。",
+    "try 裡出錯，剩下的跳過，種類對得上的 except 接住，再從整段後面繼續。",
+    "光禿禿的 except 連 Control C、打錯字都接住；只接知道怎麼辦的那一種。",
+    "檢查該丟的錯：try 裡呼叫，else 寫 assert False。"
+  ],
+  "supplement": "完整對話、官方文件原文、Traceback 每一行的意思、三個 AI 寫錯的版本",
+  "reference": [
+    {
+      "text": "money.py 的正確版",
+      "path": "lessons/1-22/reference/money.py",
+      "note": "add.py 也在同一個資料夾，做完作業再看"
+    }
+  ]
+}
