@@ -8,7 +8,7 @@
      "lesson": "1-16",
      "title": "可變與參照：為什麼你的 list 自己變了",
      "time": "1:35",
-     "chapter": "第①圈 b = a 不是複製：名牌、id 和 is"
+     "chapter": "第①圈 b = a 會發生什麼：名牌、id 和 is"
     }
    ],
    "practice": "p_ref.py",
@@ -72,7 +72,7 @@
      "lesson": "1-15",
      "title": "dict：用名字找資料",
      "time": "3:26",
-     "chapter": "第①圈 查不到的鍵：KeyError 和 get"
+     "chapter": "第①圈 查不到的鍵：會怎樣、get 給預設值"
     },
     {
      "lesson": "1-15",
