@@ -115,7 +115,7 @@
    "expect_exact": [
     "[120, 85, 300, 45]"
    ],
-   "hint": "add_entry 裡寫 book.append(amount)：book 和外面的 nov 指着同一個 list，加進 book，外面的 nov 也看得到。",
+   "hint": "add_entry 裡寫 book.append(amount)：book 和外面的 nov 指著同一個 list，加進 book，外面的 nov 也看得到。",
    "missing_hint": "add.py 應該在帳本的 lessons/1-18/ 裡。還沒有的話，在課程資料夾打 uv run check.py start 1-18。"
   },
   {

@@ -1,6 +1,6 @@
 {
  "_說明": "由 site/build.py sync 從製作專案產生（只收已公開的課），手改會被蓋掉。",
- "synced_at": "2026-12-04T16:15+08:00",
+ "synced_at": "2026-12-04T19:01+08:00",
  "lessons": {
   "0-0": {
    "youtube_id": "WXXZDcxTIgI",
@@ -1237,6 +1237,74 @@
     "cheatsheet": "def 名字(參數): 下面縮排的是函式內容，叫到名字才會跑。呼叫的時候開一個小框，參數接住交進來的東西；return 值＝把值交回呼叫的地方，跑完小框就收起來。docstring 寫在 def 下面第一行、三個引號：一句話說做什麼，再寫輸入、輸出、例子；help(函式) 會印出來。交給 AI 寫的函式，先寫好名字、docstring 和 assert，對不對交給測試。果凍兔的 total 印出什麼、add_entry 之後 nov 是什麼、家教說得對不對、哪一條 assert 抓得到 AI 寫錯的版本，影片裡都先猜再看。",
     "windows": "指令在 Git Bash 照打（安裝見 0-W），⌘ 換成 Ctrl。",
     "sources": "Python 3.13 官方文件（官方教學 4.8 Defining Functions、4.9.7 Documentation Strings、內建函式 help()）、PEP 257（docstring 慣例）。影片裡的輸出都是用 Python 3.13 實際跑出來的。"
+   }
+  },
+  "1-19": {
+   "youtube_id": "Ze8wWn_xCi4",
+   "published_at": "2026-12-04T18:08:00+08:00",
+   "duration_s": 926.3,
+   "yt_title": "Python 函式預設值、關鍵字參數教學：參數沒給，函式用什麼？變數範圍、拆小函式｜AI 時代的 Python 零基礎課 1-19",
+   "desc": {
+    "intro": "Python 函式預設值、關鍵字參數教學：參數沒給，函式用什麼？這一課學 Python 函式的下半：def warn(total, budget=1000) 的 budget=1000 是預設值，呼叫時沒給就用它；warn(1200, budget=1500) 照名字交給參數，叫做關鍵字參數（1-1 的 sep、end 就是）。名字在函式裡外的範圍、預設值寫 [] 會怎樣，影片裡都先猜，再一步一步跑給你看。第②圈請 AI 家教解釋熊踩到的 UnboundLocalError，熊再出一題同類型的考它，家教答得很肯定，它說得對嗎？第③圈熊先寫好 docstring 和 assert，再把函式交給 AI 寫。課程準備的一個錯誤版本，把結果存在函式外面：熊的三條 assert，哪一條會先失敗？",
+    "chapters": [
+     [
+      0,
+      "0:00",
+      "這一課要解決的問題：同一個函式，交東西進去的寫法不一樣"
+     ],
+     [
+      57,
+      "0:57",
+      "前情提要"
+     ],
+     [
+      94,
+      "1:34",
+      "第①圈 預設值和關鍵字參數"
+     ],
+     [
+      168,
+      "2:48",
+      "第①圈 函式裡外的名字：區域變數和全域變數"
+     ],
+     [
+      255,
+      "4:15",
+      "第①圈 預設值用 [] 的陷阱、拆成小函式"
+     ],
+     [
+      447,
+      "7:27",
+      "第②圈 家教解釋範圍錯誤，熊出題考它"
+     ],
+     [
+      626,
+      "10:26",
+      "第③圈 docstring 和 assert 交出去，驗收 AI 寫的函式"
+     ],
+     [
+      842,
+      "14:02",
+      "作業"
+     ],
+     [
+      882,
+      "14:42",
+      "技能樹與下一課"
+     ]
+    ],
+    "homework_heading": "作業（大約 60 分鐘，完整步驟在課程資料夾的 lessons/1-19/README.md）",
+    "homework": [
+     "一、第①圈：scope.txt 範圍題 5 題，先不要跑；add_entry.py 照影片裡官方教學的寫法改好；split.py 照寫好的五個函式名字和說明，把 report_long.py 六十多行的月報表拆開，跑出來要一模一樣。",
+     "二、第②圈：請家教解釋你踩到的範圍錯誤，再出一題同類型的考它，記在 tutor.md。",
+     "三、第③圈：在 over_limit.py 的 docstring 寫輸入、輸出、例子，在 checks_over_limit.py 寫至少 3 條 assert；函式內容貼給 AI 寫，沒有 AI 帳號的抄課程資料夾的 lessons/1-19/frozen/over_limit.py（影片裡 AI 寫的那一份）。你的 assert 要抓到課程藏的 3 個 AI 寫錯的版本。",
+     "做完回到課程資料夾打 uv run check.py 1-19。"
+    ],
+    "stations": "影片裡有六個思考站：出現「思考站」或「換你做」的時候可以按暫停，想好、做完再回來看答案。",
+    "before": "在課程資料夾打 git pull，再打 uv run check.py start 1-19，把作業複製到帳本的 lessons/1-19。第一次看這門課：課程資料夾和帳本在 0-5 到 0-7 建好（從 0-1 課程導覽開始看最完整）。",
+    "cheatsheet": "def f(x, limit=300) 的 limit=300 是預設值，呼叫時沒給就用它；呼叫寫 f(a, limit=100) 是關鍵字參數，照名字交給那個參數，要放在沒寫名字的後面。函式裡外的名字、預設值寫 [] 會怎樣、熊出的題目跑起來會怎樣、哪一條 assert 會先失敗，影片裡都先猜再看，規則和官方原文在補充。交給 AI 寫的函式，先寫好名字、docstring 和 assert，對不對交給測試。",
+    "windows": "指令在 Git Bash 照打（安裝見 0-W），⌘ 換成 Ctrl。",
+    "sources": "Python 3.13 官方文件（官方教學 4.8 Defining Functions、4.9.1 Default Argument Values、4.9.2 Keyword Arguments、9.2 Python Scopes and Namespaces，以及程式設計 FAQ 的兩題；原文在補充）。影片裡的輸出都是用 Python 3.13 實際跑出來的。"
    }
   },
   "1-2": {

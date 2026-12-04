@@ -12,7 +12,7 @@
       "id": "r2",
       "q": "def add(book):\n    book.append(9)\n\na = [1]\nadd(a)\nprint(a)\n印出什麼？\nA. [1]\nB. [9]\nC. [1, 9]\n（寫 A、B 或 C）",
       "accept": ["C"],
-      "explain": "book 和 a 指着同一個 list，book.append(9) 改的是盒子裡面，外面的 a 也看得到：[1, 9]。",
+      "explain": "book 和 a 指著同一個 list，book.append(9) 改的是盒子裡面，外面的 a 也看得到：[1, 9]。",
       "choices": {"A": "[1]", "B": "[9]", "C": "[1, 9]"}
     },
     {

@@ -1,5 +1,7 @@
 # 1-19　函式（下）：預設值、關鍵字參數、範圍
 
+> 影片：https://youtu.be/Ze8wWn_xCi4｜網頁版：https://lzrong0203.github.io/plusform-course/1-19/
+
 這課大約 60 分鐘。三圈比例 60／25／15。Windows 同學：指令在 Git Bash 照打，⌘ 換成 Ctrl（安裝見 0-W）。
 要會的：def、參數、return、呼叫時的小框、docstring（1-18）、名牌和盒子、`is`（1-16）、dict 的 `get`（1-15）、tuple 拆包（1-14）、預算燈號（1-9）、assert（1-8）、None（1-3）。
 
@@ -41,7 +43,7 @@ git pull
 uv run check.py start 1-19
 ```
 
-它會把起點檔複製到你的帳本 `lessons/1-19/`：`scope.txt`、`add_entry.py`、`report_long.py`、`split.py`、`tutor.md`、`over_limit.py`、`checks_over_limit.py`。
+它會把起點檔複製到你的帳本 `lessons/1-19/`：`scope.txt`、`add_entry.py`、`report_long.py`、`split.py`、`tutor.md`、`over_limit.py`、`checks_over_limit.py`，還有影片裡熊的示範檔 `warn.py`（可以跟著影片打一次，不算作業）。
 
 用 VS Code 打開帳本，寫完存檔，在 VS Code 下面的終端機（帳本資料夾）自己跑跑看：
 
@@ -103,7 +105,7 @@ $
 | `NameError: name 't' is not defined`（在函式外面） | t 是函式小框裡的名字，函式跑完就不見了 | 拿函式交回來的值（`x = make()`） |
 | 「light(1045, budget=1200) 應該回傳 '黃燈'」 | 函式裡寫死了 1000 | `ratio = s / budget` |
 | `split.py` 什麼都沒印 | report 還只有說明、沒有內容 | 把要印的幾行搬進 report |
-| 「over_limit(…, limit=100) 應該回傳 [120, 450]」，交回的比較長 | 結果存在函式外面的 list，第二次接着加 | `result = []` 寫在函式裡面 |
+| 「over_limit(…, limit=100) 應該回傳 [120, 450]」，交回的比較長 | 結果存在函式外面的 list，第二次接著加 | `result = []` 寫在函式裡面 |
 | 第三圈「壞版本 1 沒抓到」 | 你的檔案裡只呼叫了一次 over_limit | 再寫一條 assert，呼叫第二次 |
 | `error: Failed to spawn: check.py` | 你不在課程資料夾裡 | 先打 `cd ~/code/plusform-course` |
 

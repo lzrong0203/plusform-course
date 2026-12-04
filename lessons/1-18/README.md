@@ -31,7 +31,7 @@ C. 把一筆加進帳本（`add.py`）。寫一個函式 `add_entry(book, amount
 - **呼叫的時候，Python 開一個新的小框**（官方教學：The execution of a function introduces a new symbol table used for the local variables of the function）：參數和函式裡的變數都在這個小框裡，函式跑完小框就收起來，裡面的名字外面找不到。
 - **return 把一個值交回呼叫的地方。** `print(total(nov))` 先算 `total(nov)`，交回 505，就像那一段換成了 505，再交給 print。
 - **print 和 return 不一樣。** print 只是印在終端機給人看；呼叫的地方要拿到值，一定要 return。**沒有 return 的函式，交回的是 None**（官方教學：even functions without a return statement do return a value… This value is called None）。拿到 None 的時候，先看函式裡是不是只寫了 print。
-- **list 交進函式，函式裡的名字和外面的名字指着同一個盒子。** 函式裡改盒子裡面（`append`、`pop`），外面看得到；函式裡寫 `book = …` 是把函式裡的名牌換到新的盒子，外面不變（1-16 的換盒子、改盒子）。官方教學的註腳：if a mutable object is passed, the caller will see any changes the callee makes to it。1-13 呼叫 `remove_last(a)` 以後 `a` 少一筆，就是這個原因。不想被改，交進去之前先 `copy()`。
+- **list 交進函式，函式裡的名字和外面的名字指著同一個盒子。** 函式裡改盒子裡面（`append`、`pop`），外面看得到；函式裡寫 `book = …` 是把函式裡的名牌換到新的盒子，外面不變（1-16 的換盒子、改盒子）。官方教學的註腳：if a mutable object is passed, the caller will see any changes the callee makes to it。1-13 呼叫 `remove_last(a)` 以後 `a` 少一筆，就是這個原因。不想被改，交進去之前先 `copy()`。
 - **docstring＝def 下面第一行、用三個引號寫的說明**（官方教學：this string literal is the function’s documentation string, or docstring），`help(函式名稱)` 會把它印出來。第一行一句話說它做什麼，第二行空一行，下面寫輸入、輸出、例子。
 - 第③圈的 assert：同一類的要加起來、兩類各自加、空的 list 交回 `{}`。只檢查「有資料」的情況，空的 list 交回 `None` 的版本抓不到。
 

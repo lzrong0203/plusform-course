@@ -96,7 +96,7 @@
         "line 6"
       ],
       "hint": "往上看一行：File …, line 幾？",
-      "explain": "File 那一行寫着 line 6，下面也印出了那一行程式：total = total + text。",
+      "explain": "File 那一行寫著 line 6，下面也印出了那一行程式：total = total + text。",
       "keep_spaces": true
     },
     {

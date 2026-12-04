@@ -1,0 +1,93 @@
+{
+  "_說明": "1-19 課頁的文字（手寫），照 content/1-6.json、1-13.json 的範本與 DESIGN.md「課頁導流原則」寫。影片 ID、章節、作業、依據由 build.py 從 videos.json（sync 產生）與說明欄、README 帶入；影片公開前 site.json 已經列了這課也沒關係，產生網站時會先跳過，check 用製作稿的說明欄暫代。思考站的程式照 course/production/1-19/script.json 的 trace 卡與補充.md。quiz 的 t＝題目畫面（或題目的程式）第一次出現那句的開始秒數取整數減 1（c119 v11 時間軸 s037 255.24、s072 520.02（熊出一題考家教）、s092 682.11（AI 寫錯的版本 1）；時間軸再改版要重對）。第①圈 twd.py 範圍那站（s028）沒收：字數（可見字數上限 2,300），第②圈那題也是範圍；「換你寫」和作業兩站不收。這課沒放範例程式：思考站已經有程式。2026-12-03 準備。",
+  "updated": "2026-12-03",
+  "seo_title": "Python 函式預設值、關鍵字參數教學：參數沒給，函式用什麼？變數範圍、拆小函式",
+  "title_suffix": "｜Python 零基礎課 1-19",
+  "h1": "Python 函式預設值、關鍵字參數教學：參數沒給，函式用什麼？變數範圍、拆小函式",
+  "meta_description": "免費 Python 零基礎教學 1-19：函式的預設值（呼叫時沒給就用它）、關鍵字參數（照名字交給參數），名字在函式裡外的範圍，預設值用空 list 的陷阱，把長程式拆成小函式。請 AI 家教解釋範圍的錯誤訊息，再用 docstring 和 assert 驗收 AI 寫的函式。附影片章節、思考站題目與作業。",
+  "teaches": [
+    "Python 函式預設值",
+    "關鍵字參數",
+    "變數範圍（區域、全域）",
+    "拆成小函式"
+  ],
+  "homework_minutes": 60,
+  "watch_tip": "**先看影片、先猜再看。**影片裡出現「思考站」就按暫停，想好再看答案。",
+  "learn": [
+    "**預設值**：呼叫時沒給就用它；**關鍵字參數**：照名字交給參數。再看名字在函式裡外的範圍、預設值用空 list 的陷阱、拆小函式。",
+    "第②圈請家教解釋熊踩到的範圍錯誤，熊再出題考它；第③圈用 docstring 和 assert 驗收 AI 寫的函式。"
+  ],
+  "quiz_intro": "先在紙上寫下答案，再按「從影片看這一題」，一兩分鐘內揭曉。這一頁不放解答。",
+  "quiz": [
+    {
+      "t": 254,
+      "q": "第七行，印出什麼？",
+      "code_label": "熊第一次寫的 add_entry.py",
+      "code": "def add_entry(amount, book=[]):\n    book.append(amount)\n    return book\n\nnov = add_entry(120)\ndec = add_entry(65)\nprint(dec)",
+      "options": [
+        "[120, 65]",
+        "[65]",
+        "[120]"
+      ],
+      "spoilers": [
+        "就先做好預設值",
+        "同一個盒子"
+      ]
+    },
+    {
+      "t": 519,
+      "q": "家教說的，對不對？",
+      "lead": "熊出一題考家教，家教很肯定：印 total 那一行就會出錯。",
+      "code_label": "熊出的題目 quiz.py",
+      "code": "total = 0\n\ndef add(amount):\n    print(total)\n    total = amount\n\nadd(300)",
+      "options": [
+        "家教錯了，會印出 0",
+        "家教錯了，會印出 300",
+        "家教說得對，印 total 那一行就出錯"
+      ],
+      "spoilers": [
+        "框裡也有一個 total",
+        "家教是對的"
+      ]
+    },
+    {
+      "t": 681,
+      "q": "熊的三條 assert，哪一條會先失敗？",
+      "code_label": "AI 寫錯的版本 1 over_limit.py",
+      "code": "result = []\ndef over_limit(amounts, limit=300):\n    for a in amounts:\n        if a > limit:\n            result.append(a)\n    return result",
+      "code2_label": "熊的三條 checks_over_limit.py",
+      "code2": "assert over_limit([120, 450, 85]) == [450]\nassert over_limit([120, 450, 85], limit=100) == [120, 450]\nassert over_limit([50, 80]) == []",
+      "options": [
+        "第一條就失敗",
+        "第二條才失敗",
+        "三條都會過"
+      ],
+      "spoilers": [
+        "上一次的 450 還在",
+        "第一次呼叫，result 是空的"
+      ]
+    }
+  ],
+  "homework_lead": "作業在課程資料夾（0-7 用 git clone 下載過）。在終端機打這三行，把這課的起點檔複製到你的帳本：",
+  "homework_rows": [
+    "第①圈：scope.txt 範圍題 5 題先別跑；add_entry.py 改好預設值；split.py 拆成五個函式。",
+    "第②圈：請家教解釋你踩到的範圍錯誤，再出一題同類型的考它，記在 tutor.md。",
+    "第③圈：over_limit.py 寫 docstring，checks_over_limit.py 寫至少 3 條 assert。"
+  ],
+  "windows": "指令在 Git Bash 照打（安裝見 0-W），⌘ 換成 Ctrl。",
+  "homework_ask": "**第③圈交件前問自己：**三個 AI 寫錯的版本，各是被你哪一條抓到的？",
+  "key_points": [
+    "f(x, limit=300)：沒給 limit 就用 300；f(a, limit=100) 照名字交給參數。",
+    "函式裡有 total = …，整個函式的 total 都算框裡的，先讀就出錯。",
+    "預設值在 def 那一行就做好，寫 [] 會被每次呼叫共用，改用 None。",
+    "assert 至少呼叫兩次，第二次才錯的版本也抓得到。"
+  ],
+  "supplement": "完整對話、官方文件原文、global 為什麼這門課不用、三個 AI 寫錯的版本",
+  "reference": [
+    {
+      "text": "add_entry.py 的正確版",
+      "path": "lessons/1-19/reference/add_entry.py",
+      "note": "split.py、over_limit.py 也在同一個資料夾，做完作業再看"
+    }
+  ]
+}
