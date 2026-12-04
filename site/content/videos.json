@@ -1,6 +1,6 @@
 {
  "_說明": "由 site/build.py sync 從製作專案產生（只收已公開的課），手改會被蓋掉。",
- "synced_at": "2026-12-04T16:14+08:00",
+ "synced_at": "2026-12-04T16:15+08:00",
  "lessons": {
   "0-0": {
    "youtube_id": "WXXZDcxTIgI",
@@ -1174,6 +1174,69 @@
     "cheatsheet": "[放進去的東西 for 名字 in 一串 if 條件]＝先做空的 list、for、if、append。看不懂就翻成白話、改回迴圈，用同一條 assert 確認一樣。for d, a in zip(dates, amounts) 把兩串一格一格配成一對一對、拆成兩個名字；enumerate(…, start=1) 編號從 1 開始。AI 改寫的程式，每一行都要能用自己的話解釋，不確定的東西印出來看最準。描述程式要寫到別人照做就一模一樣（100 算不算、一行印什麼）。折價券印出什麼、zip 印幾行、家教說得對不對、哪一段描述對得上，影片裡都先猜再看。",
     "windows": "指令在 Git Bash 照打（安裝見 0-W），⌘ 換成 Ctrl。",
     "sources": "Python 3.13 官方文件（官方教學 5.1.3 List Comprehensions、5.6 Looping Techniques、內建函式 zip()、enumerate()）。影片裡的輸出都是用 Python 3.13 實際跑出來的。"
+   }
+  },
+  "1-18": {
+   "youtube_id": "dL3TksUHqOQ",
+   "published_at": "2026-12-04T16:15:00+08:00",
+   "duration_s": 906.97,
+   "yt_title": "Python 函式 def 教學：同一段程式要抄十二次？參數、return、docstring｜AI 時代的 Python 零基礎課 1-18",
+   "desc": {
+    "intro": "Python 函式 def 教學：同一段程式要抄十二次？這一課學 Python 的函式：用 def 把一段程式包起來、取一個名字，括號裡的參數接住交進來的東西，最後用 return 把算好的值交回呼叫的地方。呼叫的時候 Python 會開一個新的小框（函式自己的變數），跑完小框就收起來。函式裡只寫 print、沒寫 return，外面會拿到什麼？把 list 交進函式，外面的 list 會不會跟著變？影片裡都先猜，再一步一步跑給你看。第②圈請 AI 家教審函式的名字和拆法：熊覺得合計印出來了，就能直接拿去比預算，家教卻覺得呼叫的地方拿不到，它說得對嗎？第③圈從這一課起，交給 AI 寫的函式先寫三樣：名字、docstring（輸入、輸出、例子）和 assert，函式內容交給 AI，對不對交給測試。",
+    "chapters": [
+     [
+      0,
+      "0:00",
+      "這一課要解決的問題：同一段步驟寫一次、用兩次"
+     ],
+     [
+      53,
+      "0:53",
+      "前情提要"
+     ],
+     [
+      104,
+      "1:44",
+      "第①圈 包成函式：def、參數、return、呼叫時的小框"
+     ],
+     [
+      218,
+      "3:38",
+      "第①圈 print 和 return、list 交進函式"
+     ],
+     [
+      439,
+      "7:19",
+      "第②圈 家教審函式名稱和拆法"
+     ],
+     [
+      631,
+      "10:31",
+      "第③圈 需求寫進 docstring，用測試驗收 AI 寫的函式"
+     ],
+     [
+      825,
+      "13:45",
+      "作業"
+     ],
+     [
+      866,
+      "14:26",
+      "技能樹與下一課"
+     ]
+    ],
+    "homework_heading": "作業（大約 50 分鐘，完整步驟在課程資料夾的 lessons/1-18/README.md）",
+    "homework": [
+     "一、第①圈：predict.txt 先不要跑，預測 3 題；total.py 把重複的加總包成函式 total，用 return 交回（check 會直接呼叫你的 total）；add.py 寫 add_entry，把一筆記進帳本。",
+     "二、第②圈：請家教審你的函式名稱和拆法，記在 tutor.md（自評）；names_quiz.txt 四題。",
+     "三、第③圈：在 by_category.py 的 docstring 寫輸入、輸出、例子，在 checks_by_category.py 寫至少 3 條 assert；函式內容貼給 AI 寫，沒有 AI 帳號的抄課程資料夾的 lessons/1-18/frozen/by_category.py（影片裡 AI 寫的那一份）。你的 assert 要抓到課程藏的 3 個 AI 寫錯的版本。",
+     "做完回到課程資料夾打 uv run check.py 1-18。"
+    ],
+    "stations": "影片裡有六個思考站：出現「思考站」或「換你做」的時候可以按暫停，想好、做完再回來看答案。",
+    "before": "在課程資料夾打 git pull，再打 uv run check.py start 1-18，把作業複製到帳本的 lessons/1-18。第一次看這門課：課程資料夾和帳本在 0-5 到 0-7 建好（從 0-1 課程導覽開始看最完整）。",
+    "cheatsheet": "def 名字(參數): 下面縮排的是函式內容，叫到名字才會跑。呼叫的時候開一個小框，參數接住交進來的東西；return 值＝把值交回呼叫的地方，跑完小框就收起來。docstring 寫在 def 下面第一行、三個引號：一句話說做什麼，再寫輸入、輸出、例子；help(函式) 會印出來。交給 AI 寫的函式，先寫好名字、docstring 和 assert，對不對交給測試。果凍兔的 total 印出什麼、add_entry 之後 nov 是什麼、家教說得對不對、哪一條 assert 抓得到 AI 寫錯的版本，影片裡都先猜再看。",
+    "windows": "指令在 Git Bash 照打（安裝見 0-W），⌘ 換成 Ctrl。",
+    "sources": "Python 3.13 官方文件（官方教學 4.8 Defining Functions、4.9.7 Documentation Strings、內建函式 help()）、PEP 257（docstring 慣例）。影片裡的輸出都是用 Python 3.13 實際跑出來的。"
    }
   },
   "1-2": {

@@ -1,0 +1,107 @@
+{
+  "_說明": "1-18 課頁的文字（手寫），照 content/1-6.json、1-13.json 的範本與 DESIGN.md「課頁導流原則」寫。影片 ID、章節、作業、依據由 build.py 從 videos.json（sync 產生）與說明欄、README 帶入；影片公開前 site.json 已經列了這課也沒關係，產生網站時會先跳過，check 用製作稿的說明欄暫代。思考站的程式照 course/production/1-18/script.json 的 trace 卡與補充.md。quiz 的 t＝題目畫面（或題目的程式）第一次出現那句的開始秒數取整數減 1（c118 v11 時間軸 s031 218.36、s041 288.63、s069 509.03（熊說印出來的合計可以直接用）、s095 704.01（AI 寫錯的版本 3）；時間軸再改版要重對）。「換你寫」和作業兩站不收。這課沒放範例程式：思考站已經有程式（四題的 lead 拿掉三個是字數）。2026-12-03 準備。",
+  "updated": "2026-12-03",
+  "seo_title": "Python 函式 def 教學：同一段程式要抄十二次？參數、return、docstring",
+  "title_suffix": "｜Python 零基礎課 1-18",
+  "h1": "Python 函式 def 教學：同一段程式要抄十二次？參數、return、docstring",
+  "meta_description": "免費 Python 零基礎教學 1-18：用 def 把一段程式包成函式，參數接住交進來的東西，return 把結果交回呼叫的地方；呼叫時開一個小框，跑完就收起來。分清 print 和 return，看 list 交進函式會怎樣；請 AI 家教審函式名稱，再把需求寫進 docstring、用 assert 驗收 AI 寫的函式。附影片章節、思考站題目與作業。",
+  "teaches": [
+    "Python 函式 def",
+    "參數與 return",
+    "print 和 return",
+    "docstring 與 assert"
+  ],
+  "homework_minutes": 50,
+  "watch_tip": "**先看影片、先猜再看。**影片裡出現「思考站」就按暫停，想好再看答案。",
+  "learn": [
+    "**函式**：用 def 把一段步驟包起來、取個名字，參數接住交進來的東西，return 把結果交回呼叫的地方。呼叫時開一個小框，跑完就收起來。",
+    "第②圈請家教審函式的名字和拆法；第③圈把需求寫進 docstring，用 assert 驗收 AI 寫的函式。"
+  ],
+  "quiz_intro": "先在紙上寫下答案，再按「從影片看這一題」，一兩分鐘內揭曉。這一頁不放解答。",
+  "quiz": [
+    {
+      "t": 217,
+      "q": "最後會印出什麼？",
+      "code_label": "果凍兔的 rabbit.py",
+      "code": "def total(amounts):\n    s = 0\n    for a in amounts:\n        s = s + a\n    print(s)\n\nnov = [120, 85, 300]\nx = total(nov)\nprint(\"合計\", x)",
+      "options": [
+        "只印一行：合計 505",
+        "印兩行：505 和 合計 505",
+        "印兩行：505 和 合計 None"
+      ],
+      "spoilers": [
+        "交回的是 None",
+        "x 拿到 None"
+      ]
+    },
+    {
+      "t": 287,
+      "q": "第六行，會印出什麼？",
+      "code_label": "add.py",
+      "code": "def add_entry(book, amount):\n    book.append(amount)\n\nnov = [120, 85]\nadd_entry(nov, 300)\nprint(nov)",
+      "options": [
+        "[120, 85, 300]",
+        "[120, 85]",
+        "出現錯誤訊息"
+      ],
+      "spoilers": [
+        "同一個盒子",
+        "改的是盒子裡面"
+      ]
+    },
+    {
+      "t": 508,
+      "q": "家教說的，對不對？",
+      "lead": "熊說印出來的合計能直接比預算，家教說呼叫的地方拿不到：",
+      "code_label": "熊第一次拆的函式",
+      "code_kind": "file",
+      "code": "def do(book, amount):\n    book.append(amount)\n    print(\"合計\", sum(book))\n\nnov = [120, 85]\ndo(nov, 300)",
+      "options": [
+        "熊對，之後可以拿印出來的合計比預算",
+        "家教說得對，呼叫的地方拿不到",
+        "兩個都不對"
+      ],
+      "spoilers": [
+        "do 沒有 return",
+        "印出 None"
+      ]
+    },
+    {
+      "t": 703,
+      "q": "熊的三條 assert，哪一條抓得到這個版本？",
+      "code_label": "AI 寫錯的版本 3 by_category.py",
+      "code": "def by_category(entries):\n    if len(entries) == 0:\n        return\n    result = {}\n    for kind, amount in entries:\n        old = result.get(kind, 0)\n        result[kind] = old + amount\n    return result",
+      "options": [
+        "第一條：同一類的兩筆要加起來",
+        "第二條：兩類各自加",
+        "第三條：空的 list 要交回空的 dict"
+      ],
+      "spoilers": [
+        "有資料的時候，它算得對",
+        "不是空的 dict"
+      ]
+    }
+  ],
+  "homework_lead": "作業在課程資料夾（0-7 用 git clone 下載過）。在終端機打這三行，把這課的起點檔複製到你的帳本：",
+  "homework_rows": [
+    "第①圈：predict.txt 預測 3 題；total.py 用 return 交回；add.py 寫 add_entry。",
+    "第②圈：請家教審你的函式名稱和拆法，記在 tutor.md；names_quiz.txt 四題。",
+    "第③圈：by_category.py 寫 docstring，checks_by_category.py 寫 assert。"
+  ],
+  "windows": "指令在 Git Bash 照打（安裝見 0-W），⌘ 換成 Ctrl。",
+  "homework_ask": "**第③圈交件前問自己：**三個 AI 寫錯的版本，各是被你哪一條抓到的？",
+  "key_points": [
+    "def 名字(參數): 下面縮排的是函式內容，叫到名字才會跑。",
+    "呼叫時開一個小框，參數接住交進來的東西；跑完小框就收起來。",
+    "print 只是印給人看；沒寫 return，函式交回的是 None。",
+    "交給 AI 的函式，先寫名字、docstring 和 assert。"
+  ],
+  "supplement": "完整對話、官方文件原文、函式小框裡的名字、help() 印出 docstring、三個 AI 寫錯的版本",
+  "reference": [
+    {
+      "text": "total.py 的正確版",
+      "path": "lessons/1-18/reference/total.py",
+      "note": "add.py、by_category.py 也在同一個資料夾，做完作業再看"
+    }
+  ]
+}

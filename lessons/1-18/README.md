@@ -1,5 +1,7 @@
 # 1-18　函式（上）：def、參數、return
 
+> 影片：https://youtu.be/dL3TksUHqOQ｜網頁版：https://lzrong0203.github.io/plusform-course/1-18/
+
 這課大約 50 分鐘。三圈比例 60／25／15。Windows 同學：指令在 Git Bash 照打，⌘ 換成 Ctrl（安裝見 0-W）。
 要會的：for 與累加（1-11）、list 的 `append`、`pop`（1-13）、tuple 拆包（1-14）、dict 的 `get`（1-15）、名牌和盒子（1-16）、assert（1-8）、None（1-3）。
 
