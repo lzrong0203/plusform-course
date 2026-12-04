@@ -21,7 +21,7 @@
 - 函式定義（1-18：def、參數、return、docstring；沒有 return 交回 None；list 交進函式，函式裡改盒子裡面，外面看得到）
 - 預設值與關鍵字參數（1-19：預設值、關鍵字參數；預設值 [] 只做一次；區域變數和全域變數）
 - 型別提示與 lambda（1-20：參數後面的 : 型別、-> 型別，Python 跑的時候不檢查）
-- 模組與 import（1-21：from pathlib import Path；import 會把那個檔從頭跑一遍；if __name__ == "__main__":）
+- 模組與 import（1-21：from pathlib import Path；第一次 import 會把那個檔從頭跑一遍；if __name__ == "__main__":）
 - 例外處理（1-22：try、except ValueError、except ValueError as e、raise ValueError(訊息)；光禿禿的 except: 只出現在要學員找問題的 except.txt 和矯正包練習 p_swallow.py、p_broad.py、p_raise.py 的起點）
 - 檔案讀寫（1-23：with open(…, encoding="utf-8") as f、for line in f、f.write、Path(__file__).parent / "檔名"）
 - class（例外：只有 Path(__file__).parent 的 .parent 這一處，跟 1-23 一樣當成「這個檔所在的資料夾」的固定寫法用；物件的屬性 1-24 才教）

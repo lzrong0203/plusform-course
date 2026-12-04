@@ -1,5 +1,5 @@
 {
- "note": "1-C4 卷 B 第一部分：跟卷 A 同樣的題型、題數和題目 id（矯正包對照表共用），數字和情境換掉。第一段 1-18、1-19（fee=3 關鍵字參數、區域的 count、say 沒有 return）；第二段 1-19、1-18（預設值 [] 共用、list 交進函式被改）；第三段 1-21、1-20（import tools 從頭跑一遍、__name__ 底下不跑；型別提示不檢查，\"七\" 照樣放進 f-string）。答案用 Python 3.13 實際跑過（course/production/1-C4/rec/src/facts_out.txt）。",
+ "note": "1-C4 卷 B 第一部分：跟卷 A 同樣的題型、題數和題目 id（矯正包對照表共用），數字和情境換掉。第一段 1-18、1-19（fee=3 關鍵字參數、區域的 count、say 沒有 return）；第二段 1-19、1-18（預設值 [] 共用、list 交進函式被改）；第三段 1-21、1-20（第一次 import tools 從頭跑一遍、__name__ 底下不跑；型別提示不檢查，\"七\" 照樣放進 f-string）。答案用 Python 3.13 實際跑過（course/production/1-C4/rec/src/facts_out.txt）。",
  "normalize": "text",
  "how": "答案（例如：1 2）",
  "strict_choice": true,
@@ -53,8 +53,8 @@
     "B": "2 行（第 3 筆、第 七 筆）",
     "C": "3 行（載入 tools、第 3 筆、第 七 筆）"
    },
-   "hint": "import tools 會把 tools.py 從頭跑一遍；那時 tools.py 的 __name__ 是什麼？",
-   "explain": "import 會把 tools.py 從頭跑一遍，先印出「載入 tools」；被 import 的時候 __name__ 是 \"tools\"，第 6 行不跑；接著 app.py 印出第 3 筆、第 七 筆，一共 3 行。"
+   "hint": "import tools 是第一次載入 tools，會把 tools.py 從頭跑一遍；那時 tools.py 的 __name__ 是什麼？",
+   "explain": "這是第一次載入 tools，import 會把 tools.py 從頭跑一遍，先印出「載入 tools」；被 import 的時候 __name__ 是 \"tools\"，第 6 行不跑；接著 app.py 印出第 3 筆、第 七 筆，一共 3 行。"
   },
   {
    "id": "t6",

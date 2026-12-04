@@ -1,5 +1,5 @@
 {
- "note": "1-C4 第一部分（卷 A）：追蹤函式呼叫，三段 6 題。第一段考 1-18、1-19（預設值與關鍵字參數 tip=2；函式裡給值的 total 是區域變數，外面的 total 不變；show 沒有 return 交回 None），第二段考 1-19、1-18（預設值 [] 只做一次、每次呼叫共用；list 交進函式，函式裡 append 改的是外面那一個），第三段考 1-21、1-20（import 會把 money.py 從頭跑一遍、if __name__ == \"__main__\": 底下的不跑；型別提示 Python 跑的時候不檢查）。答案用 Python 3.13 實際跑過（course/production/1-C4/rec/src/facts_out.txt）。選擇題開 strict_choice；一行印好幾個值的第 2、3 題開 keep_spaces（「1 2 2」跟「122」不一樣）。",
+ "note": "1-C4 第一部分（卷 A）：追蹤函式呼叫，三段 6 題。第一段考 1-18、1-19（預設值與關鍵字參數 tip=2；函式裡給值的 total 是區域變數，外面的 total 不變；show 沒有 return 交回 None），第二段考 1-19、1-18（預設值 [] 只做一次、每次呼叫共用；list 交進函式，函式裡 append 改的是外面那一個），第三段考 1-21、1-20（第一次 import 會把 money.py 從頭跑一遍、if __name__ == \"__main__\": 底下的不跑；型別提示 Python 跑的時候不檢查）。答案用 Python 3.13 實際跑過（course/production/1-C4/rec/src/facts_out.txt）。選擇題開 strict_choice；一行印好幾個值的第 2、3 題開 keep_spaces（「1 2 2」跟「122」不一樣）。",
  "normalize": "text",
  "how": "答案（例如：1 2）",
  "strict_choice": true,
@@ -53,8 +53,8 @@
     "B": "3 行（載入 money、120 元、2.5 元）",
     "C": "4 行（載入 money、1000 元、120 元、2.5 元）"
    },
-   "hint": "from money import fmt 會把 money.py 從頭跑一遍；那時 money.py 的 __name__ 是什麼？",
-   "explain": "import 會把 money.py 從頭跑一遍，所以先印出「載入 money」；被 import 的時候 __name__ 是 \"money\"，不是 \"__main__\"，第 6 行不跑；接著 main.py 印出 120 元、2.5 元，一共 3 行。"
+   "hint": "from money import fmt 是第一次載入 money，會把 money.py 從頭跑一遍；那時 money.py 的 __name__ 是什麼？",
+   "explain": "這是第一次載入 money，import 會把 money.py 從頭跑一遍，所以先印出「載入 money」；被 import 的時候 __name__ 是 \"money\"，不是 \"__main__\"，第 6 行不跑；接著 main.py 印出 120 元、2.5 元，一共 3 行。"
   },
   {
    "id": "t6",

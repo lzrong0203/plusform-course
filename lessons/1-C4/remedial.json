@@ -1,5 +1,5 @@
 {
- "note": "1-C4 矯正包的對照表（course/production/1-C4/tapes/tools/make_remedial.py 產生，不手改）：錯的題目（items）→ 主題（topics）→ 原課章節的時間碼與練習檔。時間碼用各課現在的時間軸照說明欄章節的算法重算（影片從那個時間開始看那一章）；練習檔在 practice/，交卷沒過時 check.py 把用得到的複製到帳本的 lessons/1-C4/practice/。卷 A、卷 B 共用（每一題考的概念一樣，題目 id 也一樣）。",
+ "note": "1-C4 矯正包的對照表（course/production/1-C4/tapes/tools/make_remedial.py 產生，不手改）：錯的題目（items）→ 主題（topics）→ 原課章節的時間碼與練習檔。時間碼取自各課說明欄的章節（影片從那個時間開始看那一章；讀 git HEAD 已經 commit 的版本）；練習檔在 practice/，交卷沒過時 check.py 把用得到的複製到帳本的 lessons/1-C4/practice/。卷 A、卷 B 共用（每一題考的概念一樣，題目 id 也一樣）。",
  "topics": {
   "kwargs": {
    "name": "預設值和關鍵字參數：沒給的用預設值，用名字給的交給那個名字",
@@ -60,7 +60,7 @@
    "how": "先在紙上寫下每一行 print 印出什麼，再跑"
   },
   "module": {
-   "name": "import 會把那個檔從頭跑一遍；if __name__ 底下的只有直接跑才跑",
+   "name": "第一次 import 會把那個檔從頭跑一遍；if __name__ 底下的只有直接跑才跑",
    "where": [
     {
      "lesson": "1-21",
@@ -92,7 +92,7 @@
      "lesson": "1-22",
      "title": "錯誤處理：try／except／else／finally 與 raise",
      "time": "7:35",
-     "chapter": "第②圈 光禿禿的 except 為什麼危險"
+     "chapter": "第②圈 AI 叫你用光禿禿的 except 全部接住"
     },
     {
      "lesson": "1-22",
@@ -111,7 +111,7 @@
      "lesson": "1-22",
      "title": "錯誤處理：try／except／else／finally 與 raise",
      "time": "7:35",
-     "chapter": "第②圈 光禿禿的 except 為什麼危險"
+     "chapter": "第②圈 AI 叫你用光禿禿的 except 全部接住"
     }
    ],
    "practice": "p_broad.py",
@@ -136,13 +136,13 @@
     {
      "lesson": "1-23",
      "title": "檔案讀寫：關掉程式，帳還在",
-     "time": "3:49",
+     "time": "3:47",
      "chapter": "第①圈 w 和 a、Windows 的預設編碼"
     },
     {
      "lesson": "1-23",
      "title": "檔案讀寫：關掉程式，帳還在",
-     "time": "1:43",
+     "time": "1:42",
      "chapter": "第①圈 寫進檔案、讀回來"
     }
    ],
@@ -155,7 +155,7 @@
     {
      "lesson": "1-23",
      "title": "檔案讀寫：關掉程式，帳還在",
-     "time": "1:43",
+     "time": "1:42",
      "chapter": "第①圈 寫進檔案、讀回來"
     }
    ],
@@ -168,7 +168,7 @@
     {
      "lesson": "1-23",
      "title": "檔案讀寫：關掉程式，帳還在",
-     "time": "1:43",
+     "time": "1:42",
      "chapter": "第①圈 寫進檔案、讀回來"
     }
    ],
