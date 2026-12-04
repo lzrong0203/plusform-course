@@ -1362,6 +1362,70 @@
     "windows": "指令在 Git Bash 照打；VS Code 裡 ⌘ 換成 Ctrl。"
    }
   },
+  "1-20": {
+   "youtube_id": "AlIX52q8V6w",
+   "published_at": "2026-12-04T18:18:00+08:00",
+   "duration_s": 930.87,
+   "yt_title": "Python lambda 和 sorted key 教學：AI 寫的一行排序怎麼看懂？型別提示、any、all、*args｜AI 時代的 Python 零基礎課 1-20",
+   "desc": {
+    "intro": "Python lambda 和 sorted key 教學：AI 寫的一行排序怎麼看懂？這一課看懂 AI 寫的程式裡會看到的幾種寫法，翻成白話，再改回普通寫法：參數後面的「: int」、括號後面的箭頭「→ int」是型別提示（程式裡的箭頭打成減號加大於）；sorted(entries, key=amount_of) 會把每一筆各交給 key 一次，照它交回的值來排；也可以寫成 key=lambda e: e[1]，lambda 就是沒有名字的小函式，改回 def 再用 assert 確認一樣；reverse=True 從大排到小。any、all 問「有沒有任何一筆」「是不是每一筆」；*args 把交進來的包成 tuple，**kwargs 包成 dict。型別提示會不會被檢查、一樣大的怎麼排，影片裡都先猜，再跑給你看。第②圈請 AI 家教出題，考熊 key 每次收到的是什麼：熊推出 top 是 450、120、30，家教說有地方不對，它說得對嗎？第③圈把型別提示、docstring 和 assert 交給 AI，要它「依分類排出前三大花費」。課程準備了一個排序方向寫反的版本：熊的三條 assert，有幾條抓得到？",
+    "chapters": [
+     [
+      0,
+      "0:00",
+      "這一課要解決的問題：AI 寫的一行，翻成白話、改回普通寫法"
+     ],
+     [
+      73,
+      "1:13",
+      "前情提要"
+     ],
+     [
+      107,
+      "1:47",
+      "第①圈 型別提示、sorted 的 key、lambda"
+     ],
+     [
+      296,
+      "4:56",
+      "第①圈 一樣大的哪一筆在前、any／all、*args"
+     ],
+     [
+      504,
+      "8:24",
+      "第②圈 家教考你：key 每次收到什麼"
+     ],
+     [
+      654,
+      "10:54",
+      "第③圈 型別提示和說明交給 AI，用測試驗收"
+     ],
+     [
+      840,
+      "14:00",
+      "作業"
+     ],
+     [
+      888,
+      "14:48",
+      "技能樹與下一課"
+     ]
+    ],
+    "homework_heading": "作業（大約 55 分鐘，完整步驟在課程資料夾的 lessons/1-20/README.md）",
+    "homework": [
+     "一、第①圈：predict.txt 3 題，先不要跑；plain.py 把 AI 寫的 5 行改成不用 lambda、不用 any／all 的普通寫法，每一個用 assert 確認一樣（check 會把資料換掉再跑一次）；sort2.py 依金額、再依日期排序。",
+     "二、第②圈：請家教考你 key 每次收到的是什麼，記在 tutor.md；translate.txt 白話翻譯 4 題。",
+     "三、第③圈：top3.py 的型別提示已經寫好，在 docstring 寫輸入、輸出、例子，在 checks_top3.py 寫至少 3 條 assert；函式內容貼給 AI 寫，沒有 AI 帳號的抄課程資料夾的 lessons/1-20/frozen/top3.py（影片裡 AI 寫的那一份）。你的 assert 要抓到課程藏的 3 個 AI 寫錯的版本。",
+     "選做：deep.py 是遞迴，追得出巢狀清單的加總就好（check 不檢查）。",
+     "做完回到課程資料夾打 uv run check.py 1-20。"
+    ],
+    "stations": "影片裡有六個思考站：出現「思考站」或「換你做」的時候可以按暫停，想好、做完再回來看答案。",
+    "before": "在課程資料夾打 git pull，再打 uv run check.py start 1-20，把作業複製到帳本的 lessons/1-20。第一次看這門課：課程資料夾和帳本在 0-5 到 0-7 建好（從 0-1 課程導覽開始看最完整）。",
+    "cheatsheet": "lambda e: e[1] 改回 def amount_of(e): return e[1]，再用 assert 確認兩種寫法一樣。sorted(…, key=函式) 會把每一筆先交給這個函式，照交回的值來比；reverse=True 從大排到小。any 改回迴圈：先給 False，遇到符合的改 True；all 相反。*args 收成 tuple、**kwargs 收成 dict。型別提示會不會被檢查、一樣大的怎麼排、熊說的 top 對不對、排序的測試怎麼寫才抓得到錯，影片裡都先猜再看，規則和官方原文在補充。",
+    "windows": "指令在 Git Bash 照打（安裝見 0-W），⌘ 換成 Ctrl。",
+    "sources": "Python 3.13 官方文件（官方教學 4.9.2 Keyword Arguments、4.9.4 Arbitrary Argument Lists、4.9.6 Lambda Expressions、4.9.8 Function Annotations；Sorting Techniques 排序教學；內建函式 any、all、sorted；typing 模組）、PEP 484，原文在補充。影片裡的輸出都是用 Python 3.13 實際跑出來的。"
+   }
+  },
   "1-3": {
    "youtube_id": "5kyVG8zd_IQ",
    "published_at": "2026-11-26T21:40:00+08:00",

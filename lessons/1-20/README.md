@@ -1,5 +1,7 @@
 # 1-20　看懂 AI 常用的寫法（下）：型別提示、lambda、sorted 的 key、any／all、*args
 
+> 影片：https://youtu.be/AlIX52q8V6w｜網頁版：https://lzrong0203.github.io/plusform-course/1-20/
+
 這課大約 55 分鐘。三圈比例 60／25／15。Windows 同學：指令在 Git Bash 照打，⌘ 換成 Ctrl（安裝見 0-W）。
 要會的：推導式（1-17）、def、參數、return、呼叫時的小框、docstring（1-18）、關鍵字參數（1-19）、dict 的 `get`、`items`（1-15）、tuple 拆包（1-14）、`sorted`、切片（1-13）、assert（1-8）。
 
