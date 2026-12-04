@@ -1,0 +1,105 @@
+{
+  "_說明": "1-17 課頁的文字（手寫），照 content/1-6.json、1-13.json 的範本與 DESIGN.md「課頁導流原則」寫。影片 ID、章節、作業、依據由 build.py 從 videos.json（sync 產生）與說明欄、README 帶入；影片公開前 site.json 已經列了這課也沒關係，產生網站時會先跳過，check 用製作稿的說明欄暫代。思考站的程式照 course/production/1-17/script.json 的 trace 卡與補充.md。quiz 的 t＝題目畫面（或題目的程式）第一次出現那句的開始秒數取整數減 1（c117 v14 時間軸 s030 209.78、s052 353.81、s069 485.07（熊在網頁上逐行解釋）、s093 648.21（report.py 第一次出現）；時間軸再改版要重對）。「換你寫」和作業兩站不收；第 4 題 report.py 只放第 3 行以後（字數，可見字數上限 2,300）。這課沒放範例程式：思考站已經有程式。2026-12-03 準備。",
+  "updated": "2026-12-03",
+  "seo_title": "Python 推導式教學：AI 最愛的一行寫法怎麼看懂？list comprehension、zip、改回迴圈",
+  "title_suffix": "｜Python 零基礎課 1-17",
+  "h1": "Python 推導式教學：AI 最愛的一行寫法怎麼看懂？list comprehension、zip、改回迴圈",
+  "meta_description": "免費 Python 零基礎教學 1-17：推導式（list comprehension）是把「空的 list、for、if、append」折成一行。讀的時候先看 for、再看 if、最後看最前面，看不懂就翻成白話、改回迴圈，用 assert 確認一樣；zip 把兩串資料配成一對對。請 AI 家教改精簡、再用白話描述程式交給 AI 寫，用測試驗收。附影片章節、思考站題目與作業。",
+  "teaches": [
+    "Python 推導式（list comprehension）",
+    "推導式改回迴圈",
+    "zip、enumerate",
+    "用測試驗收 AI 寫的程式"
+  ],
+  "homework_minutes": 45,
+  "watch_tip": "**先看影片、先猜再看。**影片裡出現「思考站」就按暫停，想好再看答案。",
+  "learn": [
+    "**推導式**把「空的 list、for、if、append」折成一行。先看中間的 for，再看 if，最後看最前面；看不懂就改回迴圈，用 assert 確認一樣。",
+    "**zip** 把兩串資料配成一對對。第②圈請家教改精簡，第③圈用白話描述程式交給 AI 寫、用測試驗收。"
+  ],
+  "quiz_intro": "先在紙上寫下答案，再按「從影片看這一題」，一兩分鐘內揭曉。這一頁不放解答。",
+  "quiz": [
+    {
+      "t": 208,
+      "q": "第三行，會印出什麼？",
+      "code_label": "coupon.py",
+      "code": "amounts = [120, 85, 300, 45]\nuse = [a - 20 for a in amounts if a >= 100]\nprint(use)",
+      "options": [
+        "[100, 280]",
+        "[100, 65, 280, 25]",
+        "[120, 300]"
+      ],
+      "spoilers": [
+        "留下來的每一筆減 20",
+        "忘了看 if"
+      ]
+    },
+    {
+      "t": 352,
+      "q": "這支程式，會印出幾行？",
+      "lead": "果凍兔忘了記 11/04 那一筆：",
+      "code_label": "果凍兔的 rabbit.py",
+      "code": "dates = [\"11/01\", \"11/02\", \"11/03\", \"11/04\"]\namounts = [120, 85, 300]\nfor d, a in zip(dates, amounts):\n    print(d, a)",
+      "spoilers": [
+        "印出三行",
+        "比較短的那一串用完"
+      ]
+    },
+    {
+      "t": 484,
+      "q": "家教說的，對不對？",
+      "lead": "熊說 d 是第幾天的編號，家教說他解釋錯了：",
+      "code_label": "家教改的精簡版",
+      "code_kind": "file",
+      "code": "dates = [\"11/01\", \"11/02\", \"11/03\", \"11/04\"]\namounts = [120, 85, 300, 45]\nbig_days = [d for d, a in zip(dates, amounts) if a >= 100]\nprint(big_days)",
+      "options": [
+        "熊對，d 是第幾天的編號",
+        "兩個都不對，d 是金額",
+        "家教說得對，d 是日期本身"
+      ],
+      "spoilers": [
+        "印出 11/01 和 11/03",
+        "不是第幾天的編號"
+      ]
+    },
+    {
+      "t": 647,
+      "q": "哪一段白話描述，對得上 report.py？",
+      "lead": "三段的最後一行，都印「有幾筆、合計多少」。",
+      "code_label": "report.py（第 3 行起）",
+      "code": "for d, a in zip(dates, amounts):\n    if a >= 100:\n        print(d, a, \"元\")\nbig = [a for a in amounts if a >= 100]\nprint(\"100 元以上的有\", len(big), \"筆，合計\", sum(big), \"元\")",
+      "options": [
+        "超過 100 元的才印，100 不算",
+        "100 元以上的才印，100 也算",
+        "每一天都印"
+      ],
+      "spoilers": [
+        "第四行是大於等於",
+        "print 縮排在 if 裡面"
+      ],
+      "code_kind": "file"
+    }
+  ],
+  "homework_lead": "作業在課程資料夾（0-7 用 git clone 下載過）。在終端機打這三行，把這課的起點檔複製到你的帳本：",
+  "homework_rows": [
+    "第①圈：predict.txt 預測 3 題；convert.py 迴圈和推導式互改；pairs.py 用 zip 配對。",
+    "第②圈：請家教把你的迴圈改精簡，每一行用自己的話解釋，記在 tutor.md；short_quiz.txt 四題。",
+    "第③圈：白話描述 report.py 貼給聊天版 AI，程式貼進 answer.py；沒帳號做選擇題版。"
+  ],
+  "windows": "指令在 Git Bash 照打（安裝見 0-W），⌘ 換成 Ctrl。",
+  "homework_ask": "**第③圈交件前問自己：**別人照你的描述寫，會不會寫成另一支程式？",
+  "key_points": [
+    "推導式＝空的 list、for、if、append 折成一行。",
+    "看不懂就翻成白話、改回迴圈，用同一條 assert 確認兩種寫法一樣。",
+    "zip 配到比較短的那一串用完就停，不會出錯；配對前先確認兩串一樣長。",
+    "AI 改的每一行都要能用自己的話解釋；不確定的東西，印出來看最準。"
+  ],
+  "supplement": "完整對話、官方文件原文、推導式裡的名字、選擇題版的讀法提示",
+  "reference": [
+    {
+      "text": "convert.py 的正確版",
+      "path": "lessons/1-17/reference/convert.py",
+      "note": "pairs.py、answer.py 也在同一個資料夾，做完作業再看"
+    }
+  ]
+}

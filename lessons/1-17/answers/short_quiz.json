@@ -11,7 +11,7 @@
   {"id": "q2", "title": "改回迴圈，a - 20 放哪裡", "accept": ["C"],
    "choices": {"A": "for 那一行", "B": "if 那一行", "C": "append 的括號裡"},
    "hint": "推導式最前面那一段，是每一圈要放進新 list 的東西。迴圈裡是哪一行把東西放進去？",
-   "explain": "for 和 if 照順序抄成兩行（官方教學：the order of the for and if statements is the same），最前面的 a - 20 變成最裡面那一行 back.append(a - 20)。"},
+   "explain": "for 和 if 照順序各寫一行、行尾補上冒號（官方教學：the order of the for and if statements is the same），最前面的 a - 20 變成最裡面那一行 back.append(a - 20)。"},
   {"id": "q3", "title": "zip 四天配三筆，最後印什麼", "accept": ["B"],
    "choices": {"A": "11/04", "B": "11/03", "C": "出現錯誤訊息"},
    "hint": "金額只有三筆，zip 配到第幾對就停？",

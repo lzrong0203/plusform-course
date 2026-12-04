@@ -1,5 +1,7 @@
 # 1-17　看懂 AI 最愛的寫法（上）：推導式、zip
 
+> 影片：https://youtu.be/rkjf3RvHP74｜網頁版：https://lzrong0203.github.io/plusform-course/1-17/
+
 這課大約 45 分鐘。三圈比例 60／25／15。Windows 同學：指令在 Git Bash 照打，⌘ 換成 Ctrl（安裝見 0-W）。
 要會的：if（1-9）、for 與 enumerate（1-11）、list 的 `append`、`len`、`sum`（1-13）、tuple 拆包（1-14）、assert（1-8）。
 
@@ -33,7 +35,7 @@ C. 用 zip 配對（`pairs.py`）。上面兩行是日期和金額（一天一�
   ```
 
 - **讀的順序：先看中間的 for，再看後面的 if，最後看最前面。** `[a - 20 for a in amounts if a >= 100]` 用白話說：從 amounts 一筆一筆拿出 a，100 以上的（100 也算），放 a 減 20 進去。
-- **改回迴圈：for、if 照順序抄成兩行，最前面那一段變成最裡面的 append。** 官方教學：the order of the for and if statements is the same（兩種寫法裡 for 和 if 的順序一樣）。改完用同一條 `assert 迴圈的結果 == 推導式的結果` 確認一樣。
+- **改回迴圈：for、if 照順序各寫一行、行尾補上冒號，最前面那一段變成最裡面的 append。** 官方教學：the order of the for and if statements is the same（兩種寫法裡 for 和 if 的順序一樣）。改完用同一條 `assert 迴圈的結果 == 推導式的結果` 確認一樣。
 - 最前面寫 `a >= 100` 不是篩選，會得到一串 True／False；要篩選，`if` 寫在 `for` 後面。
 - **zip 把兩串一格一格配成一對一對**（每一對是一個 tuple），`for d, a in zip(dates, amounts):` 用 1-14 的拆包一次拿出日期和金額。`d` 是日期本身，不是編號。
 - **zip 長度不同時，停在比較短的那一串**，多出來的不會出錯誤訊息（官方文件：By default, zip() stops when the shortest iterable is exhausted），少記一筆很難發現。配對之前先 `assert len(dates) == len(amounts)`；Python 3.10 起也可以寫 `zip(dates, amounts, strict=True)`，長度不同就丟 `ValueError`。
