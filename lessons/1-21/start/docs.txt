@@ -5,7 +5,7 @@
 第 1 題：
 #   from datetime import date
 #   print(date(2026, 11, 3).strftime("%b"))
-# 印出什麼？（查格式碼表裡的 %b）
+# 在英文時間語系下，印出什麼？（查格式碼表裡的 %b）
 #   https://docs.python.org/3.13/library/datetime.html#format-codes
 #   A. 11
 #   B. Nov

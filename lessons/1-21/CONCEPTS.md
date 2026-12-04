@@ -16,7 +16,7 @@
 - if
 - list
 - 函式定義（1-18 教過：def、參數、return）
-- 模組與 import（這課教：一個 .py 檔就是一個模組；from money import fmt, total、import math 兩種寫法；import 會把那個檔從頭跑一遍；__name__ 和 if __name__ == "__main__":；標準函式庫的 datetime（date.today、strftime、strptime）、random、math、pathlib；ModuleNotFoundError 與查 PyPI）
+- 模組與 import（這課教：一個 .py 檔就是一個模組；from money import fmt, total、import math 兩種寫法；第一次 import 時會把那個檔從頭跑一遍；__name__ 和 if __name__ == "__main__":；標準函式庫的 datetime（date.today、strftime、strptime）、random、math、pathlib；ModuleNotFoundError 與查 PyPI）
 - class（例外：只有 strptime 交回的日期用 d.month、d.day 拿月和日這一處，看得懂就好；物件的屬性 1-24 才教）
 
 `docs.txt`、`imports.txt`、`tutor.md` 是文字檔，不是程式，不在檢查範圍。

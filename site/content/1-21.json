@@ -1,0 +1,93 @@
+{
+  "_說明": "1-21 課頁的文字（手寫），照 content/1-6.json、1-13.json 的範本與 DESIGN.md「課頁導流原則」寫。影片 ID、章節、作業、依據由 build.py 從 videos.json（sync 產生）與說明欄、README 帶入；影片公開前 site.json 已經列了這課也沒關係，產生網站時會先跳過，check 用製作稿的說明欄暫代。思考站的程式照 course/production/1-21/script.json 的 trace 卡與補充.md。quiz 的 t＝題目畫面（或題目的程式）第一次出現那句的開始秒數取整數減 1（c121 v12 時間軸 s023 198.38、s067 555.87（熊在網頁上貼 strptime 那幾行）、s084 693.02（AI 寫的版本）；時間軸再改版要重對）。randint 那站（s048）沒收、第 3 題只放三行 import：字數（可見字數上限 2,300；這課的依據比較長）；「換你寫」和作業兩站不收。這課沒放範例程式：思考站已經有程式。2026-12-03 準備。",
+  "updated": "2026-12-03",
+  "seo_title": "Python import 模組教學：if __name__ == \"__main__\" 在做什麼？AI 叫你 import 的套件，真的存在嗎？",
+  "title_suffix": "｜Python 零基礎課 1-21",
+  "h1": "Python import 模組教學：if __name__ == \"__main__\" 在做什麼？AI 叫你 import 的套件，真的存在嗎？",
+  "meta_description": "免費 Python 零基礎教學 1-21：一個 .py 檔就是一個模組，用 import 拿另一個檔案的函式，看懂 if __name__ == \"__main__\" 那兩行；用標準函式庫的 datetime、random、math、pathlib，查官方文件看懂格式碼。AI 叫你 import 的套件，先查它存不存在。附影片章節、思考站題目與作業。",
+  "teaches": [
+    "Python import 與模組",
+    "if __name__ == \"__main__\"",
+    "datetime 格式碼",
+    "標準函式庫與 PyPI"
+  ],
+  "homework_minutes": 50,
+  "watch_tip": "**先看影片、先猜再看。**影片裡出現「思考站」就按暫停，想好再看答案。",
+  "learn": [
+    "**模組**：一個 .py 檔就是一個模組，用 import 拿別的檔案的函式，自己的檢查放進 `if __name__` 底下。再看標準函式庫的 datetime、random、math、pathlib。",
+    "第③圈：AI 叫你 import 的，先查它存不存在。"
+  ],
+  "quiz_intro": "先在紙上寫下答案，再按「從影片看這一題」，一兩分鐘內揭曉。這一頁不放解答。",
+  "quiz": [
+    {
+      "t": 197,
+      "q": "跑 main.py，會印出哪幾行？",
+      "code_label": "money.py",
+      "code": "print(\"money 的名字是\", __name__)\ndef fmt(amount):\n    return f\"{amount:,} 元\"\nif __name__ == \"__main__\":\n    print(\"自己跑\", fmt(1250))",
+      "code2_label": "main.py",
+      "code2": "from money import fmt\nprint(fmt(1820))",
+      "options": [
+        "只印 1,820 元",
+        "三行都印，連自己跑也印",
+        "先印名字是 money，再印 1,820 元"
+      ],
+      "spoilers": [
+        "從頭跑一遍",
+        "第五行就不跑"
+      ]
+    },
+    {
+      "t": 554,
+      "q": "把小寫 %m 寫成大寫 %M，會怎樣？",
+      "code_label": "熊跑過的 date.py",
+      "code": "from datetime import datetime\nd = datetime.strptime(\"2026-11-03\", \"%Y-%m-%d\")\nprint(d.month, d.day)",
+      "options": [
+        "照樣跑，月份卻錯了",
+        "跳出錯誤訊息",
+        "跟小寫一樣，還是 11 月"
+      ],
+      "spoilers": [
+        "月份印出 1",
+        "被看成了分鐘"
+      ]
+    },
+    {
+      "t": 692,
+      "q": "哪一行，可能是 AI 編的？",
+      "code_label": "AI 寫的版本（範例示意）",
+      "code_kind": "file",
+      "code": "from datetime import date\nfrom money import total\nfrom twmoney import format_twd",
+      "options": [
+        "第二行 money",
+        "第三行 twmoney",
+        "三行都可能"
+      ],
+      "spoilers": [
+        "只有第三行",
+        "兩邊都不是"
+      ]
+    }
+  ],
+  "homework_lead": "作業在課程資料夾（0-7 用 git clone 下載過）。在終端機打這三行，把這課的起點檔複製到你的帳本：",
+  "homework_rows": [
+    "第①圈：total、fmt 搬到 money.py，檢查放進 if __name__ 裡；填好格式碼。",
+    "第②圈：問家教格式碼、對照官方文件，記在 tutor.md；docs.txt 三題。",
+    "第③圈：imports.txt 三題。"
+  ],
+  "windows": "指令在 Git Bash 照打（安裝見 0-W），⌘ 換成 Ctrl。",
+  "homework_ask": "**第③圈交件前問自己：**AI 叫你 import 的，查過了嗎？",
+  "key_points": [
+    "第一次 import 會把那個檔從頭跑一遍；直接跑時 __name__ 才是 __main__。",
+    "randint(1, 6) 兩頭都包含，跟 range 不一樣。",
+    "%m 是月、%M 是分鐘，大小寫寫錯不一定出錯。",
+    "AI 叫你 import 的，先查標準函式庫和 PyPI。"
+  ],
+  "supplement": "完整對話、官方文件原文、PyPI 查詢紀錄",
+  "reference": [
+    {
+      "text": "money.py 的正確版",
+      "path": "lessons/1-21/reference/money.py",
+      "note": "main.py 也在同一個資料夾，做完作業再看"
+    }
+  ]
+}

@@ -7,7 +7,7 @@
   {"id": "d1", "title": "格式碼 %b", "accept": ["B"],
    "choices": {"A": "11", "B": "Nov", "C": "11月"},
    "hint": "打開 https://docs.python.org/3.13/library/datetime.html#format-codes ，找 %b 那一列，看 Meaning 和 Example。",
-   "explain": "%b 是 Month as locale's abbreviated name（月份的英文縮寫），例子是 Jan, Feb, …, Dec，所以 11 月印出 Nov。兩位數的月份是小寫 %m。"},
+   "explain": "%b 是 Month as locale's abbreviated name（依時間語系顯示月份縮寫），英文時間語系的例子是 Jan, Feb, …, Dec，所以 11 月印出 Nov（中文時間語系會是 11月）。兩位數的月份是小寫 %m。"},
   {"id": "d2", "title": "random.randint 的範圍", "accept": ["C"],
    "choices": {"A": "1 到 5", "B": "0 到 6", "C": "1 到 6"},
    "hint": "打開 https://docs.python.org/3.13/library/random.html#random.randint ，看它說交回的整數 N 在什麼範圍。跟 range(1, 6) 一樣嗎？",

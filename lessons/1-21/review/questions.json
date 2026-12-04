@@ -5,7 +5,7 @@
       "id": "r1",
       "q": "# tools.py\nprint(\"載入 tools\")\n\nif __name__ == \"__main__\":\n    print(\"自己跑\")\n\n# app.py（跟 tools.py 同一個資料夾）\nimport tools\n\n跑 app.py，印出什麼？\nA. 什麼都不印\nB. 只印「載入 tools」\nC. 「載入 tools」和「自己跑」都印\n（寫 A、B 或 C）",
       "accept": ["B"],
-      "explain": "import 會把 tools.py 從頭跑一遍，所以最上面的 print 會跑；被 import 的時候 __name__ 是 \"tools\"，不是 \"__main__\"，if 下面那行不跑。",
+      "explain": "第一次 import tools 時，會把 tools.py 從頭跑一遍，所以最上面的 print 會跑；被 import 的時候 __name__ 是 \"tools\"，不是 \"__main__\"，if 下面那行不跑。",
       "choices": {"A": "什麼都不印", "B": "只印「載入 tools」", "C": "兩行都印"}
     },
     {
