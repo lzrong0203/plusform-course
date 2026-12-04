@@ -1,0 +1,94 @@
+{
+  "_說明": "1-23 課頁的文字（手寫），照 content/1-6.json、1-13.json 的範本與 DESIGN.md「課頁導流原則」寫。影片 ID、章節、作業、依據由 build.py 從 videos.json（sync 產生）與說明欄、README 帶入；影片公開前 site.json 已經列了這課也沒關係，產生網站時會先跳過，check 用製作稿的說明欄暫代。思考站的程式照 course/production/1-23/script.json 的 trace 卡與補充.md。quiz 的 t＝題目畫面（或題目的程式）第一次出現那句的開始秒數取整數減 1（c123 v8 時間軸 s027 227.16、s046 366.12（走進 lessons/1-23）、s091 787.25（熊加一條備註有逗號的帳）；v9 時間軸 s027、s046 沒動，s091 → 791.45、t 786 → 790；v10 s091 → 790.55、t → 789；時間軸再改版要重對）。第②圈「寫完還沒關檔有沒有字」那站（s072）沒收、第 3 題 store.py 只放切開那一行：字數（可見字數上限 2,300）；「換你寫」和作業兩站不收。這課沒放範例程式：思考站已經有程式。2026-12-03 準備。",
+  "updated": "2026-12-03",
+  "seo_title": "Python 檔案讀寫教學：程式關掉，記的帳還在嗎？with open 的 w 和 a 差在哪？",
+  "title_suffix": "｜Python 零基礎課 1-23",
+  "h1": "Python 檔案讀寫教學：程式關掉，記的帳還在嗎？with open 的 w 和 a 差在哪？",
+  "meta_description": "免費 Python 零基礎教學 1-23：用 with open 把帳一行一行寫進檔案、再讀回來，分清 w 和 a，open 一律寫 encoding=\"utf-8\"；搞清楚檔案存到哪裡，用 Path(__file__).parent 指定位置。請 AI 家教問你 with 和關檔的問題，再寫存了再讀回來的來回測試。附影片章節、思考站題目與作業。",
+  "teaches": [
+    "Python 檔案讀寫 with open",
+    "w 和 a",
+    "相對路徑與 Path",
+    "來回測試"
+  ],
+  "homework_minutes": 45,
+  "watch_tip": "**先看影片、先猜再看。**影片裡出現「思考站」就按暫停，想好再看答案。",
+  "learn": [
+    "**檔案讀寫**：用 with open 把帳一行一行寫進檔案、再讀回來；分清 w 和 a，open 一律寫 encoding=\"utf-8\"，用 Path 指定檔案存在哪裡。",
+    "第②圈請家教問你 with 和關檔的問題；第③圈寫「存了再讀回來要一模一樣」的來回測試。"
+  ],
+  "quiz_intro": "先在紙上寫下答案，再按「從影片看這一題」，一兩分鐘內揭曉。這一頁不放解答。",
+  "quiz": [
+    {
+      "t": 226,
+      "q": "用 w 寫一筆，ledger.txt 剩幾行？",
+      "lead": "ledger.txt 已經有三筆，熊想再記一筆早餐：",
+      "code_label": "add.py",
+      "code": "p = \"ledger.txt\"\nwith open(p, \"w\", encoding=\"utf-8\") as f:\n    f.write(\"11/06,早餐,65\\n\")",
+      "options": [
+        "4 行，新的接在後面",
+        "1 行，只剩早餐",
+        "3 行，沒有變"
+      ],
+      "spoilers": [
+        "先把檔案清空",
+        "只剩早餐那一行"
+      ]
+    },
+    {
+      "t": 365,
+      "q": "換到 lessons/1-23 裡跑 read.py，會怎樣？",
+      "lead": "ledger.txt 存在帳本最上層，read.py 的 p 只寫了檔名：",
+      "code_label": "在終端機打（從帳本資料夾）",
+      "code": "uv run lessons/1-23/save.py\ncd lessons/1-23\nuv run read.py",
+      "options": [
+        "一樣印出三筆和合計",
+        "印出空的，合計 0 元",
+        "找不到檔案，出現錯誤訊息"
+      ],
+      "spoilers": [
+        "FileNotFoundError",
+        "從你現在所在的資料夾去找"
+      ]
+    },
+    {
+      "t": 789,
+      "q": "備註有逗號，讀回來會怎樣？",
+      "lead": "熊加一筆帳，備註寫「跟小明, 小華」，存了再讀回來：",
+      "code_label": "課程版本的 store.py（讀檔那一行）",
+      "code": "d, item, amount, note = line.rstrip(\"\\n\").split(\",\")",
+      "options": [
+        "一模一樣，檢查成立",
+        "備註少了後半段，檢查不成立",
+        "讀回來時當掉，出現錯誤訊息"
+      ],
+      "spoilers": [
+        "too many values",
+        "切成五段"
+      ],
+      "code_kind": "file"
+    }
+  ],
+  "homework_lead": "作業在課程資料夾（0-7 用 git clone 下載過）。在終端機打這三行，把這課的起點檔複製到你的帳本：",
+  "homework_rows": [
+    "第①圈：predict.txt 先猜 3 題；save.py、read.py 寫進、讀回，從兩個資料夾各跑一次。",
+    "第②圈：請家教問你 with 的問題，它要你試的自己跑，記在 tutor.md；close.txt 三題。",
+    "第③圈：checks_store.py 寫來回測試，抓出課程藏的 3 個 AI 寫錯的版本。"
+  ],
+  "windows": "指令在 Git Bash 照打（安裝見 0-W），⌘ 換成 Ctrl；路徑一律用 Path 接，open 一律寫 encoding=\"utf-8\"。",
+  "homework_ask": "**第③圈交件前問自己：**三個 AI 寫錯的版本，各是被你哪一條抓到的？",
+  "key_points": [
+    "w 一打開就先清空，a 接在最後面；open 一律寫 encoding=\"utf-8\"。",
+    "只寫檔名，是從現在所在的資料夾去找；用 Path(__file__).parent 跟著檔案走。",
+    "with 那段做完、關檔，寫的字才一起出現在硬碟上。",
+    "來回測試：存了再讀回來要一模一樣；備註有逗號，照逗號切就會切錯。"
+  ],
+  "supplement": "完整對話、官方文件原文、Windows 的編碼怎麼確認、備註有逗號的那一條",
+  "reference": [
+    {
+      "text": "save.py 的正確版",
+      "path": "lessons/1-23/reference/save.py",
+      "note": "read.py、store.py 也在同一個資料夾，做完作業再看"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
  "_說明": "由 site/build.py sync 從製作專案產生（只收已公開的課），手改會被蓋掉。",
- "synced_at": "2026-12-04T19:01+08:00",
+ "synced_at": "2026-12-04T19:02+08:00",
  "lessons": {
   "0-0": {
    "youtube_id": "WXXZDcxTIgI",
@@ -1549,6 +1549,78 @@
     "cheatsheet": "Traceback 從下往上讀：最後一行是種類和原因，往上是丟出來的那一行，再往上是呼叫它的那一行。except ValueError as e：e 就是接住的錯誤，印出它就是訊息。raise ValueError(f\"金額不能是負數：{text}\")：值不合理就丟 ValueError（型別對、值不恰當）。檢查「應該丟出錯誤」：try 裡呼叫，except ValueError as e 檢查訊息，else 寫 assert False，整段算一條。try 裡出錯以後哪幾行還會跑、else 和 finally 什麼時候走、光禿禿的 except 會接住什麼，影片裡先猜再跑，規則和官方原文在補充。",
     "windows": "指令在 Git Bash 照打（安裝見 0-W），⌘ 換成 Ctrl。",
     "sources": "Python 3.13 官方文件（官方教學 8.2 Exceptions、8.3 Handling Exceptions、8.4 Raising Exceptions、8.7 Defining Clean-up Actions；Built-in Exceptions 的 ValueError、TypeError；語言參考 8.4 try 陳述式）、PEP 8（bare except）。影片裡的輸出都是用 Python 3.13 實際跑出來的。"
+   }
+  },
+  "1-23": {
+   "youtube_id": "YLZUUb9WZig",
+   "published_at": "2026-12-04T18:43:00+08:00",
+   "duration_s": 968.4,
+   "yt_title": "Python 檔案讀寫教學：程式關掉，記的帳還在嗎？with open 的 w 和 a 差在哪？｜AI 時代的 Python 零基礎課 1-23",
+   "desc": {
+    "intro": "Python 檔案讀寫教學：程式一關掉，記的帳就不見了；這一課用 with open 把帳存進檔案，再一行一行讀回來。用 with open(p, \"w\", encoding=\"utf-8\") 把每一筆寫成一行，讀的時候每一行最後有換行（rstrip 拿掉），讀回來的都是文字（金額要 int）。沒寫 encoding 時 Python 3.13 用系統預設的編碼，繁體中文的 Windows 常見是 cp950，讀 UTF-8 存的中文會出錯，所以一律寫上。用 w 再記一筆，原本的三筆會怎樣？換到 lessons/1-23 裡跑 read.py，會怎樣？影片裡都先猜，再跑給你看；第①圈也會用到 pathlib 的 Path(__file__).parent。第②圈請 AI 家教帶熊想：f.write 寫完、還沒關檔的那一刻，檔案裡有字嗎？熊自己做實驗，再問 with 裡出錯時會不會關檔。第③圈寫「存了再讀回來要一模一樣」的來回測試，再加一筆備註有逗號的帳：課程版本的 store.py 讀得回來嗎？",
+    "chapters": [
+     [
+      0,
+      "0:00",
+      "這一課要解決的問題：關掉程式，帳還在"
+     ],
+     [
+      70,
+      "1:10",
+      "前情提要"
+     ],
+     [
+      102,
+      "1:42",
+      "第①圈 寫進檔案、讀回來"
+     ],
+     [
+      227,
+      "3:47",
+      "第①圈 w 和 a、Windows 的預設編碼"
+     ],
+     [
+      316,
+      "5:16",
+      "第①圈 檔案存到哪裡：在 VS Code 跑跑看"
+     ],
+     [
+      436,
+      "7:16",
+      "第①圈 用 Path 指定檔案的位置"
+     ],
+     [
+      526,
+      "8:46",
+      "第②圈 問家教 with 的問題、自己做實驗"
+     ],
+     [
+      730,
+      "12:10",
+      "第③圈 來回測試：存了再讀回來要一模一樣"
+     ],
+     [
+      883,
+      "14:43",
+      "作業"
+     ],
+     [
+      928,
+      "15:28",
+      "技能樹與下一課"
+     ]
+    ],
+    "homework_heading": "作業（大約 45 分鐘，完整步驟在課程資料夾的 lessons/1-23/README.md）",
+    "homework": [
+     "一、第①圈：predict.txt 先猜 3 題（w 和 a 差在哪、檔案會跑到哪裡）；save.py 用 with open 把三筆帳寫進 ledger.txt，read.py 讀回來印出三筆和合計 315 元；兩個檔的 p 照第①圈最後的寫法改好，從帳本資料夾和 lessons/1-23 各跑一次。",
+     "二、第②圈：請家教問你 with 和關檔的問題，它要你試的自己跑跑看，記在 tutor.md；close.txt 3 題。",
+     "三、第③圈：checks_store.py 寫來回測試（存了再讀回來要一模一樣），抓出課程藏的 3 個 AI 寫錯的版本；備註有逗號那一條，照影片的做法在行尾加註解記下來（寫法在 README）。",
+     "做完回到課程資料夾打 uv run check.py 1-23。check 在暫存資料夾跑你的程式，不會動你帳本裡真的 ledger.txt。"
+    ],
+    "stations": "影片裡有六個思考站：出現「思考站」或「換你做」的時候可以按暫停，想好、做完再回來看答案。",
+    "before": "在課程資料夾打 git pull，再打 uv run check.py start 1-23，把作業複製到帳本的 lessons/1-23。第一次看這門課：課程資料夾和帳本在 0-5 到 0-7 建好（從 0-1 課程導覽開始看最完整）。",
+    "windows": "指令在 Git Bash 照打（安裝見 0-W），⌘ 換成 Ctrl；路徑一律用 Path 接，open 一律寫 encoding=\"utf-8\"。",
+    "sources": "Python 3.13 官方文件（官方教學 7.2 Reading and Writing Files；open() 的 mode 與 encoding；pathlib 的 PurePath.parent；Using Python on Windows 4.7 UTF-8 mode）、What's New in Python 3.15（預設改成 UTF-8，官方仍建議一律寫上 encoding）、Microsoft 字碼頁 950。影片裡的輸出都是用 Python 3.13 實際跑出來的；右邊的 ledger.txt 是每跑一行讀一次硬碟上的檔案。"
    }
   },
   "1-3": {

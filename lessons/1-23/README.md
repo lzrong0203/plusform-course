@@ -1,5 +1,7 @@
 # 1-23　檔案讀寫：關掉程式，帳還在
 
+> 影片：https://youtu.be/YLZUUb9WZig｜網頁版：https://lzrong0203.github.io/plusform-course/1-23/
+
 這課大約 45 分鐘。三圈比例 60／25／15。Windows 同學：指令在 Git Bash 照打，⌘ 換成 Ctrl（安裝見 0-W）；路徑一律用 `Path` 接，Mac 和 Windows 寫法一樣。
 要會的：tuple 拆包（1-14）、f-string（1-5）、for（1-11）、def 和 return（1-18）、`from pathlib import Path`、用斜線接路徑（1-21）、讀 Traceback（1-22）。
 
