@@ -65,7 +65,7 @@
     "存進檔案的： ['11/03 午餐 120', '11/05 晚餐 180']",
     "再刪第 2 筆以後： ['午餐']"
    ],
-   "hint": "delete 上面要有 @command（才會放進 COMMANDS）；編號從 1 開始，拿掉的是 entries.pop(no - 1)；刪完要 save(entries)，檔案才會跟着改。",
+   "hint": "delete 上面要有 @command（才會放進 COMMANDS）；編號從 1 開始，拿掉的是 entries.pop(no - 1)；刪完要 save(entries)，檔案才會跟著改。",
    "missing_hint": "old_ledger.py 應該在帳本的 lessons/1-26/ 裡。還沒有的話，在課程資料夾打 uv run check.py start 1-26。"
   },
   {

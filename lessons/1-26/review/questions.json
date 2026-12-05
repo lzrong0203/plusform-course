@@ -12,7 +12,7 @@
    "id": "r2",
    "q": "def count():\n    yield 1\n    yield 2\nfor n in count():\n    print(n)\n印出什麼？\nA. 1\nB. 1 和 2（兩行）\nC. 跳出錯誤訊息\n（寫 A、B 或 C）",
    "accept": ["B"],
-   "explain": "有 yield 的函式一次交出一個值、停在那裡，for 迴圈要下一個時從停下來的地方接着跑（官方術語表 generator 條），所以兩個值都會交出來。",
+   "explain": "有 yield 的函式一次交出一個值、停在那裡，for 迴圈要下一個時從停下來的地方接著跑（官方術語表 generator 條），所以兩個值都會交出來。",
    "choices": {"A": "1", "B": "1 和 2（兩行）", "C": "跳出錯誤訊息"}
   },
   {

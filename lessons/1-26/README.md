@@ -1,5 +1,7 @@
 # 1-26　讀別人的程式：100 行陌生程式加一個功能
 
+> 影片：https://youtu.be/3CaUrfbaxB4｜網頁版：https://lzrong0203.github.io/plusform-course/1-26/
+
 這課大約 45 分鐘。三圈比例 60／25／15。Windows 同學：指令在 Git Bash 照打，⌘ 換成 Ctrl、⇧⌥F12 換成 Shift＋Alt＋F12（安裝見 0-W）。
 要會的：函式（1-18）、預設值和關鍵字參數（1-19）、模組與 import（1-21）、例外處理（1-22）、檔案讀寫（1-23）、class 和 @dataclass（1-24）、移至定義和尋找所有參考（1-25）。
 
@@ -46,7 +48,7 @@ B. 加上 `delete` 指令：打 `delete 2`，刪掉 `show` 印的第 2 筆，存
 
 - **從哪裡讀起：** 不要從第 1 行一路讀到最後。上面的 `import`、`def`、`class` 大多只是先把東西記下來（`@command` 是例外：定義的時候就把函式登記進 `COMMANDS`），最下面的 `main()` 一呼叫，程式才開始問你要打什麼指令。從 main 往下追「誰呼叫了誰」，畫成呼叫圖；看不懂的那一行先猜大意，用到再查。
 - **`@command`（decorator，看得懂就好）：** 寫在 `def` 上面的 `@名字`，等於在那一段後面多寫一行 `show = command(show)`：把下面的函式交給 command 處理一次（官方術語表：merely syntactic sugar）。這支程式的 command 把函式用名字放進 `COMMANDS` 這個 dict，所以 main 用 `COMMANDS[name](entries, arg)` 就呼叫得到。對 `show` 按「尋找所有參考」，找不到別人呼叫它，原因就在這裡。1-24 的 `@dataclass` 也是一種 decorator。
-- **`yield`（generator，看得懂就好）：** 有 `yield` 的函式，一次交出一個值、停在那裡；要下一個的時候，從停下來的地方接着跑（官方術語表：picks up where it left off）。`list(read_entries(DATA))` 會一直要下一筆，直到檔案讀完。
+- **`yield`（generator，看得懂就好）：** 有 `yield` 的函式，一次交出一個值、停在那裡；要下一個的時候，從停下來的地方接著跑（官方術語表：picks up where it left off）。`list(read_entries(DATA))` 會一直要下一筆，直到檔案讀完。
 - **`re`（看得懂就好）：** `re.compile(r"(\d+/\d+) (\S+) (\d+)")` 是在描述「一行長什麼樣子」：`\d` 是一個數字、`+` 是一個以上、`\S` 是一個不是空白的字，括號圍起來的三段可以用 `m.group(1)`、`group(2)`、`group(3)` 拿出來。`fullmatch` 要整行都對得上，對不上交回 None。
 - **`logging`（看得懂就好）：** 比較正式的 print，會標等級。`logging.warning(...)` 印出 `WARNING:root:…`；`logging.info(...)` 沒有另外設定時不會印（官方 HOWTO：The default level is WARNING）。看到 WARNING 開頭的那一行，不是程式當掉，是它在提醒你。
 - **編號和索引差一：** `show` 用 `enumerate(entries, start=1)` 編號，第 2 筆是 `entries[1]`。寫成 `entries.pop(no)` 會刪到下一筆；編號 0 時 `entries.pop(0 - 1)` 是 `pop(-1)`，會刪到最後一筆。

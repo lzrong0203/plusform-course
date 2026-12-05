@@ -27,7 +27,7 @@
 - 例外處理（1-22 教過：try／except ValueError、raise ValueError）
 - 檔案讀寫（1-23 教過：with open、encoding="utf-8"、Path(__file__).parent）
 - class（1-24 教過：@dataclass 的 Entry；這課多看一種 @：@command 是自己寫的 decorator，等於 show = command(show)，學員只讀不寫）
-- 課程沒教的寫法（例外：old_ledger.py 的 read_entries 用 yield（generator），這課只要看得懂「一次交出一筆、停在那裡，要下一筆時接着跑」，學員只讀不寫）
+- 課程沒教的寫法（例外：old_ledger.py 的 read_entries 用 yield（generator），這課只要看得懂「一次交出一筆、停在那裡，要下一筆時接著跑」，學員只讀不寫）
 
 `read.txt`、`tutor.md` 是文字檔，不是程式，不在檢查範圍。
 `old_ledger.py`（起點檔）是「熊的舊記帳程式」：寫法跟這門課不太一樣（自己寫的 @command、yield、logging、re），學員只加 delete 指令，其他的讀懂就好。
