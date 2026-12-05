@@ -1,5 +1,5 @@
 {
- "note": "Lv1 下關卡（卷 B）的檢查：題型、題數、題目 id 跟卷 A 一樣（矯正包對照表共用），數字和情境換掉：追蹤 6 題、白話 3 題、拼圖 2 題、找 bug 3 題（12 月月報：month in e.date 把 11/12 也算進 12 月、預設值 picked=[]、cheapest 的比較寫反），手寫 6 題（帳本 v1.0 記「誰付的」：Entry 四個欄位 date、item、amount、payer；to_yuan、load、save、by_payer）。卷 B 只換第一部分；第二、三部分跟着卷 A 的 lessons/1-27/。",
+ "note": "Lv1 下關卡（卷 B）的檢查：題型、題數、題目 id 跟卷 A 一樣（矯正包對照表共用），數字和情境換掉：追蹤 6 題、白話 3 題、拼圖 2 題、找 bug 3 題（12 月月報：month in e.date 把 11/12 也算進 12 月、預設值 picked=[]、cheapest 的比較寫反），手寫 6 題（帳本 v1.0 記「誰付的」：Entry 四個欄位 date、item、amount、payer；to_yuan、load、save、by_payer）。卷 B 只換第一部分；第二、三部分跟著卷 A 的 lessons/1-27/。",
  "checks": [
   {
    "type": "answers",

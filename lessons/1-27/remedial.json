@@ -1,5 +1,5 @@
 {
- "note": "1-27 矯正包的對照表（course/production/1-27/tapes/tools/make_remedial.py 產生，不手改）：錯的題目（items）→ 主題（topics）→ 原課章節的時間碼與練習檔。時間碼用各課現在的時間軸照說明欄章節的算法重算（影片從那個時間開始看那一章）；練習檔在 practice/，交卷沒過時 check.py 把用得到的複製到帳本的 lessons/1-27/practice/。卷 A、卷 B 共用（每一題考的概念一樣，題目 id 也一樣）。",
+ "note": "1-27 矯正包的對照表（course/production/1-27/tapes/tools/make_remedial.py 產生，不手改）：錯的題目（items）→ 主題（topics）→ 原課章節的時間碼與練習檔。時間碼取自各課說明欄的章節（影片從那個時間開始看那一章；讀 git HEAD 已經 commit 的版本）；練習檔在 practice/，交卷沒過時 check.py 把用得到的複製到帳本的 lessons/1-27/practice/。卷 A、卷 B 共用（每一題考的概念一樣，題目 id 也一樣）。",
  "topics": {
   "ref": {
    "name": "b = a 不是複製：同一個 list 或 dict 多一個名字，改一個、兩個都變；要另一個用 copy()",
@@ -8,7 +8,7 @@
      "lesson": "1-16",
      "title": "可變與參照：為什麼你的 list 自己變了",
      "time": "1:35",
-     "chapter": "第①圈 b = a 不是複製：名牌、id 和 is"
+     "chapter": "第①圈 b = a 會發生什麼：名牌、id 和 is"
     },
     {
      "lesson": "1-16",
@@ -27,7 +27,7 @@
      "lesson": "1-15",
      "title": "dict：用名字找資料",
      "time": "3:26",
-     "chapter": "第①圈 查不到的鍵：KeyError 和 get"
+     "chapter": "第①圈 查不到的鍵：會怎樣、get 給預設值"
     }
    ],
    "practice": "p_dict.py",
@@ -90,7 +90,7 @@
     {
      "lesson": "1-24",
      "title": "類別與物件：Entry、Ledger、@dataclass",
-     "time": "2:45",
+     "time": "2:56",
      "chapter": "第①圈 少一個欄位、@dataclass 幫你寫了什麼（__init__、self）"
     }
    ],
@@ -104,7 +104,7 @@
      "lesson": "1-20",
      "title": "看懂 AI 常用的寫法（下）：型別提示、lambda、sorted 的 key",
      "time": "4:56",
-     "chapter": "第①圈 穩定排序、any／all、*args"
+     "chapter": "第①圈 一樣大的哪一筆在前、any／all、*args"
     }
    ],
    "practice": "p_any.py",
