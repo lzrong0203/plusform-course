@@ -1,0 +1,113 @@
+{
+  "_說明": "1-25 課頁的文字（手寫），照 content/1-24.json 的範本與 DESIGN.md「課頁導流原則」寫。影片 ID、章節、作業、依據由 build.py 從 videos.json（sync 產生）與說明欄、README 帶入；影片公開前 site.json 已經列了這課也沒關係，產生網站時會先跳過，check 用製作稿的說明欄暫代。四個猜題站都收（debug.txt 第 4 題、ask.txt 第 2 題跟 ①b、② 同一題，README 本來就是「照影片做一次再寫」）；兩個換你做不收。思考站的程式照 course/production/1-25/script.json：①a 是 report.py 第 7–9 行（VS Code 停在第 9 行）、①b 是 report.py 全部（起點檔）、② 是 dates.py 第 3 行、③ 是 AI 交回的修正版（mutants/dates_fixed_m1.py，第 2 行註解是答案的白話，跟影片站前一樣不放）。quiz 的 t＝題目畫面第一次出現那句的開始秒數取整數減 1（c125 v8 時間軸 s029 212.75、s041 303.35、s058 464.75、s079 628.26；時間軸再改版要重對）。這課沒放範例程式：思考站已經有程式。2026-12-04 準備（v8 第二階段）。",
+  "updated": "2026-12-04",
+  "seo_title": "Python debugger 除錯教學：VS Code 中斷點怎麼設？那一刻每個變數是多少？",
+  "title_suffix": "｜Python 零基礎課 1-25",
+  "h1": "Python debugger 除錯教學：VS Code 中斷點怎麼設？那一刻每個變數是多少？",
+  "meta_description": "免費 Python 零基礎教學 1-25：用 VS Code 的 debugger 設中斷點、按 F10／F11 一步一步跑，看那一刻每個變數是多少；用移至定義、尋找所有參考，追出一個值在哪個檔被改掉。再只指一行問 AI 家教、用 debugger 自己驗證，最後用 Markdown 寫 bug 回報，照重現步驟驗收修正版。附影片章節、思考站題目與作業。",
+  "teaches": [
+    "VS Code debugger：中斷點、F10、F11",
+    "移至定義、尋找所有參考",
+    "Markdown 寫 bug 回報",
+    "照重現步驟驗收修正版"
+  ],
+  "homework_minutes": 45,
+  "watch_tip": "**先看影片、先猜再看。**影片裡出現「思考站」就按暫停，想好再看答案。",
+  "learn": [
+    "**debugger**：讓程式停在那一行以前，一步一步跑，看每個變數是多少；尋找所有參考幫你在好幾個檔案之間，找到值在哪裡被改。",
+    "第②圈只指一行問 AI 家教、再自己驗證；第③圈寫 bug 回報、驗收修正版。"
+  ],
+  "quiz_intro": "先在紙上寫下答案，再按「從影片看這一題」，一兩分鐘內揭曉。這一頁不放解答。",
+  "quiz": [
+    {
+      "t": 213,
+      "q": "停在第九行，按 F10，會怎樣？",
+      "lead": "中斷點設在第 7 行，按兩次 F10 以後：",
+      "code_label": "report.py（第 8–9 行）",
+      "code": "print(\"這期扣款\", d)\nprint(\"下期扣款\", next_month(d))   # ← 停在這一行",
+      "options": [
+        "跳出錯誤訊息",
+        "停到下一行",
+        "走進 next_month 的第一行"
+      ],
+      "spoilers": [
+        "執行整個第九行",
+        "也一起跑"
+      ],
+      "code_kind": "file"
+    },
+    {
+      "t": 304,
+      "q": "定出來是 15，31 是哪裡改的？",
+      "lead": "設定寫 15，跑起來 d 卻是 1 月 31 日：",
+      "code_label": "report.py（節錄）",
+      "code": "from card import use_card\n\nuse_card()\nd = date(2026, 1, settings.PAY_DAY)",
+      "options": [
+        "report.py 的第七行",
+        "dates.py 的 next_month",
+        "card.py 的 use_card"
+      ],
+      "spoilers": [
+        "PAY_DAY = 31",
+        "月底扣款"
+      ],
+      "code_kind": "file"
+    },
+    {
+      "t": 465,
+      "q": "d 是 1 月 31 日，replace 想做出哪一天？",
+      "lead": "家教說：同一年、同一天，月份換成下個月。",
+      "code_label": "dates.py 第 3 行",
+      "code": "    return d.replace(month=d.month + 1)",
+      "options": [
+        "2 月 31 日",
+        "2 月 28 日",
+        "3 月 3 日"
+      ],
+      "spoilers": [
+        "2 月沒有 31 號",
+        "同一天、下個月"
+      ],
+      "code_kind": "file"
+    },
+    {
+      "t": 628,
+      "q": "照重現步驟跑，下期扣款是哪一天？",
+      "lead": "假設熊請 AI 修，它交回這一版：",
+      "code_label": "AI 交回的 next_month",
+      "code": "def next_month(d):\n    try:\n        return d.replace(month=d.month + 1)\n    except ValueError:\n        return d.replace(month=d.month + 2, day=1)",
+      "options": [
+        "2026 年 2 月 28 日",
+        "2026 年 3 月 1 日",
+        "還是錯誤訊息"
+      ],
+      "spoilers": [
+        "再下一個月的 1 號",
+        "所以退回"
+      ],
+      "code_kind": "file"
+    }
+  ],
+  "homework_lead": "作業在課程資料夾（0-7 用 git clone 下載過）。在終端機打這三行，把這課的起點檔複製到你的帳本：",
+  "homework_rows": [
+    "第①圈：用 debugger 和尋找所有參考自己走一次，寫 debug.txt 4 題。",
+    "第②圈：只指一行問家教，記在 tutor.md，再寫 ask.txt 3 題。",
+    "第③圈：寫 bug_report.md、改用修正版，再寫 checks_dates.py。"
+  ],
+  "windows": "指令在 Git Bash 照打（安裝見 0-W），⌘ 換成 Ctrl。",
+  "homework_ask": "**第③圈交件前問自己：**你的重現步驟，別人照做一次，看得到同一個錯嗎？",
+  "key_points": [
+    "亮起來的那一行還沒跑；F10 跑完這一行，F11 走進它呼叫的函式。",
+    "變數面板看每個變數，呼叫堆疊看從哪裡呼叫過來。",
+    "尋找所有參考：在等號左邊的那一行，就是改掉它的地方。",
+    "回報寫重現步驟、預期、實際；修好照同樣步驟再跑一次。"
+  ],
+  "supplement": "家教的完整對話、官方文件原文、bug 回報範例",
+  "reference": [
+    {
+      "text": "report.py 的正確版",
+      "path": "lessons/1-25/reference/report.py",
+      "note": "做完作業再看"
+    }
+  ]
+}

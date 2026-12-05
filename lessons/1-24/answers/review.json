@@ -4,8 +4,8 @@
  "how": "A、B 或 C",
  "strict_choice": true,
  "questions": [
-  {"id": "v1", "title": "多做的不收", "accept": ["C"],
-   "choices": {"A": "收：測試都過了", "B": "收：多的類別以後用得到", "C": "不收：多寫了需求沒有要的東西"},
+  {"id": "v1", "title": "多做的不收", "accept": ["A"],
+   "choices": {"A": "不收：多寫了需求沒有要的東西", "B": "收：測試都過了", "C": "收：多的類別以後用得到"},
    "hint": "需求只要 biggest。多出來的三個類別，是誰要的？",
    "explain": "測試只證明 biggest 是對的；需求沒有要的類別，多一個就多一份要讀、要測、可能藏錯的程式（MonthlyLedger 的 add 會默默丟掉別的月份的帳）。少做不收、做錯不收，多做了沒要求的也不收：退回去，請它只照 docstring 寫 biggest。"},
   {"id": "v2", "title": "看得懂繼承", "accept": ["A"],

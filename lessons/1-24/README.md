@@ -1,5 +1,7 @@
 # 1-24　類別與物件：Entry、Ledger、@dataclass
 
+> 影片：https://youtu.be/WMcn381BTeI｜網頁版：https://lzrong0203.github.io/plusform-course/1-24/
+
 這課大約 45 分鐘。三圈比例 60／25／15。Windows 同學：指令在 Git Bash 照打，⌘ 換成 Ctrl（安裝見 0-W）。
 要會的：tuple（1-14）、dict（1-15）、可變與參照（1-16）、def、return、docstring（1-18）、預設參數的陷阱（1-19）、型別提示（1-20）、import（1-21）。
 

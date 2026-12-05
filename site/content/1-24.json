@@ -1,0 +1,95 @@
+{
+  "_說明": "1-24 課頁的文字（手寫），照 content/1-23.json 的範本與 DESIGN.md「課頁導流原則」寫。影片 ID、章節、作業、依據由 build.py 從 videos.json（sync 產生）與說明欄、README 帶入；影片公開前 site.json 已經列了這課也沒關係，產生網站時會先跳過，check 用製作稿的說明欄暫代。思考站的程式照 course/production/1-24/script.json 三站的站卡材料（MAT_M、MAT_EQ、MAT_S，builder 用沙盒 Python 3.13.18 實跑過：TypeError、False、1）。quiz 的 t＝題目畫面（或題目的程式）第一次出現那句的開始秒數取整數減 1（c124 v8 時間軸 s024 189.55（換成 Entry 少給金額）、s029 221.11（熊另存的 plain.py）、s067 479.89（熊把這幾行存成 try.py）；v9（12/04 下午）s067 晚 2.5 秒 → 482.39、t 481，前兩站沒動；時間軸再改版要重對）。第③圈「測試都過了，收不收？」那站（s105）沒收：它就是作業 review.txt 第 1 題；字數（可見字數上限 2,300）；「換你寫」和作業兩站不收。這課沒放範例程式：思考站已經有程式。2026-12-04 準備（v8 第二階段）。",
+  "updated": "2026-12-04",
+  "seo_title": "Python class 類別與物件教學：@dataclass 幫你寫了什麼？self 到底是誰？",
+  "title_suffix": "｜Python 零基礎課 1-24",
+  "h1": "Python class 類別與物件教學：@dataclass 幫你寫了什麼？self 到底是誰？",
+  "meta_description": "免費 Python 零基礎教學 1-24：用 class 自己定義一種資料，@dataclass 的 Entry 規定一筆帳的欄位，照模具做出物件、用屬性拿值；看 @dataclass 幫你寫了什麼、__init__ 和 self 是誰，什麼時候 dict 就夠了。跟 AI 家教用帶我寫一起寫 Ledger，再把需求寫進 docstring 交給 AI、自己驗收。附影片章節、思考站題目與作業。",
+  "teaches": [
+    "Python class 類別與物件",
+    "@dataclass",
+    "__init__ 與 self",
+    "繼承（看得懂就好）"
+  ],
+  "homework_minutes": 45,
+  "watch_tip": "**先看影片、先猜再看。**影片裡出現「思考站」就按暫停，想好再看答案。",
+  "learn": [
+    "**類別與物件**：class 規定一筆帳長什麼樣子（像模具），照它做出來的每一筆是物件，點後面接的名字是屬性；也看 @dataclass 幫你寫了什麼。",
+    "第②圈跟 AI 家教用帶我寫寫 Ledger 的 add，弄懂 self 是誰；第③圈把需求交給 AI，再自己驗收。"
+  ],
+  "quiz_intro": "先在紙上寫下答案，再按「從影片看這一題」，一兩分鐘內揭曉。這一頁不放解答。",
+  "quiz": [
+    {
+      "t": 188,
+      "q": "少給金額，第一行會怎樣？",
+      "lead": "換成 Entry，一樣少給金額：",
+      "code_label": "接在 entry.py 的 Entry 下面",
+      "code": "dinner = Entry(\"11/05\", \"晚餐\")\nprint(dinner.item)",
+      "options": [
+        "金額變成 0",
+        "金額變成 None",
+        "第一行就跳出錯誤訊息"
+      ],
+      "spoilers": [
+        "TypeError",
+        "missing 1 required"
+      ]
+    },
+    {
+      "t": 220,
+      "q": "兩筆一模一樣，lunch == again 印出什麼？",
+      "lead": "熊另存的 plain.py，Entry 只寫了 __init__：",
+      "code_label": "plain.py（節錄）",
+      "code": "class Entry:   # 沒有 @dataclass\n    def __init__(self, date, item, amount): ...\nlunch = Entry(\"11/03\", \"午餐\", 120)\nagain = Entry(\"11/03\", \"午餐\", 120)\nprint(lunch == again)",
+      "options": [
+        "True",
+        "False",
+        "跳出錯誤訊息"
+      ],
+      "spoilers": [
+        "是不是同一個物件",
+        "比的是同一個"
+      ],
+      "code_kind": "file"
+    },
+    {
+      "t": 481,
+      "q": "只對 a 加一筆，b 裡有幾筆？",
+      "lead": "entries 寫在 class 下面，只對 a 加一筆：",
+      "code_label": "try.py（濃縮）",
+      "code": "class Ledger:\n    entries = []\n    def add(self, e): self.entries.append(e)\na = Ledger(); b = Ledger(); a.add(\"午餐\")\nprint(len(b.entries))",
+      "options": [
+        "0 筆",
+        "1 筆，就是午餐",
+        "跳出錯誤訊息"
+      ],
+      "spoilers": [
+        "共用同一個",
+        "a 和 b 都指著"
+      ],
+      "code_kind": "file"
+    }
+  ],
+  "homework_lead": "作業在課程資料夾（0-7 用 git clone 下載過）。在終端機打這三行，把這課的起點檔複製到你的帳本：",
+  "homework_rows": [
+    "第①圈：predict.txt 先預測 3 題；entry.py 寫 @dataclass 的 Entry，跑出三行。",
+    "第②圈：跟家教用帶我寫一起寫 ledger.py 的 Ledger（add、total），記在 tutor.md。",
+    "第③圈：checks_ledger.py 抓 3 個寫錯的 biggest；review.txt 判斷收不收。"
+  ],
+  "windows": "指令在 Git Bash 照打（安裝見 0-W），⌘ 換成 Ctrl。",
+  "homework_ask": "**第③圈交件前問自己：**三個 AI 寫錯的 biggest，各是被你哪一條 assert 抓到的？",
+  "key_points": [
+    "class 是模具，照它做出來的每一筆是物件；點後面接的名字是屬性。",
+    "@dataclass 自動寫好 __init__、印出來的樣子和比每個欄位的 ==。",
+    "self 是點前面的那個物件；list 寫在 class 下面，大家共用同一個。",
+    "測試都過了也要讀一遍：多做了沒要求的東西，一樣不收。"
+  ],
+  "supplement": "完整對話、官方文件原文、自評兩題（畫物件圖、說明 self）",
+  "reference": [
+    {
+      "text": "entry.py 的正確版",
+      "path": "lessons/1-24/reference/entry.py",
+      "note": "ledger.py、ledger_ai.py 也在同一個資料夾，做完作業再看"
+    }
+  ]
+}

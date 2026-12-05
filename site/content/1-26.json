@@ -1,0 +1,113 @@
+{
+ "_說明": "1-26 課頁的文字（手寫），照 content/1-25.json 的範本與 DESIGN.md「課頁導流原則」寫。影片 ID、章節、作業、依據由 build.py 從 videos.json（sync 產生）與說明欄、README 帶入；影片公開前 site.json 已經列了這課也沒關係，產生網站時會先跳過，check 用製作稿的說明欄暫代。四個猜題站收 ①a、①b、①c、③（read.txt 第 5 題、第 10 題跟 ①a、①c 同一題，README 本來就是照影片讀一次再答）；② 呼叫 read_entries 拿到什麼沒收（跟 ①b 的 yield 同一個觀念，課頁可見字數上限 2,300）；兩個換你做不收。思考站的程式照 course/production/1-26/script.json 的站卡與卡片（①a old_ledger.py 第 67、68、102 行；①b yield 小例子、①c show 怎麼編號、③ AI 交回的 delete_entry，builder 都用沙盒 Python 3.13.18 實跑過）。quiz 的 t＝題目畫面（或題目的程式）第一次出現那句的開始秒數取整數減 1（c126 v10 時間軸（v11 只改畫面、時間軸沒變）s029 214.62、s049 355.64、s065 470.06、s117 886.71；時間軸再改版要重對）。這課沒放範例程式：思考站已經有程式。2026-12-04 準備（v9 第二階段）。",
+ "updated": "2026-12-04",
+ "seo_title": "Python 讀程式教學：一百行沒看過的程式要從哪裡讀起？怎麼加上新功能？",
+ "title_suffix": "｜Python 零基礎課 1-26",
+ "h1": "Python 讀程式教學：一百行沒看過的程式要從哪裡讀起？怎麼加上新功能？",
+ "meta_description": "免費 Python 零基礎教學 1-26：一支沒看過、大約一百行的舊記帳程式，先跑一次看它做什麼，從 main 畫呼叫圖，用 VS Code 的移至定義、尋找所有參考一路追下去；看到 @、yield、re、logging 先猜大意再實跑，照 add 的樣子加上 delete。再請 AI 家教出題考自己，把刪除前要先確認寫進 docstring，用 assert 驗收 AI 交回的版本。附影片章節、思考站題目與作業。",
+ "teaches": [
+  "讀別人的 Python 程式：從 main 畫呼叫圖",
+  "VS Code 移至定義、尋找所有參考",
+  "decorator、yield、re、logging 看得懂就好",
+  "用 assert 驗收 AI 交回的版本"
+ ],
+ "homework_minutes": 45,
+ "watch_tip": "**先看影片、先猜再看。**影片裡出現「思考站」就按暫停，想好再看答案。",
+ "learn": [
+  "**讀陌生的程式**：先跑一次，再從開始問指令的地方畫呼叫圖，用移至定義、尋找所有參考往下追；沒學過的寫法先猜大意再實跑。",
+  "第②圈請 AI 家教出題考自己；第③圈把需求寫進 docstring 交給 AI，再用 assert 驗收。"
+ ],
+ "quiz_intro": "先在紙上寫下答案，再按「從影片看這一題」，一兩分鐘內揭曉。這一頁不放解答。",
+ "quiz": [
+  {
+   "t": 213,
+   "q": "沒寫 show(...)，怎麼跑得起來？",
+   "lead": "整支程式沒有一處寫 show(...)：",
+   "code_label": "old_ledger.py（節錄，左邊是行號）",
+   "code": "67  @command\n68  def show(entries, arg):\n     …\n102 COMMANDS[name](entries, arg)",
+   "options": [
+    "Python 自己找同名的函式",
+    "@command 放進了 COMMANDS",
+    "main 有一行 if 專門判斷 show"
+   ],
+   "spoilers": [
+    "show = command(show)",
+    "定義的時候就"
+   ],
+   "code_kind": "file"
+  },
+  {
+   "t": 354,
+   "q": "再要下一個，three 怎麼跑？",
+   "lead": "跑到第一個 yield，交出午餐：",
+   "code_label": "yield 的小例子",
+   "code": "def three():\n    yield \"午餐\"\n    yield \"公車\"\n    yield \"晚餐\"\nfor e in three():\n    print(e)",
+   "options": [
+    "從 yield 下一行接著跑",
+    "從頭再跑一次"
+   ],
+   "spoilers": [
+    "停住",
+    "停下來的地方"
+   ],
+   "code_kind": "file"
+  },
+  {
+   "t": 469,
+   "q": "delete 2 要拿掉哪一個？",
+   "lead": "show 印 1、2、3，熊打 delete 2：",
+   "code_label": "show 怎麼編號",
+   "code": "entries = [\"午餐\", \"公車\", \"晚餐\"]\nfor no, e in enumerate(entries, start=1):\n    print(no, e)",
+   "options": [
+    "entries[1]",
+    "entries[2]",
+    "entries[3]"
+   ],
+   "spoilers": [
+    "no - 1",
+    "索引從零"
+   ],
+   "code_kind": "file"
+  },
+  {
+   "t": 885,
+   "q": "AI 的版本，交回哪一筆？",
+   "lead": "三筆帳，刪掉第 2 筆，先不確認：",
+   "code_label": "AI 交回的 delete_entry（docstring 沒放進來）",
+   "code": "def delete_entry(entries, no, confirm=False):\n    …\n    if not confirm:\n        return entries[no]\n\nbook = [\"午餐\", \"公車\", \"晚餐\"]\ndelete_entry(book, 2)",
+   "options": [
+    "午餐",
+    "公車",
+    "晚餐"
+   ],
+   "spoilers": [
+    "錯開一個",
+    "第三筆"
+   ],
+   "code_kind": "file"
+  }
+ ],
+ "homework_lead": "作業在課程資料夾（0-7 用 git clone 下載過）。在終端機打這三行，把這課的起點檔複製到你的帳本：",
+ "homework_rows": [
+  "第①圈：關掉 AI 讀 old_ledger.py、畫呼叫圖，read.txt 答 10 題，再照 add 加上 delete。",
+  "第②圈：請家教挑最難懂的三段出題考你，先自己答，記在 tutor.md。",
+  "第③圈：checks_delete.py 用 assert 抓出 3 個寫錯的 delete_entry。"
+ ],
+ "windows": "指令在 Git Bash 照打（安裝見 0-W），⌘ 換成 Ctrl，⇧⌥F12 換成 Shift＋Alt＋F12。",
+ "homework_ask": "**第③圈交件前問自己：**課程藏的三個寫錯的版本，各是被你哪一條 assert 抓到的？",
+ "key_points": [
+  "先跑一次，再從開始問指令的地方畫呼叫圖。",
+  "@command 在定義的時候就把函式放進 COMMANDS。",
+  "generator 要一筆才讀一筆，下次從停下來的地方接著跑。",
+  "編號從 1、索引從 0 開始：刪第 no 筆是 pop(no - 1)。",
+  "AI 交回的版本，用 assert 驗收再收。"
+ ],
+ "supplement": "熊和家教的完整對話、呼叫圖文字版、@／yield／re／logging 實跑",
+ "reference": [
+  {
+   "text": "old_ledger.py 加上 delete 的正確版",
+   "path": "lessons/1-26/reference/old_ledger.py",
+   "note": "delete_ai.py 的正確版也在同一個資料夾，做完作業再看"
+  }
+ ]
+}

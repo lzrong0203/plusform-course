@@ -1,6 +1,6 @@
 {
  "_說明": "由 site/build.py sync 從製作專案產生（只收已公開的課），手改會被蓋掉。",
- "synced_at": "2026-12-04T19:02+08:00",
+ "synced_at": "2026-12-05T09:58+08:00",
  "lessons": {
   "0-0": {
    "youtube_id": "WXXZDcxTIgI",
@@ -1621,6 +1621,264 @@
     "before": "在課程資料夾打 git pull，再打 uv run check.py start 1-23，把作業複製到帳本的 lessons/1-23。第一次看這門課：課程資料夾和帳本在 0-5 到 0-7 建好（從 0-1 課程導覽開始看最完整）。",
     "windows": "指令在 Git Bash 照打（安裝見 0-W），⌘ 換成 Ctrl；路徑一律用 Path 接，open 一律寫 encoding=\"utf-8\"。",
     "sources": "Python 3.13 官方文件（官方教學 7.2 Reading and Writing Files；open() 的 mode 與 encoding；pathlib 的 PurePath.parent；Using Python on Windows 4.7 UTF-8 mode）、What's New in Python 3.15（預設改成 UTF-8，官方仍建議一律寫上 encoding）、Microsoft 字碼頁 950。影片裡的輸出都是用 Python 3.13 實際跑出來的；右邊的 ledger.txt 是每跑一行讀一次硬碟上的檔案。"
+   }
+  },
+  "1-24": {
+   "youtube_id": "WMcn381BTeI",
+   "published_at": "2026-12-05T09:25:00+08:00",
+   "duration_s": 910.07,
+   "yt_title": "Python class 類別與物件教學：@dataclass 幫你寫了什麼？self 到底是誰？｜AI 時代的 Python 零基礎課 1-24",
+   "desc": {
+    "intro": "Python class 類別與物件教學：以前一筆帳寫成 tuple 或 dict，這一課學自己定義一種資料。class Entry 是類別，規定每一筆帳要有 date、item、amount 三個欄位，像模具；照模具做出來的一筆是物件，lunch.amount 這種點後面接的名字是屬性。少給一個欄位，dict 和 Entry 各會怎樣？沒有 @dataclass 的兩筆一模一樣的帳，用 == 比會印出什麼？影片裡都先猜，再跑給你看；也會看 @dataclass 幫你寫了什麼、__init__ 和 self，還有什麼時候 dict 就夠了。第②圈跟 AI 家教用帶我寫一起寫 Ledger：entries 寫在 class 下面，只對 a 加一筆，b 裡有幾筆？self 到底是誰？第③圈把 biggest 的需求寫進 docstring 交給 AI，測試都過了，可是它多寫了一整套繼承，這一版收不收？",
+    "chapters": [
+     [
+      0,
+      "0:00",
+      "這一課要解決的問題：自己定義一種資料"
+     ],
+     [
+      57,
+      "0:57",
+      "前情提要"
+     ],
+     [
+      88,
+      "1:28",
+      "第①圈 類別和物件、屬性"
+     ],
+     [
+      176,
+      "2:56",
+      "第①圈 少一個欄位、@dataclass 幫你寫了什麼（__init__、self）"
+     ],
+     [
+      303,
+      "5:03",
+      "第①圈 什麼時候 dict 就夠了、在 VS Code 寫一次"
+     ],
+     [
+      396,
+      "6:36",
+      "第②圈 帶我寫 Ledger：add 和 self 是誰"
+     ],
+     [
+      677,
+      "11:17",
+      "第③圈 docstring 交出去：測試都過了，收不收？"
+     ],
+     [
+      822,
+      "13:42",
+      "作業"
+     ],
+     [
+      864,
+      "14:24",
+      "技能樹與下一課"
+     ]
+    ],
+    "homework_heading": "作業（大約 45 分鐘，完整步驟在課程資料夾的 lessons/1-24/README.md）",
+    "homework": [
+     "一、第①圈：predict.txt 先猜 3 題（少給欄位、沒有 @dataclass 的 ==、兩個物件各有各的屬性）；entry.py 在註解下面寫 @dataclass 的 class Entry，三個欄位照順序，跑起來印出三行。",
+     "二、第②圈：照 tutor.md 跟家教用帶我寫一起寫 ledger.py 的 Ledger（entries、add、total），每一步你先說、先寫，記在 tutor.md。",
+     "三、第③圈：checks_ledger.py 用 assert 驗收 biggest，抓出課程藏的 3 個 AI 寫錯的版本；再讀 AI 交回的 ledger_ai.py，在 review.txt 判斷收不收（3 題）。",
+     "做完回到課程資料夾打 uv run check.py 1-24。"
+    ],
+    "stations": "影片裡有六個思考站：出現「思考站」或「換你做」的時候可以按暫停，想好、做完再回來看答案。",
+    "before": "在課程資料夾打 git pull，再打 uv run check.py start 1-24，把作業複製到帳本的 lessons/1-24。第一次看這門課：課程資料夾和帳本在 0-5 到 0-7 建好（從 0-1 課程導覽開始看最完整）。",
+    "windows": "指令在 Git Bash 照打（安裝見 0-W），⌘ 換成 Ctrl。",
+    "sources": "Python 3.13 官方文件（官方教學第 9 章 Classes：9.3 A First Look at Classes、9.3.5 Class and Instance Variables、9.4 self 只是慣例、9.5 Inheritance、9.7 dataclass；dataclasses 文件：自動產生 __init__、__repr__、__eq__，Mutable default values 與 default_factory）。影片裡的輸出、物件的屬性和函式小框裡的變數，都是用 Python 3.13 實際跑出來的。"
+   }
+  },
+  "1-25": {
+   "youtube_id": "iKELkWX2DtE",
+   "published_at": "2026-12-05T09:31:00+08:00",
+   "duration_s": 850.47,
+   "yt_title": "Python debugger 除錯教學：VS Code 中斷點怎麼設？那一刻每個變數是多少？｜AI 時代的 Python 零基礎課 1-25",
+   "desc": {
+    "intro": "Python debugger 除錯教學：Traceback 告訴你在哪一行出錯，可是沒說那一刻每個變數是多少。這一課用 VS Code 的 debugger：在行號左邊點出中斷點，按 F5 開始，程式會停在那一行以前；F10（Step Over）把這一行跑完，F11（Step Into）走進這一行呼叫的函式；左邊的變數面板（VARIABLES）和呼叫堆疊（CALL STACK），看得到每個變數現在是多少、從哪裡呼叫過來。停在第九行按 F10，會怎樣？設定寫的是 15 號，扣款日卻是 31 號，是哪裡改的？影片裡都先猜，再用 F12 移至定義和尋找所有參考查給你看。第②圈只指著一行問 AI 家教「這一行在做什麼」：1 月 31 日加一個月，replace 想做出哪一天？家教說的，再用 debugger 自己驗證。第③圈用 Markdown 寫 bug 回報（重現步驟、預期、實際）；AI 交回的修正版照重現步驟跑，下期扣款是哪一天？這一版收不收？",
+    "chapters": [
+     [
+      0,
+      "0:00",
+      "這一課要解決的問題：程式停在出錯的那一行"
+     ],
+     [
+      60,
+      "1:00",
+      "前情提要"
+     ],
+     [
+      93,
+      "1:33",
+      "第①圈 中斷點、F10、F11：一步一步看變數"
+     ],
+     [
+      284,
+      "4:44",
+      "第①圈 移至定義、尋找所有參考：找出值在哪裡被改"
+     ],
+     [
+      407,
+      "6:47",
+      "第②圈 只指一行問家教，再用 debugger 對照"
+     ],
+     [
+      556,
+      "9:16",
+      "第③圈 用 Markdown 寫 bug 回報、驗收修正版"
+     ],
+     [
+      762,
+      "12:42",
+      "作業"
+     ],
+     [
+      808,
+      "13:28",
+      "技能樹與下一課"
+     ]
+    ],
+    "homework_heading": "作業（大約 45 分鐘，完整步驟在課程資料夾的 lessons/1-25/README.md）",
+    "homework": [
+     "一、第①圈：在 report.py 設中斷點，用 F5、F10、F11 走到 dates.py，看變數面板和呼叫堆疊；用 F12 和尋找所有參考找出 PAY_DAY 在哪裡被改；debug.txt 4 題。",
+     "二、第②圈：只指著一行問家教「這一行在做什麼」，再用 debugger 對照，記在 tutor.md；ask.txt 3 題。",
+     "三、第③圈：用 Markdown 寫 bug_report.md（重現步驟、預期、實際，最下面有自評表）；report.py 第 4 行改用課程的修正版 dates_fixed.py，照你的重現步驟跑一次；把重現步驟寫成 checks_dates.py，抓出課程藏的 3 個 AI 修錯的版本。",
+     "做完回到課程資料夾打 uv run check.py 1-25。"
+    ],
+    "stations": "影片裡有六個思考站：出現「思考站」或「換你做」的時候可以按暫停，想好、做完再回來看答案。",
+    "before": "在課程資料夾打 git pull，再打 uv run check.py start 1-25，把作業複製到帳本的 lessons/1-25。這課要用 0-6 裝好的 VS Code Python 擴充（右下角的直譯器要是帳本的 .venv）。第一次看這門課：從 0-1 課程導覽開始看最完整。",
+    "sources": "VS Code 官方文件（Debugging、Python debugging、Code Navigation、Markdown、Default keyboard shortcuts）與繁體中文語言套件（移至定義、尋找所有參考）、CommonMark 規格（# 和編號後面的空格、三個反引號）、Apple 支援〈如何使用 Mac 的功能鍵〉、GitHub Docs〈Basic writing and formatting syntax〉、Python 3.13 官方文件（date.replace、calendar.monthrange）。影片裡的輸出都是用 Python 3.13 實際跑出來的（Python 3.14 起這個錯誤訊息的寫法不同）。"
+   }
+  },
+  "1-26": {
+   "youtube_id": "3CaUrfbaxB4",
+   "published_at": "2026-12-05T09:40:00+08:00",
+   "duration_s": 1041.1,
+   "yt_title": "Python 讀程式教學：一百行沒看過的程式要從哪裡讀起？怎麼加上新功能？｜AI 時代的 Python 零基礎課 1-26",
+   "desc": {
+    "intro": "Python 讀程式教學：一支沒看過的程式大約一百行，要從哪裡開始讀？這一課拿熊的舊記帳程式 old_ledger.py 練習：先跑一次看它會做什麼，再找到程式從哪裡開始問指令，把函式之間怎麼呼叫畫成呼叫圖，用 VS Code 的移至定義（F12）和尋找所有參考（⇧⌥F12）一路追下去。整支程式沒有一個地方寫 show(...)，打 show 為什麼跑得起來？寫在 def 上面的 @、有 yield 的函式、re.compile 裡那一串、logging，沒學過的寫法先猜大意、再跑一次確認。最後照 add 的樣子加上 delete：打 delete 2，要拿掉 entries 的哪一個？影片裡都先猜，再跑給你看。第②圈請 AI 家教挑最難懂的三段，各出一題「這段在做什麼」考自己：呼叫 read_entries，拿到的是什麼？答錯的那一題自己跑一次對照。第③圈把「刪除前要先確認」寫進 delete_entry 的 docstring，用 assert 驗收 AI 交回的版本：先不確認的時候，它交回的是哪一筆？",
+    "chapters": [
+     [
+      0,
+      "0:00",
+      "這一課要解決的問題：一百行陌生程式加一個功能"
+     ],
+     [
+      49,
+      "0:49",
+      "前情提要"
+     ],
+     [
+      76,
+      "1:16",
+      "第①圈 先跑一次、從 main 畫呼叫圖、尋找所有參考"
+     ],
+     [
+      297,
+      "4:57",
+      "第①圈 decorator、yield、re、logging 看得懂就好"
+     ],
+     [
+      456,
+      "7:36",
+      "第①圈 照 add 的樣子加上 delete"
+     ],
+     [
+      588,
+      "9:48",
+      "第②圈 請家教出三題考自己"
+     ],
+     [
+      791,
+      "13:11",
+      "第③圈 刪除前先確認，寫成 assert 驗收 AI 的版本"
+     ],
+     [
+      959,
+      "15:59",
+      "作業"
+     ],
+     [
+      996,
+      "16:36",
+      "技能樹與下一課"
+     ]
+    ],
+    "homework_heading": "作業（大約 45 分鐘，完整步驟在課程資料夾的 lessons/1-26/README.md）",
+    "homework": [
+     "一、第①圈：關掉 AI 讀 old_ledger.py，在紙上畫呼叫圖，read.txt 答 10 題；再照 add 的樣子加上 delete 指令（delete 2 刪掉 show 印的第 2 筆，存回檔案）。",
+     "二、第②圈：請家教挑最難懂的三段，各出一題「這段在做什麼」考你，先自己答、答錯的回 VS Code 對照，記在 tutor.md。",
+     "三、第③圈：checks_delete.py 用 assert 驗收 AI 交回的 delete_entry（刪除前要先確認、編號不在範圍要丟 ValueError），抓出課程藏的 3 個寫錯的版本。",
+     "做完回到課程資料夾打 uv run check.py 1-26。"
+    ],
+    "stations": "影片裡有七個思考站：出現「思考站」或「換你做」的時候可以按暫停，想好、做完再回來看答案。",
+    "before": "在課程資料夾打 git pull，再打 uv run check.py start 1-26，把作業複製到帳本的 lessons/1-26。第一次看這門課：課程資料夾和帳本在 0-5 到 0-7 建好（從 0-1 課程導覽開始看最完整）。",
+    "windows": "指令在 Git Bash 照打（安裝見 0-W），⌘ 換成 Ctrl，⇧⌥F12 換成 Shift＋Alt＋F12。",
+    "sources": "Python 3.13 官方文件（術語表 decorator、generator 條；logging HOWTO：The default level is WARNING；re 模組文件：\\d、+、\\S、(...)、fullmatch）。影片裡的輸出都是用 Python 3.13 實際跑出來的。"
+   }
+  },
+  "1-27": {
+   "youtube_id": "dIjqdBHBJ7U",
+   "published_at": "2026-12-05T09:52:00+08:00",
+   "duration_s": 1089.8,
+   "yt_title": "Python 新手練習題：關掉 AI 60 分鐘，你寫得出、讀得懂記帳程式嗎？（第一級最後一關）｜AI 時代的 Python 零基礎課 1-27",
+   "desc": {
+    "intro": "Python 新手練習題（第一級最後一關）：關掉 AI，確認第一級下半（1-13 到 1-26）不靠 AI 也會。第一部分考卷（關掉 AI，參考 60 分鐘，20 題）；第二部分交出帳本 v1.0、講解自己的一個函式（自評）；第三部分把「每月預算設定」寫成需求和測試，抓到三個壞版本。第一、三部分都過，再加上練習滿 14 天，就升級。最後回頭看 0-1 那支打「一百元」就當掉的記帳程式，一行一行看它為什麼當掉，再拿出 0-1 的自評表對照。",
+    "chapters": [
+     [
+      0,
+      "0:00",
+      "這一關要做什麼"
+     ],
+     [
+      58,
+      "0:58",
+      "前情提要：三部分與升級條件"
+     ],
+     [
+      166,
+      "2:46",
+      "第一部分 考卷：開始、五個作答檔、讀程式 14 題與手寫 6 題"
+     ],
+     [
+      282,
+      "4:42",
+      "第一部分 考卷：白話、找 bug、手寫帳本 v1.0"
+     ],
+     [
+      455,
+      "7:35",
+      "交卷、矯正包與卷 B"
+     ],
+     [
+      541,
+      "9:01",
+      "第二部分 v1.0 講解：評分量表與範例講解"
+     ],
+     [
+      689,
+      "11:29",
+      "第三部分 每月預算設定：需求、docstring、assert"
+     ],
+     [
+      811,
+      "13:31",
+      "回頭看 0-1：一百元為什麼會當掉、自評表對照"
+     ],
+     [
+      981,
+      "16:21",
+      "升級條件，暫停換你闖關"
+     ],
+     [
+      1050,
+      "17:30",
+      "技能樹與下一級"
+     ]
+    ],
+    "stations": "影片裡有七個思考站：出現「思考站」或「換你做」的時候可以按暫停，想好、做完再回來看答案。片中的練習題和範例講解都不在作答檔裡。",
+    "windows": "指令在 Git Bash 照打；VS Code 裡 ⌘ 換成 Ctrl。"
    }
   },
   "1-3": {
