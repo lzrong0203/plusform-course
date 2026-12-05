@@ -16,8 +16,8 @@
    "choices": {"A": "card.py 第 5 行", "B": "report.py 第 2 行", "C": "settings.py 第 2 行：PAY_DAY = 15"},
    "hint": "PAY_DAY 是在哪個檔裡第一次被定出來的？",
    "explain": "Go to Definition（F12）跳到 PAY_DAY 定出來的地方：settings.py 第 2 行 PAY_DAY = 15。"},
-  {"id": "d4", "title": "尋找所有參考", "accept": ["B"],
-   "choices": {"A": "settings.py 第 2 行", "B": "card.py 第 5 行", "C": "report.py 第 7 行"},
+  {"id": "d4", "title": "尋找所有參考", "accept": ["C"],
+   "choices": {"A": "settings.py 第 2 行", "B": "report.py 第 7 行", "C": "card.py 第 5 行"},
    "hint": "Find All References 會列出每一個用到 PAY_DAY 的地方；哪一行在等號左邊？",
    "explain": "列出來的三個地方裡，card.py 第 5 行 settings.PAY_DAY = 31 在等號左邊，就是它改的（信用卡：月底扣款）。settings.py 是定出來的地方，report.py 第 7 行只是拿來用。"}
  ]

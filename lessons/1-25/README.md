@@ -1,5 +1,7 @@
 # 1-25　Debugger 與編輯器導覽
 
+> 影片：https://youtu.be/iKELkWX2DtE｜網頁版：https://lzrong0203.github.io/plusform-course/1-25/
+
 這課大約 45 分鐘。三圈比例 60／25／15。Windows 同學：指令在 Git Bash 照打；這課的 F 鍵（F5、F9、F10、F11、F12）Mac 和 Windows 一樣，只有「尋找所有參考」兩邊按法不同（第 2 節的表）。
 要會的：模組與 import（1-21）、讀 Traceback（1-22）、`date(年, 月, 日)` 和 `d.year`、`d.month` 這種屬性（1-21、1-24）、assert（1-8）。
 

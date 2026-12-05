@@ -31,6 +31,6 @@
 第 4 題：
 # 在 PAY_DAY 上按右鍵，選 Find All References（尋找所有參考）。把它改成 31 的是哪裡？
 #   A. settings.py 第 2 行
-#   B. card.py 第 5 行
-#   C. report.py 第 7 行
+#   B. report.py 第 7 行
+#   C. card.py 第 5 行
 答：
