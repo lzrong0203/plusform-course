@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 import json
+import re
 import shutil
 import subprocess
 import unittest
@@ -226,6 +227,17 @@ class FullFlow(unittest.TestCase):
             self.assertIn("[0-5:r2]", r.stdout)
             r = check(["status"], at(2, "08:34"))
             self.assertIn("練習天數：2 天", r.stdout)
+            self.assertIn("技能樹的葉子：2 片（uv run check.py tree 看整棵樹）", r.stdout)
+
+        with self.subTest("tree：印出技能樹網址，0-4 作業全對＋兩片葉子＝7"):
+            r = check(["tree"], at(2, "08:35"))
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            self.assertIn("一共 2 片葉子。", r.stdout)
+            m = re.search(r"https://lzrong0203\.github\.io/plusform-course/tree/#s=(\S*)&d=(\S+)", r.stdout)
+            self.assertIsNotNone(m, r.stdout)
+            codes = dict(p.split(".") for p in m.group(1).split(",") if p)
+            self.assertEqual(codes.get("0-4"), "7")
+            self.assertEqual(m.group(2), "2026-11-11")
 
         # ---------- Lv0 關卡 ----------
         work = ledger / "lessons" / "0-C"

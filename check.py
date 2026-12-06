@@ -9,6 +9,7 @@
     uv run check.py 1-9                   檢查這一課
     uv run check.py status                看進度、到期的回顧題、你猜得準不準
     uv run check.py review                作答今天到期的回顧題
+    uv run check.py tree                  看你的技能樹（印出網址）
 
 五個固定行為：
   1. 跑檢查之前，先問「你猜會過幾題」，記下來畫校準曲線
@@ -63,6 +64,7 @@ HELP = """\
   uv run check.py timer 1-7             計時題：準備好了再打，它把題目複製到帳本、開始計時（只記錄、不扣分）
   uv run check.py status                看進度、到期的回顧題、你猜得準不準、看得懂進度條
   uv run check.py review                作答今天到期的回顧題
+  uv run check.py tree                  看你的技能樹（印出課程網站的網址，進度在 # 後面、不會送到網站）
   uv run check.py note 一句話           寫下「下次我會怎麼估」
   uv run check.py 1-C1                  檢核站：第一次打是交卷（之後再打是訂正）；沒過領矯正包，隔天以後考卷 B（1-C1B）
   uv run check.py 1-12                  Lv1 上關卡：第一部分的考卷跟檢核站一樣交卷；交卷以後再打，檢查第二、三部分和升級
@@ -1346,6 +1348,57 @@ def leaves(records: state.Records) -> int:
     return len({(r["lesson"], r["slot"]) for r in records.read("reviews") if r.get("leaf")})
 
 
+def tree_url(records: state.Records) -> str:
+    """課程網站「你的技能樹」那一頁的網址，你的進度放在 # 後面。
+
+    # 後面的字只有你的瀏覽器看得到，不會送到網站（瀏覽器規定的）；check.py 自己也不連網，只印出網址。
+    每課一個數字：1＝作業全對，2＝「2 課後」那片葉子長了，4＝「5 課後」那片葉子長了，加起來（全長齊是 7）。
+    """
+    info = course()
+    grown = {(r["lesson"], r["slot"]) for r in records.read("reviews") if r.get("leaf")}
+    lessons = records.progress()["lessons"]
+    parts = []
+    for lid in grader.course_order(info):
+        v = (1 if lessons.get(lid, {}).get("first_pass") else 0) | (2 if (lid, SLOTS[0]) in grown else 0) \
+            | (4 if (lid, SLOTS[1]) in grown else 0)
+        if v:
+            parts.append(f"{lid}.{v}")
+    base = info.get("site_url", "https://lzrong0203.github.io/plusform-course/")
+    return f"{base}tree/#s={','.join(parts)}&d={state.now().date().isoformat()}"
+
+
+def cmd_tree() -> int:
+    ledger = get_ledger()
+    if ledger is None:
+        return 1
+    records = state.Records(ledger)
+    info = course()
+    order = grader.course_order(info)
+    grown = {(r["lesson"], r["slot"]) for r in records.read("reviews") if r.get("leaf")}
+    print("PyPy 熊的技能樹（也就是你的）")
+    print("─" * 40)
+    for level in info["levels"]:
+        a, b = order.index(level["first"]), order.index(level["last"])
+        ids = order[a: b + 1]
+        n = sum(1 for lid in ids for k in SLOTS if (lid, k) in grown)
+        if n:
+            print(f"{level['name']}：{n} 片葉子")
+    if grown:
+        print(f"一共 {len(grown)} 片葉子。")
+    else:
+        print("還沒有葉子：作業全對、過兩課以後改天答對回顧題，")
+        print("就會長出第一片。")
+    print()
+    # 每行不超過 70 欄（VHS 錄影 70 欄、Git Bash 預設 80 欄）；網址本身比較長，讓它自己折行
+    print("打開下面這個網址，看你的整棵樹：")
+    print("（VS Code 的終端機按住 ⌘ 點它，Windows 按住 Ctrl；")
+    print("  或整行複製到瀏覽器）")
+    print(tree_url(records))
+    print("網址 # 後面是你的進度，只有你的瀏覽器看得到，不會送到網站。")
+    print("存成書籤，換台電腦也看得到今天的樹。")
+    return 0
+
+
 def review_answer_ok(q: dict, answer: str) -> bool:
     kind = q.get("normalize", "text")
     home = q.get("home")
@@ -1372,6 +1425,7 @@ def answer_review(records: state.Records, item: dict, answer: str) -> bool:
     })
     if ok and leaf:
         print("✓ 答對了！技能樹長出一片葉子（跟上課不同天答對才算）。")
+        print("  看你的整棵樹：uv run check.py tree")
     elif ok:
         print(f"✓ 答對了。不過今天跟你通過 {item['lesson']} 是同一天，先不算葉子；明天以後會換一題再問你。")
     else:
@@ -1564,8 +1618,8 @@ def cmd_status() -> int:
         print(f"今天到期的回顧題：{len(due)} 題（打 uv run check.py review 作答{more}）")
     else:
         print("今天到期的回顧題：沒有")
-    print(f"技能樹的葉子：{leaves(records)} 片")
-    fast = [f"{lid}（{fmt_minutes(info['fast_warning_minutes'])}）" for lid, info in lessons.items()
+    print(f"技能樹的葉子：{leaves(records)} 片（uv run check.py tree 看整棵樹）")
+    fast =[f"{lid}（{fmt_minutes(info['fast_warning_minutes'])}）" for lid, info in lessons.items()
             if info.get("fast_warning_minutes") is not None]
     if fast:
         print("太快全對的警訊：" + "、".join(fast))
@@ -1620,6 +1674,8 @@ def main(argv: list[str] | None = None) -> int:
             return cmd_status()
         if cmd == "review":
             return cmd_review(rest)
+        if cmd == "tree":
+            return cmd_tree()
         if cmd == "start":
             return cmd_start(rest, opts)
         if cmd == "timer":

@@ -2,7 +2,7 @@
 """課程網站產生器：把課程資料夾變成靜態網頁，讓 Google 和 AI 搜尋讀得到，再把人帶回 YouTube。
 
 用法（在課程資料夾裡打）：
-  python3 site/build.py           產生網站到 site/dist/（首頁、content/site.json 的 pages 列的課頁、sitemap.xml、robots.txt）
+  python3 site/build.py           產生網站到 site/dist/（首頁、content/site.json 的 pages 列的課頁、技能樹頁、sitemap.xml、robots.txt）
   python3 site/build.py sync      （老師用）先從製作專案更新 site/content/videos.json，再產生
   python3 site/build.py check [課號…]  只跑檢查、印課頁字數，不寫 site/dist/（寫課頁內容時用；給課號就只查那幾頁）
 
@@ -22,6 +22,7 @@ import datetime as dt
 import getpass
 import html
 import json
+import math
 import os
 import re
 import shutil
@@ -336,7 +337,7 @@ def layout(ctx: Ctx, *, title, description, canonical, body, depth, og_image, og
     c = ctx.cfg
     verify = (f'<meta name="google-site-verification" content="{e(c["google_site_verification"])}">\n'
               if c.get("google_site_verification") else "")
-    nav_items = [("全部課程", f"{up}#lessons"), ("課程播放清單", c["playlist_url"]),
+    nav_items = [("全部課程", f"{up}#lessons"), ("技能樹", f"{up}tree/"), ("課程播放清單", c["playlist_url"]),
                  ("課程資料夾（GitHub）", c["repo_url"])]
     nav = "".join(f'<li><a href="{e(h)}">{e(t)}</a></li>' for t, h in nav_items)
     hand = ""
@@ -585,6 +586,8 @@ def lesson_page(ctx: Ctx, lid: str) -> str:
              ("作業", f"約 {page['homework_minutes']} 分鐘" if has_hw and page.get("homework_minutes") else ""),
              ("費用", "免費")]
     facts_html = "".join(f"<div><dt>{e(k)}</dt><dd>{e(val)}</dd></div>" for k, val in facts if val)
+    tree_link = (f'<p class="tree-link">這一課的兩片葉子在<a href="../tree/">你的技能樹</a>上：作業全對以後，'
+                 f'改天答對回顧題就會長出來。</p>' if has_review(lid) else "")
     done = done_box(lid, "我看完這一課了",
                     f'<span class="check-hint" hidden>首頁的課表也會跟著打勾。打勾{e(DONE_NOTE)}</span>')
     body = f"""<div class="wrap">
@@ -625,6 +628,7 @@ def lesson_page(ctx: Ctx, lid: str) -> str:
 {homework}
 {notes}
 <div class="done-row">{done}</div>
+{tree_link}
 {pager}
 {sources}
 </div>
@@ -814,7 +818,7 @@ def home_page(ctx: Ctx) -> str:
 <section aria-labelledby="lessons" class="all-lessons">
 <h2 id="lessons" tabindex="-1">全部課程</h2>
 <div class="progress">
-<p>已上架 <strong>{live_total}</strong> 課，全部 {total} 課。<span id="mine-total" hidden></span></p>
+<p>已上架 <strong>{live_total}</strong> 課，全部 {total} 課。<span id="mine-total" hidden></span> <a href="tree/">看你的技能樹</a></p>
 <div class="meter big" aria-hidden="true"><span style="width:{all_pct}%"></span></div>
 </div>
 <p class="article">其他的影片陸續上架；每一課的作業已經先放在<a href="{e(c['repo_url'])}">課程資料夾</a>裡。標了「課頁」的課，點標題看影片章節、思考站題目和作業。</p>
@@ -878,8 +882,9 @@ def check_text(name: str, text: str, strict: bool = True) -> list:
 # 課頁導流原則（DESIGN.md）：課頁把人帶去看影片，不取代影片。第二版 1-6 課頁可見文字 4,203 字（影片旁白約 4,400 字），
 # 第三版的目標是一半左右；頁首、麵包屑、上一課下一課、依據、頁尾這些每頁都有的約 600 字也算在內。
 # 超過 TARGET 印警告，超過 MAX 不輸出。
-LESSON_TEXT_TARGET = 2300
-LESSON_TEXT_MAX = 2800
+# 2026-12-06 加技能樹入口（頁首導覽「技能樹」＋課頁一行連結，約 40 字，每頁都有的部分），目標和上限跟著加 40：課頁內容的份量不變
+LESSON_TEXT_TARGET = 2340
+LESSON_TEXT_MAX = 2840
 LESSON_LIMITS = {"learn": 160, "key_point": 50, "quiz_lead": 40, "example_note": 50, "example_lines": 8,
                  "homework_row": 60}
 OLD_FIELDS = {"answers": "逐題詳解", "notes": "完整程式和作業提示", "notes_intro": "答案區的說明"}
@@ -984,6 +989,166 @@ def preview_video(lid: str):
             "duration_s": dur, "yt_title": sc.get("title", ""), "desc": d, "preview": True}
 
 
+# ---------------------------------------------------------------- 技能樹
+
+def has_review(lid: str) -> bool:
+    return (REPO / "lessons" / lid / "review" / "questions.json").is_file()
+
+
+def tree_nodes(ctx: Ctx) -> list:
+    """會長葉子的課：course.json 裡第一個有回顧題的課起；做好了卻沒有回顧題的（像 0-W）不算，還沒做的課先畫成枝上的小點。"""
+    ids = [x["id"] for x in ctx.lessons]
+    first = next((i for i, lid in enumerate(ids) if has_review(lid)), len(ids))
+    return [x for x in ctx.lessons[first:]
+            if x.get("level_no") is not None and (has_review(x["id"]) or not (REPO / "lessons" / x["id"]).is_dir())]
+
+
+TREE_W, TREE_STEP = 640, 128
+# 葉子（區域座標，尖端朝 +x）：影片片尾 cards.tsx 的 TreeArt 是橢圓虛線葉，這裡換成尖頭比較像葉子
+LEAF_D = "M0 0 C9 -11 24 -11 34 0 C24 11 9 11 0 0 Z"
+
+
+def tree_levels(nodes: list) -> list:
+    levels = []
+    for x in nodes:
+        if not levels or levels[-1][0] != x["level_no"]:
+            levels.append((x["level_no"], x["level"], []))
+        levels[-1][2].append(x)
+    return levels
+
+
+def tree_svg(nodes: list) -> str:
+    """整門課的樹：一根主幹、每一級一根枝（左右交錯往上長），枝上每課一個節點，節點上兩片葉子（2 課後、5 課後）。
+    靜態畫好全部節點；長了沒有由 site.js 換 class（沒有 JavaScript 就是一棵還沒長葉的樹，下面的說明一樣看得懂）。"""
+    levels = tree_levels(nodes)
+    n = len(levels)
+    H = 120 + (n - 1) * TREE_STEP + 210
+    cx, base = TREE_W / 2, H - 34
+    top = base - 88 - (n - 1) * TREE_STEP - 150
+    # 主幹下粗上細（填色的形狀，不是一條線）
+    out = [f'<path class="ground" d="M{cx - 150} {base + 4} Q{cx} {base - 14} {cx + 150} {base + 4}"/>',
+           f'<path class="trunk" d="M{cx - 15} {base + 2} C{cx - 11} {base - 170} {cx - 4} {top + 170} {cx - 2} {top} '
+           f'Q{cx} {top - 8} {cx + 2} {top} C{cx + 5} {top + 170} {cx + 12} {base - 170} {cx + 15} {base + 2} Z"/>']
+    for k, (_no, name, items) in enumerate(levels):
+        d = -1 if k % 2 == 0 else 1
+        y = base - 88 - k * TREE_STEP
+        cnt = len(items)
+        dx, dy = min(286, 92 + 12 * cnt), 40 + 5 * cnt
+        S, C, E = (cx, y), (cx + d * dx * 0.42, y - dy * 0.04), (cx + d * dx, y - dy)
+        out.append(branch_shape(S, C, E))
+        lx = E[0] - 6 if d < 0 else E[0] + 6
+        anchor = "start" if d < 0 else "end"
+        out.append(f'<text class="lv-label" x="{lx:.1f}" y="{E[1] - 44:.1f}" text-anchor="{anchor}">{e(name)}</text>')
+        for i, x in enumerate(items):
+            t = 0.17 + 0.83 * (i + 0.5) / cnt
+            px = (1 - t) ** 2 * S[0] + 2 * (1 - t) * t * C[0] + t * t * E[0]
+            py = (1 - t) ** 2 * S[1] + 2 * (1 - t) * t * C[1] + t * t * E[1]
+            tx = 2 * (1 - t) * (C[0] - S[0]) + 2 * t * (E[0] - C[0])
+            ty = 2 * (1 - t) * (C[1] - S[1]) + 2 * t * (E[1] - C[1])
+            L = math.hypot(tx, ty) or 1
+            tx, ty = tx / L, ty / L
+            nx, ny = d * ty, -d * tx          # 枝的法線，兩邊都朝上
+            s = 1 if i % 2 == 0 else -1       # 節點交錯長在枝的上面、下面
+            vx, vy = s * nx + 0.7 * tx, s * ny + 0.7 * ty
+            ang = math.degrees(math.atan2(vy, vx))
+            vl = math.hypot(vx, vy)
+            bx, by = px + 7 * vx / vl, py + 7 * vy / vl
+            leaves = "".join(
+                f'<path class="leaf s{slot}" d="{LEAF_D}" transform="translate({px:.1f} {py:.1f}) rotate({ang + off:.1f})"/>'
+                for slot, off in ((2, -16 * s), (5, 16 * s)))
+            out.append(f'<g class="node" data-id="{e(x["id"])}"><circle class="nub" cx="{px:.1f}" cy="{py:.1f}" r="3.2"/>'
+                       f'<circle class="bud" cx="{bx:.1f}" cy="{by:.1f}" r="5"/>{leaves}</g>')
+    return (f'<svg class="tree" id="tree" viewBox="0 0 {TREE_W} {H}" width="{TREE_W}" height="{H}" role="img" '
+            f'aria-labelledby="tree-title"><title id="tree-title">技能樹：{n} 根枝、{len(nodes)} 課，'
+            f'每課兩片葉子。</title>{"".join(out)}</svg>')
+
+
+def branch_shape(S, C, E, w0=6.0, w1=1.6) -> str:
+    """枝：從主幹往外由粗變細。把二次曲線往兩側各推一段（起點推 w0、尾端推 w1）圍成一塊填色。"""
+    def unit(x, y):
+        L = math.hypot(x, y) or 1
+        return x / L, y / L
+    t0 = unit(C[0] - S[0], C[1] - S[1])
+    t1 = unit(E[0] - C[0], E[1] - C[1])
+    n0, n1 = (-t0[1], t0[0]), (-t1[1], t1[0])
+    nc = unit(n0[0] + n1[0], n0[1] + n1[1])
+    wc = (w0 + w1) / 2
+    def pt(P, nn, w, sgn):
+        return f"{P[0] + sgn * w * nn[0]:.1f} {P[1] + sgn * w * nn[1]:.1f}"
+    return (f'<path class="branch" d="M{pt(S, n0, w0, 1)} Q{pt(C, nc, wc, 1)} {pt(E, n1, w1, 1)} '
+            f'Q{E[0] + 2.2 * t1[0]:.1f} {E[1] + 2.2 * t1[1]:.1f} {pt(E, n1, w1, -1)} '
+            f'Q{pt(C, nc, wc, -1)} {pt(S, n0, w0, -1)} Z"/>')
+
+
+LEGEND_ICONS = {
+    "bud": '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle class="nub" cx="6" cy="16" r="3"/>'
+           '<circle class="bud on" cx="13" cy="11" r="5"/></svg>',
+    "wait": f'<svg viewBox="0 0 40 26" width="34" height="22" aria-hidden="true"><path class="leaf on" d="{LEAF_D}" '
+            f'transform="translate(3 20) rotate(-22)"/></svg>',
+    "leaf": f'<svg viewBox="0 0 40 26" width="34" height="22" aria-hidden="true"><path class="leaf on grown" d="{LEAF_D}" '
+            f'transform="translate(3 20) rotate(-22)"/></svg>',
+}
+
+
+def tree_page(ctx: Ctx) -> str:
+    ctx.hand_chars = set()
+    t = load(CONTENT / "tree.json")
+    depth = 1
+    nodes = tree_nodes(ctx)
+    how = "".join(f"<li>{inline(s, ctx, depth)}</li>" for s in t["how"])
+    lists = []
+    for _no, name, items in tree_levels(nodes):
+        rows = []
+        for x in items:
+            href = ctx.href(x["id"], depth)
+            title = (f'<a href="{e(href)}">{e(x["title"])}</a>' if href
+                     else f'<span class="title-soon">{e(x["title"])}</span>')
+            rows.append(f'<li data-id="{e(x["id"])}"><span class="num">{e(x["id"])}</span>'
+                        f'<span class="body">{title}</span><span class="tree-state"></span></li>')
+        lists.append(f'<h3>{e(name)}</h3><ol class="tree-list">{"".join(rows)}</ol>')
+    legend = ('<ul class="tree-legend">'
+              f'<li>{LEGEND_ICONS["bud"]}<span>小芽：首頁課表打勾「看完了」（只記在這個瀏覽器）</span></li>'
+              f'<li>{LEGEND_ICONS["wait"]}<span>虛線葉：作業全對，等改天答對回顧題</span></li>'
+              f'<li>{LEGEND_ICONS["leaf"]}<span>綠葉：長出來了</span></li></ul>')
+    body = f"""<div class="wrap tree-page">
+<nav class="crumbs" aria-label="目前位置"><ol>
+<li><a href="../">{e(ctx.cfg['course_name'])}</a></li>
+<li aria-current="page">技能樹</li>
+</ol></nav>
+<h1>{e(t['h1'])}</h1>
+<p class="lead">{inline(t['lead'], ctx, depth)}</p>
+<p class="tree-summary" id="tree-summary" role="status">這裡還沒有你的紀錄，下面是整門課的樹，葉子都還沒長。照「怎麼看到你自己的樹」做，就會畫上你的葉子。</p>
+<figure class="tree-fig">
+{tree_svg(nodes)}
+<figcaption>{legend}</figcaption>
+</figure>
+<div class="article">
+<section aria-labelledby="h-how">
+<h2 id="h-how">葉子怎麼長出來</h2>
+<ol class="notes-list">{how}</ol>
+<p>{inline(t['how_why'], ctx, depth)}</p>
+</section>
+<section aria-labelledby="h-get">
+<h2 id="h-get">怎麼看到你自己的樹</h2>
+<p>{inline(t['get'], ctx, depth)}</p>
+<p class="sub-note">{inline(t['privacy'], ctx, depth)}</p>
+<p>{inline(t['watch_note'], ctx, depth)}</p>
+<p class="tree-forget" hidden><button type="button" class="btn" id="tree-forget">這台裝置不要記住我的樹</button></p>
+</section>
+<details class="tree-detail">
+<summary>每一課的葉子（{len(nodes)} 課）</summary>
+{"".join(lists)}
+</details>
+</div>
+</div>"""
+    o = org(ctx)
+    ld = {"@context": "https://schema.org", "@graph": [
+        o, {"@type": "WebPage", "name": t["seo_title"], "url": ctx.base + "tree/", "inLanguage": "zh-TW",
+            "isPartOf": {"@id": ctx.base + "#website"}, "description": t["meta_description"]}]}
+    return layout(ctx, title=t["seo_title"], description=t["meta_description"], canonical=ctx.base + "tree/",
+                  body=body, depth=depth, og_image=ctx.base + "route_map.png", og_w=1600, og_h=1180, ld=ld)
+
+
 def build(cfg: dict, write: bool = True, only: list = None) -> None:
     """write=False（python3 site/build.py check）：照樣跑完所有檢查、印字數，但不動 site/dist/。
     only：只檢查這幾課的課頁（check 1-3 1-4），其他課頁照樣當連結。"""
@@ -1012,11 +1177,13 @@ def build(cfg: dict, write: bool = True, only: list = None) -> None:
     files = {"index.html": home_page(ctx)}
     for lid in pages:
         files[f"{lid}/index.html"] = lesson_page(ctx, lid)
+    files["tree/index.html"] = tree_page(ctx)
     check_answers(ctx, pages, files)
     report_length(pages, files)
     home_updated = load(CONTENT / "home.json")["updated"]
     urls = [(ctx.base, home_updated)] + [(f"{ctx.base}{lid}/", load(CONTENT / f"{lid}.json")["updated"])
                                          for lid in pages]
+    urls.append((f"{ctx.base}tree/", load(CONTENT / "tree.json")["updated"]))
     files["sitemap.xml"] = ('<?xml version="1.0" encoding="UTF-8"?>\n'
                             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                             + "".join(f" <url><loc>{e(u)}</loc><lastmod>{m}</lastmod></url>\n" for u, m in urls)

@@ -3,6 +3,7 @@
 //    不加 autoplay：YouTube 說明「Embedded videos that are autoplayed don't increment video views.」
 //    （https://support.google.com/youtube/answer/171780）。網址帶 #t=秒數 的情況寫在課頁播放器正下方（build.py 的 CUE_FROM_HASH）。
 // 2. 「看完了」打勾：只記在這台裝置的這個瀏覽器（localStorage），讀不到就整個不顯示。
+// 3. 技能樹頁（/tree/）：照網址 # 後面（check.py tree 印的）和「看完了」打勾，把葉子畫上去（在檔案最後）。
 (function () {
   'use strict';
 
@@ -116,4 +117,99 @@
   refresh();
   // 別的分頁改了（例如在課頁打勾），回到首頁時跟著更新
   window.addEventListener('storage', function (ev) { if (ev.key === KEY) refresh(); });
+})();
+
+// 技能樹頁：網址 # 後面是 check.py tree 印的 s=課號.數字,…&d=日期（1＝作業全對、2＝「2 課後」那片葉子、4＝「5 課後」那片，加起來）。
+// # 後面的字瀏覽器不會送到網站；讀到了就記在這個瀏覽器（localStorage），之後直接打開 /tree/ 也看得到。沒有動畫。
+(function () {
+  'use strict';
+  var svg = document.getElementById('tree');
+  if (!svg) return;
+  var TREE = 'plusform-course:tree', DONE = 'plusform-course:done';
+  var store = null;
+  try {
+    store = window.localStorage;
+    store.setItem(TREE + ':t', '1');
+    store.removeItem(TREE + ':t');
+  } catch (err) {
+    store = null;
+  }
+
+  function parse(hash) {
+    var m = /(?:^#|&)s=([^&]*)/.exec(hash || '');
+    if (!m) return null;
+    var d = /&d=(\d{4}-\d{2}-\d{2})/.exec(hash);
+    var s = {}, parts = decodeURIComponent(m[1]).split(','), i, kv;
+    for (i = 0; i < parts.length; i++) {
+      kv = /^(\d+-[0-9A-Za-z]+)\.([0-7])$/.exec(parts[i]);
+      if (kv) s[kv[1]] = +kv[2];
+    }
+    return {s: s, d: d ? d[1] : ''};
+  }
+  function readJSON(key, fallback) {
+    if (!store) return fallback;
+    try {
+      var v = JSON.parse(store.getItem(key) || 'null');
+      return v === null ? fallback : v;
+    } catch (err) {
+      return fallback;
+    }
+  }
+
+  var data = parse(location.hash);
+  if (data && store) {
+    try { store.setItem(TREE, JSON.stringify(data)); } catch (err) { /* 存不了就只畫這一次 */ }
+  }
+  if (!data) {
+    var saved = readJSON(TREE, null);
+    if (saved && saved.s && typeof saved.s === 'object') data = saved;
+  }
+  var done = readJSON(DONE, []);
+  if (!Array.isArray(done)) done = [];
+
+  var rows = {}, lis = document.querySelectorAll('.tree-list li[data-id]'), i;
+  for (i = 0; i < lis.length; i++) rows[lis[i].getAttribute('data-id')] = lis[i];
+  var nodes = svg.querySelectorAll('.node'), leaves = 0, passed = 0, seen = 0, total = nodes.length * 2;
+  for (i = 0; i < nodes.length; i++) {
+    var id = nodes[i].getAttribute('data-id');
+    var v = data && data.s[id] ? data.s[id] : 0;
+    var isSeen = done.indexOf(id) >= 0;
+    var n = (v & 2 ? 1 : 0) + (v & 4 ? 1 : 0);
+    nodes[i].classList.toggle('pass', !!(v & 1) || n > 0);
+    nodes[i].classList.toggle('l2', !!(v & 2));
+    nodes[i].classList.toggle('l5', !!(v & 4));
+    nodes[i].classList.toggle('seen', isSeen);
+    leaves += n;
+    if (v & 1) passed += 1;
+    if (isSeen) seen += 1;
+    var li = rows[id];
+    if (li) {
+      var text = n === 2 ? '兩片葉子都長了' : n === 1 ? '長了 1 片葉子' : (v & 1) ? '作業全對，等回顧題' : isSeen ? '看完了（小芽）' : '';
+      li.querySelector('.tree-state').textContent = text;
+      li.classList.toggle('grown', n > 0);
+    }
+  }
+
+  var summary = document.getElementById('tree-summary');
+  var msg = '';
+  if (data) {
+    var day = data.d ? (+data.d.slice(5, 7)) + '/' + (+data.d.slice(8, 10)) + ' ' : '';
+    msg = '這是你 ' + day + '的樹：長了 ' + leaves + ' 片葉子（全部 ' + total + ' 片）' +
+      (passed ? '，作業全對 ' + passed + ' 課' : '') + '。' +
+      (leaves ? '' : '第一片葉子要等作業全對、再上兩課以後，改天答對回顧題。');
+  } else if (seen) {
+    msg = '你在這個瀏覽器標了 ' + seen + ' 課看完了，先畫成小芽。在課程資料夾打 uv run check.py tree，就會畫上你的葉子。';
+  }
+  if (msg && summary) summary.textContent = msg;
+  var title = document.getElementById('tree-title');
+  if (msg && title) title.textContent = '技能樹：' + msg;
+
+  var forget = document.getElementById('tree-forget');
+  if (forget && store && store.getItem(TREE)) {
+    forget.parentNode.hidden = false;
+    forget.addEventListener('click', function () {
+      try { store.removeItem(TREE); } catch (err) { /* 沒存就算了 */ }
+      location.replace(location.pathname);
+    });
+  }
 })();
