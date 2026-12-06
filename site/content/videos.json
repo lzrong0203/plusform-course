@@ -1,6 +1,6 @@
 {
  "_說明": "由 site/build.py sync 從製作專案產生（只收已公開的課），手改會被蓋掉。",
- "synced_at": "2026-12-05T09:58+08:00",
+ "synced_at": "2026-12-06T10:10+08:00",
  "lessons": {
   "0-0": {
    "youtube_id": "WXXZDcxTIgI",
@@ -2521,6 +2521,68 @@
     ],
     "stations": "影片裡有四個思考站：出現「思考站」或「暫停」的卡片時可以按暫停，想好、做完再回來看。影片裡的練習題都不在作答檔裡，作答檔的題目要自己做。",
     "windows": "指令在 Git Bash 照打；VS Code 裡 ⌘ 換成 Ctrl。"
+   }
+  },
+  "2-1": {
+   "youtube_id": "fyaI4Wn5i20",
+   "published_at": "2026-12-06T10:10:00+08:00",
+   "duration_s": 894.43,
+   "yt_title": "GitHub Copilot 教學：第一次讓 AI 改你的程式，動手前要先做什麼？｜AI 時代的 Python 零基礎課 2-1",
+   "desc": {
+    "intro": "GitHub Copilot 教學：從這一課起是第二級，AI 第一次碰你的專案檔。先開 GitHub 帳號、開兩步驟驗證（復原碼一定要存好），把 git 的信箱換成 GitHub 給的 noreply 信箱。換了信箱，以前按過的存檔點會跟著變嗎？在 VS Code 把 0-6 關掉的內建 AI 打開、登入 Copilot（符合資格、還沒有方案的個人帳號，登入時會開成 Copilot Free，官方方案頁寫 agent 模式 Included、額度是 An allowance of GitHub AI Credits），打開 agent 模式。交給它之前，先手寫報表對齊以後的樣子（expected.txt），再按一個存檔點。它要執行的指令，看懂才按同意；改完看 diff、跑檢查，收不收由你決定。第②圈請 AI 家教出題考指令：家教說 Undo「或許」還動得到終端機改的檔，這句話對嗎？第③圈 agent 要執行 uv run 那一行，你會按同意嗎？影片裡都先猜，再查官方文件、看實錄給你看。",
+    "chapters": [
+     [
+      0,
+      "0:00",
+      "這一課要解決的問題：第一次讓 AI 改你的檔案"
+     ],
+     [
+      51,
+      "0:51",
+      "前情提要"
+     ],
+     [
+      79,
+      "1:19",
+      "第①圈 開 GitHub 帳號、兩步驟驗證、noreply 信箱"
+     ],
+     [
+      272,
+      "4:32",
+      "第①圈 在 VS Code 登入 Copilot、先寫預期輸出"
+     ],
+     [
+      431,
+      "7:11",
+      "第②圈 家教出題：它要執行的這行指令會做什麼"
+     ],
+     [
+      643,
+      "10:43",
+      "第③圈 先存檔，交給 agent，看 diff 決定收不收"
+     ],
+     [
+      824,
+      "13:44",
+      "作業"
+     ],
+     [
+      857,
+      "14:17",
+      "技能樹與下一課"
+     ]
+    ],
+    "homework_heading": "作業（大約 50 分鐘，開帳號另外算；完整步驟在課程資料夾的 lessons/2-1/README.md）",
+    "homework": [
+     "一、第①圈：開 GitHub 帳號、兩步驟驗證、存好復原碼；git config --global user.email 換成 noreply 信箱（先不開帳號的話，寫 account.md，第③圈改用聊天版 AI：把 report.py 原碼和 expected.txt 的六行一起貼給它，拿回程式貼回 report.py，自己跑檢查）；expected.txt 手寫對齊以後的六行。",
+     "二、第②圈：commands.txt 4 題，agent 要執行的指令會做什麼、按不按同意（看完第③圈的思考站再填完、存檔，最後才跑總檢查）。",
+     "三、第③圈：先按存檔點，再請 Copilot 的 agent 把 report.py 改成對齊（不裝套件），指令一個一個看懂再按同意；看 diff、跑檢查，寫 decision.md，收了再按一個存檔點。",
+     "做完回到課程資料夾打 uv run check.py 2-1。"
+    ],
+    "stations": "影片裡有五個思考站：出現「思考站」或「換你做」的時候可以按暫停，想好、做完再回來看答案。",
+    "before": "在課程資料夾打 git pull，再打 uv run check.py start 2-1，把作業複製到帳本的 lessons/2-1。已經會 Python 基礎、想從第 2 級開始：先看 0-5 到 0-7 裝好工具、建好帳本（約 30 分鐘），再回來這一課；完全沒寫過程式就從 0-1 課程導覽開始。",
+    "windows": "指令在 Git Bash 照打（安裝見 0-W），⌘ 換成 Ctrl；打開 Chat 是 Ctrl+Alt+I（Mac 是 ⌃⌘I）。",
+    "sources": "GitHub Docs（Creating an account on GitHub、Configuring two-factor authentication、Setting your commit email address、Email addresses reference、Plans for GitHub Copilot）、VS Code 官方文件（Set up GitHub Copilot、Manage approvals and permissions、Review and revert agent changes、Trust and safety、Choose an agent harness），2026-11-19 擷取、12-04 再核對；git config 在練習用的資料夾實際跑過。影片裡操作 agent 的畫面（Chat 選單、第③圈交辦到按 Keep）是 VS Code 1.149（2026-12-05 錄）：Chat 下面 Agent、Copilot、Interactive、Manual permissions 都維持預設，同意鍵叫 Allow Once；登入 Copilot 的示範和其他 VS Code 畫面是 1.146（2026-11-19 錄）。之後的版本名字可能不一樣，一樣維持預設。"
    }
   }
  }

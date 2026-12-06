@@ -1,0 +1,94 @@
+{
+ "_說明": "2-1 課頁的文字（手寫），照 content/1-26.json 的範本與 DESIGN.md「課頁導流原則」寫。影片 ID、章節、作業、依據由 build.py 從 videos.json（sync 產生）與說明欄、README 帶入；影片公開前 site.json 已經列了這課也沒關係，產生網站時會先跳過，check 用製作稿的說明欄暫代。三個猜題站都收（① 換了信箱以前的存檔點、② Copilot 清單上的 Undo、③ agent 要執行的那一行）；兩個換你做不收。思考站的字照 course/production/2-1/script.json 的站卡（選項照站卡原字）。quiz 的 t＝題目畫面第一次出現那句的開始秒數取整數減 1（c201 v10 時間軸 s033 246.43、s066 515.80、s088 709.79；時間軸再改版要重對）。這課沒放範例程式：作業是帳號設定與交辦，不是寫程式。2026-12-05 準備（v10 第二階段）。",
+ "updated": "2026-12-05",
+ "seo_title": "GitHub Copilot 教學：第一次讓 AI 改你的程式，動手前要先做什麼？",
+ "title_suffix": "｜Python 零基礎課 2-1",
+ "h1": "GitHub Copilot 教學：第一次讓 AI 改你的程式，動手前要先做什麼？",
+ "meta_description": "免費 Python 零基礎教學 2-1：開 GitHub 帳號、開兩步驟驗證，把 git 的信箱換成 GitHub 給的 noreply 信箱；在 VS Code 登入 Copilot Free、打開 agent 模式。交給 AI 之前先寫好預期輸出、按一個存檔點；它要執行的指令看懂才按同意，改完看 diff、跑檢查，收不收由你決定。附影片章節、思考站題目與作業。",
+ "teaches": [
+  "開 GitHub 帳號、兩步驟驗證、noreply 信箱",
+  "在 VS Code 登入 Copilot、打開 agent 模式",
+  "交給 AI 之前先存檔、先寫預期輸出",
+  "它要執行的指令，看懂才按同意"
+ ],
+ "homework_minutes": 50,
+ "watch_tip": "**先看影片、先猜再看。**影片裡出現「思考站」就按暫停，想好再看答案。",
+ "learn": [
+  "**第一次讓 AI 改你的檔案**：先開 GitHub 帳號和兩步驟驗證、把 git 的信箱換成 noreply，再在 VS Code 登入 Copilot。",
+  "交給 agent 之前先寫好預期輸出、按一個存檔點；它要執行的指令看懂才按同意，改完看 diff、跑檢查，再決定收不收。"
+ ],
+ "quiz_intro": "先在紙上寫下答案，再按「從影片看這一題」，一兩分鐘內揭曉。這一頁不放解答。",
+ "quiz": [
+  {
+   "t": 245,
+   "q": "換了信箱，以前的存檔點會變嗎？",
+   "lead": "熊用 git config 把信箱換成 GitHub 給的 noreply 信箱：",
+   "code_label": "終端機",
+   "code": "git config --global user.email 你的noreply信箱",
+   "options": [
+    "全部換成新的信箱",
+    "還是舊的信箱",
+    "以前的存檔點會不見"
+   ],
+   "spoilers": [
+    "還是記著舊的",
+    "still associated"
+   ]
+  },
+  {
+   "t": 521,
+   "q": "Copilot 清單上的 Undo，管得到 uv add 改的檔嗎？",
+   "lead": "家教說，uv add 改的兩個是文字檔，Undo「或許」還能動到：",
+   "code_label": "第二行指令",
+   "code": "uv add tabulate",
+   "options": [
+    "管不到：終端機指令改的檔不在清單上",
+    "管得到：兩個都是文字檔",
+    "不一定：要自己試了才知道"
+   ],
+   "spoilers": [
+    "working set only tracks",
+    "只管 agent 用編輯工具"
+   ]
+  },
+  {
+   "t": 724,
+   "q": "它要執行這一行，按同意嗎？",
+   "lead": "交辦說好不裝套件、只改 report.py；agent 改完以後想執行：",
+   "code_label": "VS Code 停下來問你",
+   "code": "uv run lessons/2-1/report.py",
+   "options": [
+    "拒絕：它要裝套件",
+    "拒絕：它要改檔案",
+    "同意：它只是跑一次報表"
+   ],
+   "spoilers": [
+    "答案是 C",
+    "用帳本的 Python 跑一次報表"
+   ]
+  }
+ ],
+ "homework_lead": "作業在課程資料夾（0-7 用 git clone 下載過）。在終端機打這三行，把這課的起點檔複製到你的帳本：",
+ "homework_rows": [
+  "第①圈：開帳號、兩步驟驗證、git 信箱換 noreply（不開帳號寫 account.md），寫好 expected.txt。",
+  "第②圈：commands.txt 四題，判斷每一行指令會做什麼、按不按同意。",
+  "第③圈：先存檔再交給 agent，看 diff、跑檢查，寫好 decision.md，收了再存檔。"
+ ],
+ "windows": "指令在 Git Bash 照打（安裝見 0-W），⌘ 換成 Ctrl；打開 Chat 是 Ctrl＋Alt＋I。",
+ "homework_ask": "**第③圈交件前問自己：**agent 要執行的每一行指令，你都說得出它會做什麼嗎？",
+ "key_points": [
+  "git 的信箱會寫進存檔點，換成 GitHub 給的 noreply 信箱。",
+  "換信箱以前的存檔點，還是記著舊的信箱。",
+  "Copilot 清單上的 Undo，只管 agent 用編輯工具改的檔。",
+  "交給 agent 之前先按存檔點；它要執行的指令看懂才按同意。",
+  "跑得起來還不夠：看 diff、跑檢查，收不收由你決定。"
+ ],
+ "supplement": "家教的完整對話、agent 實錄的逐字、官方文件原句、新版 VS Code 的選單名字",
+ "reference": [
+  {
+   "text": "report.py 對齊以後的正確版",
+   "path": "lessons/2-1/reference/report.py",
+   "note": "做完作業再看"
+  }
+ ]
+}
