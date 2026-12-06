@@ -996,16 +996,11 @@ def has_review(lid: str) -> bool:
 
 
 def tree_nodes(ctx: Ctx) -> list:
-    """會長葉子的課：course.json 裡第一個有回顧題的課起；做好了卻沒有回顧題的（像 0-W）不算，還沒做的課先畫成枝上的小點。"""
+    """會長葉子的課：course.json 裡第一個有回顧題的課起；做好了卻沒有回顧題的（像 0-W）不算，還沒做的課也畫上葉子的位置。"""
     ids = [x["id"] for x in ctx.lessons]
     first = next((i for i, lid in enumerate(ids) if has_review(lid)), len(ids))
     return [x for x in ctx.lessons[first:]
             if x.get("level_no") is not None and (has_review(x["id"]) or not (REPO / "lessons" / x["id"]).is_dir())]
-
-
-TREE_W, TREE_STEP = 640, 128
-# 葉子（區域座標，尖端朝 +x）：影片片尾 cards.tsx 的 TreeArt 是橢圓虛線葉，這裡換成尖頭比較像葉子
-LEAF_D = "M0 0 C9 -11 24 -11 34 0 C24 11 9 11 0 0 Z"
 
 
 def tree_levels(nodes: list) -> list:
@@ -1017,77 +1012,105 @@ def tree_levels(nodes: list) -> list:
     return levels
 
 
-def tree_svg(nodes: list) -> str:
-    """整門課的樹：一根主幹、每一級一根枝（左右交錯往上長），枝上每課一個節點，節點上兩片葉子（2 課後、5 課後）。
-    靜態畫好全部節點；長了沒有由 site.js 換 class（沒有 JavaScript 就是一棵還沒長葉的樹，下面的說明一樣看得懂）。"""
-    levels = tree_levels(nodes)
-    n = len(levels)
-    H = 120 + (n - 1) * TREE_STEP + 210
-    cx, base = TREE_W / 2, H - 34
-    top = base - 88 - (n - 1) * TREE_STEP - 150
-    # 主幹下粗上細（填色的形狀，不是一條線）
-    out = [f'<path class="ground" d="M{cx - 150} {base + 4} Q{cx} {base - 14} {cx + 150} {base + 4}"/>',
-           f'<path class="trunk" d="M{cx - 15} {base + 2} C{cx - 11} {base - 170} {cx - 4} {top + 170} {cx - 2} {top} '
-           f'Q{cx} {top - 8} {cx + 2} {top} C{cx + 5} {top + 170} {cx + 12} {base - 170} {cx + 15} {base + 2} Z"/>']
-    for k, (_no, name, items) in enumerate(levels):
-        d = -1 if k % 2 == 0 else 1
-        y = base - 88 - k * TREE_STEP
-        cnt = len(items)
-        dx, dy = min(286, 92 + 12 * cnt), 40 + 5 * cnt
-        S, C, E = (cx, y), (cx + d * dx * 0.42, y - dy * 0.04), (cx + d * dx, y - dy)
-        out.append(branch_shape(S, C, E))
-        lx = E[0] - 6 if d < 0 else E[0] + 6
-        anchor = "start" if d < 0 else "end"
-        out.append(f'<text class="lv-label" x="{lx:.1f}" y="{E[1] - 44:.1f}" text-anchor="{anchor}">{e(name)}</text>')
-        for i, x in enumerate(items):
-            t = 0.17 + 0.83 * (i + 0.5) / cnt
-            px = (1 - t) ** 2 * S[0] + 2 * (1 - t) * t * C[0] + t * t * E[0]
-            py = (1 - t) ** 2 * S[1] + 2 * (1 - t) * t * C[1] + t * t * E[1]
-            tx = 2 * (1 - t) * (C[0] - S[0]) + 2 * t * (E[0] - C[0])
-            ty = 2 * (1 - t) * (C[1] - S[1]) + 2 * t * (E[1] - C[1])
-            L = math.hypot(tx, ty) or 1
-            tx, ty = tx / L, ty / L
-            nx, ny = d * ty, -d * tx          # 枝的法線，兩邊都朝上
-            s = 1 if i % 2 == 0 else -1       # 節點交錯長在枝的上面、下面
-            vx, vy = s * nx + 0.7 * tx, s * ny + 0.7 * ty
-            ang = math.degrees(math.atan2(vy, vx))
-            vl = math.hypot(vx, vy)
-            bx, by = px + 7 * vx / vl, py + 7 * vy / vl
-            leaves = "".join(
-                f'<path class="leaf s{slot}" d="{LEAF_D}" transform="translate({px:.1f} {py:.1f}) rotate({ang + off:.1f})"/>'
-                for slot, off in ((2, -16 * s), (5, 16 * s)))
-            out.append(f'<g class="node" data-id="{e(x["id"])}"><circle class="nub" cx="{px:.1f}" cy="{py:.1f}" r="3.2"/>'
-                       f'<circle class="bud" cx="{bx:.1f}" cy="{by:.1f}" r="5"/>{leaves}</g>')
-    return (f'<svg class="tree" id="tree" viewBox="0 0 {TREE_W} {H}" width="{TREE_W}" height="{H}" role="img" '
-            f'aria-labelledby="tree-title"><title id="tree-title">技能樹：{n} 根枝、{len(nodes)} 課，'
-            f'每課兩片葉子。</title>{"".join(out)}</svg>')
+def level_short(name: str) -> str:
+    """「Lv1 上 看得懂（上）」→「Lv1 上」：樹上的藥丸只放短名，完整名稱在右邊的進度表。"""
+    m = re.match(r"(Lv\d+(?: [上下])?)", name)
+    return m.group(1) if m else name
 
 
-def branch_shape(S, C, E, w0=6.0, w1=1.6) -> str:
+# 葉子（區域座標，葉柄在原點、尖端朝 +x）；葉脈只在長出來的葉子上看得到
+LEAF_D = "M0 0 C6 -9 19 -10 29 0 C19 10 6 9 0 0 Z"
+VEIN_D = "M3 0 L23 0"
+TREE_W, TREE_STEP = 560, 112
+
+
+def _unit(x: float, y: float) -> tuple:
+    L = math.hypot(x, y) or 1.0
+    return x / L, y / L
+
+
+def branch_shape(S, C, E, w0: float = 7.0, w1: float = 1.4) -> str:
     """枝：從主幹往外由粗變細。把二次曲線往兩側各推一段（起點推 w0、尾端推 w1）圍成一塊填色。"""
-    def unit(x, y):
-        L = math.hypot(x, y) or 1
-        return x / L, y / L
-    t0 = unit(C[0] - S[0], C[1] - S[1])
-    t1 = unit(E[0] - C[0], E[1] - C[1])
+    t0 = _unit(C[0] - S[0], C[1] - S[1])
+    t1 = _unit(E[0] - C[0], E[1] - C[1])
     n0, n1 = (-t0[1], t0[0]), (-t1[1], t1[0])
-    nc = unit(n0[0] + n1[0], n0[1] + n1[1])
+    nc = _unit(n0[0] + n1[0], n0[1] + n1[1])
     wc = (w0 + w1) / 2
+
     def pt(P, nn, w, sgn):
         return f"{P[0] + sgn * w * nn[0]:.1f} {P[1] + sgn * w * nn[1]:.1f}"
-    return (f'<path class="branch" d="M{pt(S, n0, w0, 1)} Q{pt(C, nc, wc, 1)} {pt(E, n1, w1, 1)} '
-            f'Q{E[0] + 2.2 * t1[0]:.1f} {E[1] + 2.2 * t1[1]:.1f} {pt(E, n1, w1, -1)} '
+    return (f'<path class="wood" d="M{pt(S, n0, w0, 1)} Q{pt(C, nc, wc, 1)} {pt(E, n1, w1, 1)} '
+            f'Q{E[0] + 2 * t1[0]:.1f} {E[1] + 2 * t1[1]:.1f} {pt(E, n1, w1, -1)} '
             f'Q{pt(C, nc, wc, -1)} {pt(S, n0, w0, -1)} Z"/>')
 
 
-LEGEND_ICONS = {
-    "bud": '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle class="nub" cx="6" cy="16" r="3"/>'
-           '<circle class="bud on" cx="13" cy="11" r="5"/></svg>',
-    "wait": f'<svg viewBox="0 0 40 26" width="34" height="22" aria-hidden="true"><path class="leaf on" d="{LEAF_D}" '
-            f'transform="translate(3 20) rotate(-22)"/></svg>',
-    "leaf": f'<svg viewBox="0 0 40 26" width="34" height="22" aria-hidden="true"><path class="leaf on grown" d="{LEAF_D}" '
-            f'transform="translate(3 20) rotate(-22)"/></svg>',
-}
+def leaf_pair(x: float, y: float, ang: float, spread: float = 24.0, scale: float = 1.0) -> str:
+    out = []
+    for slot, off in ((2, -spread), (5, spread)):
+        tr = f"translate({x:.1f} {y:.1f}) rotate({ang + off:.1f})" + (f" scale({scale})" if scale != 1 else "")
+        out.append(f'<g class="leaf s{slot}" transform="{tr}"><path d="{LEAF_D}"/><path class="vein" d="{VEIN_D}"/></g>')
+    return "".join(out)
+
+
+def tree_svg(nodes: list) -> str:
+    """整門課的樹：一根主幹、每一級一根枝（左右交錯往上長，下面的枝長、上面的短），枝上每課一根小枝、兩片葉子
+    （回顧題「2 課後」「5 課後」各一片）。每片葉子的位置都先畫成淡淡的葉形，長了沒有由 site.js 換 class：
+    沒有紀錄時也是一棵完整的樹，長出來的上綠色（像著色本）。"""
+    levels = tree_levels(nodes)
+    n = len(levels)
+    H = 150 + (n - 1) * TREE_STEP + 190
+    cx, base = TREE_W / 2, H - 44
+    top = base - 70 - (n - 1) * TREE_STEP - 96
+    out = [f'<ellipse class="mound" cx="{cx}" cy="{base + 8}" rx="200" ry="24"/>',
+           # 主幹：根部往兩邊張開、往上變細
+           f'<path class="wood" d="M{cx - 34} {base + 6} C{cx - 18} {base - 4} {cx - 15} {base - 40} {cx - 14} {base - 80} '
+           f'C{cx - 11} {base - 200} {cx - 5} {top + 120} {cx - 2.5} {top} L{cx + 2.5} {top} '
+           f'C{cx + 5} {top + 120} {cx + 11} {base - 200} {cx + 14} {base - 80} '
+           f'C{cx + 15} {base - 40} {cx + 18} {base - 4} {cx + 34} {base + 6} Z"/>',
+           # 樹頂的新芽：還會往上長（下一級）
+           f'<g class="sprout">{leaf_pair(cx, top + 2, -90, 34, 0.62)}</g>']
+    for k, (no, name, items) in enumerate(levels):
+        d = -1 if k % 2 == 0 else 1
+        y = base - 70 - k * TREE_STEP
+        dx = max(170, 236 - 14 * k)
+        dy = dx * 0.42
+        S, C, E = (cx, y), (cx + d * dx * 0.45, y - dy * 0.12), (cx + d * dx, y - dy)
+        out.append(branch_shape(S, C, E))
+        cnt = len(items)
+        for i, x in enumerate(items):
+            t = 0.24 + 0.74 * (i + 0.5) / cnt
+            px = (1 - t) ** 2 * S[0] + 2 * (1 - t) * t * C[0] + t * t * E[0]
+            py = (1 - t) ** 2 * S[1] + 2 * (1 - t) * t * C[1] + t * t * E[1]
+            tx, ty = _unit(2 * (1 - t) * (C[0] - S[0]) + 2 * t * (E[0] - C[0]),
+                           2 * (1 - t) * (C[1] - S[1]) + 2 * t * (E[1] - C[1]))
+            nx, ny = d * ty, -d * tx          # 枝的法線，兩邊都朝上
+            s = 1 if i % 2 == 0 else -1       # 小枝交錯長在枝的上面、下面
+            vx, vy = _unit(s * nx + 0.55 * tx, s * ny + 0.55 * ty)
+            twig = 9.0
+            qx, qy = px + twig * vx, py + twig * vy
+            ang = math.degrees(math.atan2(vy, vx))
+            out.append(f'<g class="node" data-id="{e(x["id"])}" data-lv="{no}">'
+                       f'<path class="twig" d="M{px:.1f} {py:.1f} L{qx:.1f} {qy:.1f}"/>'
+                       f'{leaf_pair(qx, qy, ang)}<circle class="bud" cx="{qx:.1f}" cy="{qy:.1f}" r="4.2"/></g>')
+        # 級別藥丸：在枝的尾端上方（短名；寬度照字數估）
+        label = level_short(name)
+        # 字 22（手機上縮成約 13 px 還讀得到）
+        w = 26 + sum(22 if ord(ch) > 0x2E80 else 13 for ch in label)
+        lx = min(max(E[0] - w / 2, 6), TREE_W - 6 - w)
+        ly = E[1] - 58
+        out.append(f'<g class="lv-pill"><rect x="{lx:.1f}" y="{ly:.1f}" width="{w:.1f}" height="36" rx="18"/>'
+                   f'<text x="{lx + w / 2:.1f}" y="{ly + 25.5:.1f}" text-anchor="middle">{e(label)}</text></g>')
+    return (f'<svg class="tree" id="tree" viewBox="0 0 {TREE_W} {H}" width="{TREE_W}" height="{H}" role="img" '
+            f'aria-labelledby="tree-title"><title id="tree-title">技能樹：{n} 根枝、{len(nodes)} 課，每課兩片葉子。</title>'
+            f'{"".join(out)}</svg>')
+
+
+def leaf_icon(cls: str, label: str) -> str:
+    """說明用的小圖：一根小枝兩片葉子，cls 是節點的狀態（空白、seen、pass、l2 l5）。"""
+    bud = '<circle class="bud" cx="15" cy="27" r="4.2"/>'
+    return (f'<svg viewBox="0 0 44 40" width="44" height="40" aria-hidden="true"><g class="node {cls}">'
+            f'<path class="twig" d="M15 36 L15 27"/>{leaf_pair(15, 27, -90, 30, 0.9)}{bud}</g></svg>'
+            f'<span>{e(label)}</span>')
 
 
 def tree_page(ctx: Ctx) -> str:
@@ -1095,9 +1118,18 @@ def tree_page(ctx: Ctx) -> str:
     t = load(CONTENT / "tree.json")
     depth = 1
     nodes = tree_nodes(ctx)
-    how = "".join(f"<li>{inline(s, ctx, depth)}</li>" for s in t["how"])
+    levels = tree_levels(nodes)
+    total = 2 * len(nodes)
+    meters = "".join(
+        f'<li><span class="lv-name">{e(name)}</span><span class="meter" aria-hidden="true"><span data-lv-bar="{no}"></span></span>'
+        f'<span class="lv-cnt" data-lv-cnt="{no}">0／{2 * len(items)} 片</span></li>' for no, name, items in levels)
+    steps = "".join(f"<li>{leaf_icon(cls, '')}<p>{inline(s, ctx, depth)}</p></li>"
+                    for cls, s in zip(("pass", "pass l2", "pass l2 l5"), t["how"]))
+    legend = ('<ul class="tree-legend">'
+              f'<li>{leaf_icon("", "還沒長")}</li><li>{leaf_icon("seen", "看完了")}</li>'
+              f'<li>{leaf_icon("pass", "作業全對，等回顧題")}</li><li>{leaf_icon("pass l2 l5", "長出來了")}</li></ul>')
     lists = []
-    for _no, name, items in tree_levels(nodes):
+    for _no, name, items in levels:
         rows = []
         for x in items:
             href = ctx.href(x["id"], depth)
@@ -1106,10 +1138,6 @@ def tree_page(ctx: Ctx) -> str:
             rows.append(f'<li data-id="{e(x["id"])}"><span class="num">{e(x["id"])}</span>'
                         f'<span class="body">{title}</span><span class="tree-state"></span></li>')
         lists.append(f'<h3>{e(name)}</h3><ol class="tree-list">{"".join(rows)}</ol>')
-    legend = ('<ul class="tree-legend">'
-              f'<li>{LEGEND_ICONS["bud"]}<span>小芽：首頁課表打勾「看完了」（只記在這個瀏覽器）</span></li>'
-              f'<li>{LEGEND_ICONS["wait"]}<span>虛線葉：作業全對，等改天答對回顧題</span></li>'
-              f'<li>{LEGEND_ICONS["leaf"]}<span>綠葉：長出來了</span></li></ul>')
     body = f"""<div class="wrap tree-page">
 <nav class="crumbs" aria-label="目前位置"><ol>
 <li><a href="../">{e(ctx.cfg['course_name'])}</a></li>
@@ -1117,23 +1145,29 @@ def tree_page(ctx: Ctx) -> str:
 </ol></nav>
 <h1>{e(t['h1'])}</h1>
 <p class="lead">{inline(t['lead'], ctx, depth)}</p>
-<p class="tree-summary" id="tree-summary" role="status">這裡還沒有你的紀錄，下面是整門課的樹，葉子都還沒長。照「怎麼看到你自己的樹」做，就會畫上你的葉子。</p>
+<div class="tree-layout">
 <figure class="tree-fig">
 {tree_svg(nodes)}
 <figcaption>{legend}</figcaption>
 </figure>
+<section class="tree-side" aria-labelledby="h-mine">
+<h2 id="h-mine">你的進度</h2>
+<p class="tree-big" id="tree-summary" role="status"><strong id="tree-count">0</strong> 片葉子<span class="of">（全部 {total} 片）</span></p>
+<p class="tree-note" id="tree-note">{inline(t['empty'], ctx, depth)}</p>
+<ul class="tree-levels">{meters}</ul>
+<h3 class="tree-get-h">怎麼看到你自己的樹</h3>
+{term_panel("uv run check.py tree", "在課程資料夾打")}
+<p>{inline(t['get'], ctx, depth)}</p>
+<p class="sub-note">{inline(t['privacy'], ctx, depth)}</p>
+<p class="tree-forget" hidden><button type="button" class="btn small" id="tree-forget">這台裝置不要記住我的樹</button></p>
+</section>
+</div>
 <div class="article">
 <section aria-labelledby="h-how">
 <h2 id="h-how">葉子怎麼長出來</h2>
-<ol class="notes-list">{how}</ol>
+<ol class="tree-steps">{steps}</ol>
 <p>{inline(t['how_why'], ctx, depth)}</p>
-</section>
-<section aria-labelledby="h-get">
-<h2 id="h-get">怎麼看到你自己的樹</h2>
-<p>{inline(t['get'], ctx, depth)}</p>
-<p class="sub-note">{inline(t['privacy'], ctx, depth)}</p>
 <p>{inline(t['watch_note'], ctx, depth)}</p>
-<p class="tree-forget" hidden><button type="button" class="btn" id="tree-forget">這台裝置不要記住我的樹</button></p>
 </section>
 <details class="tree-detail">
 <summary>每一課的葉子（{len(nodes)} 課）</summary>

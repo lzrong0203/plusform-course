@@ -169,9 +169,10 @@
 
   var rows = {}, lis = document.querySelectorAll('.tree-list li[data-id]'), i;
   for (i = 0; i < lis.length; i++) rows[lis[i].getAttribute('data-id')] = lis[i];
-  var nodes = svg.querySelectorAll('.node'), leaves = 0, passed = 0, seen = 0, total = nodes.length * 2;
+  var nodes = svg.querySelectorAll('.node[data-id]'), leaves = 0, passed = 0, seen = 0;
+  var lvLeaves = {}, lvTotal = {};
   for (i = 0; i < nodes.length; i++) {
-    var id = nodes[i].getAttribute('data-id');
+    var id = nodes[i].getAttribute('data-id'), lv = nodes[i].getAttribute('data-lv');
     var v = data && data.s[id] ? data.s[id] : 0;
     var isSeen = done.indexOf(id) >= 0;
     var n = (v & 2 ? 1 : 0) + (v & 4 ? 1 : 0);
@@ -180,29 +181,37 @@
     nodes[i].classList.toggle('l5', !!(v & 4));
     nodes[i].classList.toggle('seen', isSeen);
     leaves += n;
+    lvLeaves[lv] = (lvLeaves[lv] || 0) + n;
+    lvTotal[lv] = (lvTotal[lv] || 0) + 2;
     if (v & 1) passed += 1;
     if (isSeen) seen += 1;
     var li = rows[id];
     if (li) {
-      var text = n === 2 ? '兩片葉子都長了' : n === 1 ? '長了 1 片葉子' : (v & 1) ? '作業全對，等回顧題' : isSeen ? '看完了（小芽）' : '';
-      li.querySelector('.tree-state').textContent = text;
+      li.querySelector('.tree-state').textContent =
+        n === 2 ? '兩片葉子都長了' : n === 1 ? '長了 1 片葉子' : (v & 1) ? '作業全對，等回顧題' : isSeen ? '看完了' : '';
       li.classList.toggle('grown', n > 0);
     }
   }
+  for (var key in lvTotal) {
+    var bar = document.querySelector('[data-lv-bar="' + key + '"]');
+    var cnt = document.querySelector('[data-lv-cnt="' + key + '"]');
+    if (bar) bar.style.width = Math.round(100 * lvLeaves[key] / lvTotal[key]) + '%';
+    if (cnt) cnt.textContent = lvLeaves[key] + '／' + lvTotal[key] + ' 片';
+  }
 
-  var summary = document.getElementById('tree-summary');
+  var count = document.getElementById('tree-count'), note = document.getElementById('tree-note');
+  if (count) count.textContent = String(leaves);
   var msg = '';
   if (data) {
-    var day = data.d ? (+data.d.slice(5, 7)) + '/' + (+data.d.slice(8, 10)) + ' ' : '';
-    msg = '這是你 ' + day + '的樹：長了 ' + leaves + ' 片葉子（全部 ' + total + ' 片）' +
-      (passed ? '，作業全對 ' + passed + ' 課' : '') + '。' +
-      (leaves ? '' : '第一片葉子要等作業全對、再上兩課以後，改天答對回顧題。');
+    var day = data.d ? (+data.d.slice(5, 7)) + '/' + (+data.d.slice(8, 10)) : '';
+    msg = (day ? '這是你 ' + day + ' 的樹' : '這是你的樹') + (passed ? '：作業全對 ' + passed + ' 課。' : '。') +
+      (leaves ? '' : '第一片葉子，要等作業全對、再上兩課以後，改天答對回顧題。');
   } else if (seen) {
-    msg = '你在這個瀏覽器標了 ' + seen + ' 課看完了，先畫成小芽。在課程資料夾打 uv run check.py tree，就會畫上你的葉子。';
+    msg = '你在這個瀏覽器標了 ' + seen + ' 課看完了，小枝上先冒出芽。打下面這行指令，就會畫上你的葉子。';
   }
-  if (msg && summary) summary.textContent = msg;
+  if (msg && note) note.textContent = msg;
   var title = document.getElementById('tree-title');
-  if (msg && title) title.textContent = '技能樹：' + msg;
+  if (title && (data || seen)) title.textContent = '技能樹：長了 ' + leaves + ' 片葉子。' + msg;
 
   var forget = document.getElementById('tree-forget');
   if (forget && store && store.getItem(TREE)) {

@@ -18,9 +18,9 @@
   --r1: #f28c28; --r1-ink: #9a4f0c;
   --r2: #7cc8ee; --r2-ink: #1b6e9e;
   --r3: #14a39a; --r3-ink: #0b6e66;
-  /* 技能樹：枝幹用影片片尾 TreeArt 的木色；葉子綠（字色 --leaf-ink 在紙上 5.9） */
-  --wood: #b9ae9c;
-  --leaf: #2b8a3e; --leaf-ink: #1f6f30; --leaf-soft: #c3eacb;
+  /* 技能樹：暖木色枝幹、外框色卡片上的淡葉形；長出來的葉子綠（字色 --leaf-ink 在紙上 5.9） */
+  --wood: #a58e72; --mound: #e3dbcc;
+  --leaf-ghost: #e0d7c6; --leaf-wait: #c2dfb2; --leaf: #3f9a50; --leaf-vein: #a9d7a3; --leaf-ink: #1f6f30;
   /* 終端機（黑框） */
   --term-bg: #24221f;
   --term-ink: #f1ece2;
@@ -46,8 +46,8 @@
     --r1-ink: #f4a259;
     --r2-ink: #8ccff0;
     --r3-ink: #4cc9be;
-    --wood: #6b6358;
-    --leaf: #5cbf73; --leaf-ink: #8fdc9f; --leaf-soft: #23402b;
+    --wood: #7d6c58; --mound: #2c2926;
+    --leaf-ghost: #37332d; --leaf-wait: #35503a; --leaf: #5cbf73; --leaf-vein: #2f6b3c; --leaf-ink: #8fdc9f;
     --term-bg: #0e0d0c;
     --term-ink: #ede8df;
     --ok: #6fd08c;
@@ -439,24 +439,47 @@ details.notes > summary:hover { background: var(--hl); }
 @media (min-width: 40rem) { .pager .next { text-align: right; } }
 .sources { font-size: 0.88rem; color: var(--sub); }
 
-/* ---------- 技能樹（/tree/）：build.py 畫好整棵樹，site.js 照你的紀錄換 class；沒有動畫 ---------- */
-.tree-summary { max-width: 46rem; font-weight: 700; border-left: 4px solid var(--leaf); padding: 0.2rem 0 0.2rem 0.9rem; }
-.tree-fig { margin: 1.5rem 0 2.5rem; }
-svg.tree { display: block; width: 100%; max-width: 44rem; height: auto; margin: 0 auto; }
-svg .trunk, svg .branch { fill: var(--wood); stroke: none; }
-svg .ground { fill: none; stroke: var(--line-strong); stroke-width: 2; stroke-linecap: round; }
-svg .nub { fill: var(--line-strong); opacity: 0.7; }
-svg .bud { display: none; fill: var(--leaf-soft); stroke: var(--leaf); stroke-width: 2; }
-svg .leaf { display: none; fill: var(--paper); stroke: var(--sub); stroke-width: 2; stroke-dasharray: 4 3; }
-svg .lv-label { font-family: var(--sans); font-size: 24px; font-weight: 700; fill: var(--ink); }
-.node.seen .bud, svg .bud.on { display: inline; }
-.node.pass .leaf, svg .leaf.on { display: inline; }
+/* ---------- 技能樹（/tree/）：build.py 畫好整棵樹（每片葉子的位置都先畫成淡葉形），site.js 照你的紀錄換 class；沒有動畫 ---------- */
+.tree-layout { display: grid; gap: 1.5rem 3rem; margin: 1.5rem 0 2.5rem; }
+@media (min-width: 60rem) { .tree-layout { grid-template-columns: minmax(0, 1.2fr) minmax(19rem, 0.8fr); align-items: start; } }
+.tree-fig { margin: 0; background: var(--frame); border-radius: 16px; padding: 1.25rem 1rem 1rem; }
+svg.tree { display: block; width: 100%; max-width: 36rem; height: auto; margin: 0 auto; }
+svg .wood { fill: var(--wood); }
+svg .mound { fill: var(--mound); }
+svg .twig { fill: none; stroke: var(--wood); stroke-width: 2.4; stroke-linecap: round; }
+svg .leaf path { fill: var(--leaf-ghost); }
+svg .leaf .vein { fill: none; stroke: none; stroke-width: 1.4; stroke-linecap: round; }
+svg .bud { display: none; fill: var(--leaf); }
+svg .sprout .leaf path { fill: var(--leaf-wait); }
+.node.seen .bud { display: inline; }
 .node.pass .bud { display: none; }
-.node.l2 .leaf.s2, .node.l5 .leaf.s5, svg .leaf.grown { display: inline; fill: var(--leaf); stroke: var(--leaf-ink); stroke-dasharray: none; }
-.tree-legend { list-style: none; padding: 0; margin: 1rem auto 0; max-width: 44rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem 1.5rem; font-size: 0.95rem; color: var(--sub); }
-.tree-legend li { display: flex; align-items: center; gap: 0.5rem; }
-.tree-legend svg { flex-shrink: 0; }
+.node.pass .leaf path { fill: var(--leaf-wait); }
+.node.l2 .leaf.s2 path, .node.l5 .leaf.s5 path { fill: var(--leaf); }
+.node.l2 .leaf.s2 .vein, .node.l5 .leaf.s5 .vein { fill: none; stroke: var(--leaf-vein); }
+svg .lv-pill rect { fill: var(--ink); }
+svg .lv-pill text { fill: var(--paper); font-family: var(--sans); font-size: 22px; font-weight: 800; letter-spacing: 0; }
+.tree-legend { list-style: none; padding: 0; margin: 0.75rem 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem 1.25rem; font-size: 0.9rem; color: var(--sub); }
+.tree-legend li { display: flex; align-items: center; gap: 0.2rem; }
+.tree-legend svg { width: 34px; height: 31px; flex-shrink: 0; }
+.tree-side h2 { margin-top: 0; }
+.tree-big { margin: 0 0 0.25rem; font-size: 1.1rem; font-weight: 700; }
+.tree-big strong { font-size: 3rem; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; margin-right: 0.15em; }
+.tree-big .of { font-weight: 400; color: var(--sub); font-size: 0.95rem; }
+.tree-note { margin: 0 0 1rem; }
+.tree-levels { list-style: none; padding: 0; margin: 0 0 1.75rem; }
+.tree-levels li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 0.15rem 1rem; padding: 0.5rem 0; border-bottom: 1px solid var(--line); }
+.tree-levels .meter { grid-column: 1 / -1; }
+.tree-levels .meter span { width: 0; background: var(--leaf); }
+.tree-levels .lv-name { font-weight: 700; }
+.tree-levels .lv-cnt { font-size: 0.95rem; color: var(--sub); font-variant-numeric: tabular-nums; }
+.tree-get-h { margin: 0 0 0.5rem; font-size: 1.1rem; }
 .sub-note { color: var(--sub); font-size: 0.95rem; }
+.tree-forget .btn { font-size: 0.9rem; }
+.tree-steps { list-style: none; padding: 0; margin: 0 0 1.25rem; display: grid; gap: 0.75rem; }
+@media (min-width: 40rem) { .tree-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.tree-steps li { display: flex; gap: 0.6rem; align-items: flex-start; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.75rem 0.9rem; }
+.tree-steps li p { margin: 0; font-size: 0.98rem; }
+.tree-steps svg { flex-shrink: 0; }
 .tree-detail { margin: 2rem 0; }
 .tree-detail summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
 .tree-list { list-style: none; padding: 0; margin: 0 0 1.25rem; }
