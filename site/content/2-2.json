@@ -1,0 +1,125 @@
+{
+ "_說明": "2-2 課頁的文字（手寫），照 content/2-1.json 的範本與 DESIGN.md「課頁導流原則」寫。影片 ID、章節、作業、依據由 build.py 從 videos.json（sync 產生）與說明欄、README 帶入；影片公開前 site.json 已經列了這課也沒關係，產生網站時會先跳過，check 用製作稿的說明欄暫代。五個猜題站都收（① pyproject.toml 會多什麼、① .venv 刪掉怎麼裝回來、② 家教說 .venv 會冒出來對嗎、③ 送出以後它會怎麼裝 rich（v13 新站）、③ uv pip install 的套件換到乾淨複本）；兩個換你做不收。思考站的字照 course/production/2-2/script.json 的站卡（選項照站卡原字）。quiz 的 t＝題目畫面第一次出現那句的開口秒數取整數減 1（c202 v14 時間軸 s032 246.45、s047 353.71、s071 579.71、s085 709.76、s099 847.19；時間軸再改版要重對）。這課沒放範例程式：作業是查套件、裝套件與交辦。2026-12-05 準備（v9 第二階段）；2026-12-08 v13 加第 7 站、t 重對；12-08 深夜 v14 t 重對。",
+ "updated": "2026-12-08",
+ "seo_title": "Python 套件教學：用 uv add 裝套件，pyproject.toml、uv.lock、.venv 哪些要存？",
+ "title_suffix": "｜Python 零基礎課 2-2",
+ "h1": "Python 套件教學：用 uv add 裝套件，pyproject.toml、uv.lock、.venv 哪些要存？",
+ "meta_description": "免費 Python 零基礎教學 2-2：第一次裝別人寫好的套件 rich。裝之前到 PyPI 查名字、維護者、最近一次發布；裝的時候一律用 uv add，看懂 pyproject.toml、uv.lock 和 .venv 各是什麼；交給 AI 裝的套件，看它執行的指令、在乾淨複本上跑過才收。附影片章節、思考站題目與作業。",
+ "teaches": [
+  "到 PyPI 查套件：名字、維護者、最近一次發布",
+  "用 uv add 裝套件，看懂 pyproject.toml 和 uv.lock",
+  "哪些檔要存進存檔點",
+  "在乾淨複本上驗收 AI 裝的套件"
+ ],
+ "homework_minutes": 45,
+ "watch_tip": "**先看影片、先猜再看。**影片裡出現「思考站」就按暫停，想好再看答案。",
+ "learn": [
+  "**第一次裝別人寫好的套件**：先到 PyPI 查清楚，裝的時候一律用 uv add，看懂 pyproject.toml 和 uv.lock。",
+  "交給 agent 裝套件以後，看它執行的指令，在乾淨複本上跑過才收。"
+ ],
+ "quiz_intro": "先在紙上寫下答案，再按「從影片看這一題」，一兩分鐘內揭曉。這一頁不放解答。",
+ "quiz": [
+  {
+   "t": 245,
+   "q": "打 uv add rich 以後，pyproject.toml 會多什麼？",
+   "lead": "現在最下面一行是 dependencies = []：",
+   "code_label": "在帳本的終端機打",
+   "code": "uv add rich",
+   "options": [
+    "在 dependencies 裡多一行 rich",
+    "最上面多一行 import rich",
+    "什麼都不多，只是裝進電腦"
+   ],
+   "spoilers": [
+    "rich>=15.0.0",
+    "大於等於 15.0.0"
+   ]
+  },
+  {
+   "t": 352,
+   "q": ".venv 刪掉了，怎麼裝回來？",
+   "code_label": "在帳本的終端機打",
+   "code": "rm -rf .venv",
+   "options": [
+    "打 uv sync",
+    "到 PyPI 網頁一個一個下載",
+    "從存檔點把 .venv 拿回來"
+   ],
+   "spoilers": [
+    "照 uv.lock 把套件裝回來",
+    "建了一個新的 .venv"
+   ]
+  },
+  {
+   "t": 578,
+   "q": "家教說 .venv 每次都會冒出來，對嗎？",
+   "lead": "家教的最後一題：",
+   "code_label": "家教",
+   "code_kind": "file",
+   "code": "每次檢查狀態時 .venv 都會冒出來，怎麼讓 Git 一直忽略它？",
+   "options": [
+    "對：要自己寫一個 .gitignore",
+    "對：要把 .venv 刪掉",
+    "不對：uv 已經放了 .gitignore，它不會冒出來"
+   ],
+   "spoilers": [
+    "internal .gitignore",
+    "git 本來就不收它"
+   ]
+  },
+  {
+   "t": 708,
+   "q": "送出以後，它會怎麼裝 rich？",
+   "code_label": "熊交辦的話（節錄）",
+   "code_kind": "file",
+   "code": "背景：rich 已經用 uv add 裝好了\n限制：只改 report.py；套件一律用 uv add，不用 pip",
+   "options": [
+    "用 pip 再裝一次 rich",
+    "直接用裝好的 rich",
+    "用 uv add 再裝一次 rich"
+   ],
+   "spoilers": [
+    "沒有另外裝",
+    "它先讀了 report.py"
+   ]
+  },
+  {
+   "t": 846,
+   "q": "在熊的電腦跑得起來。換到乾淨複本呢？",
+   "lead": "範例示意：改用 prettytable，這樣裝的：",
+   "code_label": "它執行的指令",
+   "code": "uv pip install prettytable",
+   "options": [
+    "一樣跑得起來",
+    "跑不起來，找不到 prettytable",
+    "uv 會自動補進 pyproject.toml"
+   ],
+   "spoilers": [
+    "沒寫進 pyproject.toml",
+    "過了五題"
+   ]
+  }
+ ],
+ "homework_lead": "作業在課程資料夾（0-7 用 git clone 下載過）。在終端機打這三行，把這課的起點檔複製到你的帳本：",
+ "homework_rows": [
+  "第①圈：查 rich、寫 pypi.md；uv add rich；刪掉 .venv 再裝回來。",
+  "第②圈：deps.txt 三題，套件寫在哪裡、換一台電腦會怎樣。",
+  "第③圈：先存檔再交給 agent；看它怎麼裝套件、跑檢查，寫 decision.md，收了再存檔。"
+ ],
+ "windows": "指令在 Git Bash 照打（安裝見 0-W），⌘ 換成 Ctrl；打開 Chat 是 Ctrl＋Alt＋I。",
+ "homework_ask": "**第③圈交件前問自己：**換一個沒有 .venv 的地方，也跑得起來嗎？",
+ "key_points": [
+  "裝之前到 PyPI 查：名字拼對沒、誰在維護、最近一次發布、原始碼在哪。",
+  "uv add 在 pyproject.toml 寫範圍 rich>=15.0.0，uv.lock 記確切版本。",
+  "pyproject.toml、uv.lock 要存；.venv 不用存（uv 放了 .gitignore）。",
+  "用 uv pip install 裝的套件沒寫進 pyproject.toml，乾淨複本上找不到。"
+ ],
+ "supplement": "PyPI 與 uv 官方文件原句、沙盒實跑的輸出、家教的完整對話",
+ "reference": [
+  {
+   "text": "report.py 改成表格的正確版",
+   "path": "lessons/2-2/reference/report.py",
+   "note": "做完作業再看"
+  }
+ ]
+}

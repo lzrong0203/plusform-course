@@ -1,6 +1,6 @@
 {
  "_說明": "由 site/build.py sync 從製作專案產生（只收已公開的課），手改會被蓋掉。",
- "synced_at": "2026-12-06T10:10+08:00",
+ "synced_at": "2026-12-09T01:06+08:00",
  "lessons": {
   "0-0": {
    "youtube_id": "WXXZDcxTIgI",
@@ -2583,6 +2583,73 @@
     "before": "在課程資料夾打 git pull，再打 uv run check.py start 2-1，把作業複製到帳本的 lessons/2-1。已經會 Python 基礎、想從第 2 級開始：先看 0-5 到 0-7 裝好工具、建好帳本（約 30 分鐘），再回來這一課；完全沒寫過程式就從 0-1 課程導覽開始。",
     "windows": "指令在 Git Bash 照打（安裝見 0-W），⌘ 換成 Ctrl；打開 Chat 是 Ctrl+Alt+I（Mac 是 ⌃⌘I）。",
     "sources": "GitHub Docs（Creating an account on GitHub、Configuring two-factor authentication、Setting your commit email address、Email addresses reference、Plans for GitHub Copilot）、VS Code 官方文件（Set up GitHub Copilot、Manage approvals and permissions、Review and revert agent changes、Trust and safety、Choose an agent harness），2026-11-19 擷取、12-04 再核對；git config 在練習用的資料夾實際跑過。影片裡操作 agent 的畫面（Chat 選單、第③圈交辦到按 Keep）是 VS Code 1.149（2026-12-05 錄）：Chat 下面 Agent、Copilot、Interactive、Manual permissions 都維持預設，同意鍵叫 Allow Once；登入 Copilot 的示範和其他 VS Code 畫面是 1.146（2026-11-19 錄）。之後的版本名字可能不一樣，一樣維持預設。"
+   }
+  },
+  "2-2": {
+   "youtube_id": "F-ohKkfwc3A",
+   "published_at": "2026-12-09T01:06:00+08:00",
+   "duration_s": 1044.97,
+   "yt_title": "Python 套件教學：用 uv add 裝套件，pyproject.toml、uv.lock、.venv 哪些要存？｜AI 時代的 Python 零基礎課 2-2",
+   "desc": {
+    "intro": "Python 套件教學：這一課第一次裝別人寫好的套件。熊的月報多了「日用品」，三個字的分類讓 2-1 的寫法對不齊了，我們用套件 rich 畫表格。裝之前先到 PyPI 查（官方說念 pie pea eye，跟另一個專案 PyPy、跟 PyPy 熊都不一樣）：名字拼對了沒、誰在維護、最近一次發布、原始碼在哪裡。PyPI 任何人都可以放套件、放上去之前也不審查，AI 給你的套件名一樣要查。裝的時候一律用 uv add：打完 uv add rich，pyproject.toml 會多什麼？uv.lock 記了什麼？.venv 刪掉了，要怎麼裝回來？第②圈請 AI 家教用問題帶我們想 uv.lock 要不要存，它最後一題說 .venv 每次都會冒出來，這句對嗎？第③圈交給 Copilot 的 agent 把報表改成表格，再驗收它怎麼裝套件：送出以後它會怎麼裝 rich？用 uv pip install 裝的套件，在熊的電腦跑得起來，換到乾淨複本呢？影片裡都先猜，再跑給你看。",
+    "chapters": [
+     [
+      0,
+      "0:00",
+      "這一課要解決的問題：日用品那一行歪了"
+     ],
+     [
+      59,
+      "0:59",
+      "前情提要"
+     ],
+     [
+      87,
+      "1:27",
+      "第①圈 套件是什麼、PyPI 怎麼查"
+     ],
+     [
+      228,
+      "3:48",
+      "第①圈 uv add、pyproject.toml、uv.lock、.venv"
+     ],
+     [
+      444,
+      "7:24",
+      "第②圈 家教出題：uv.lock 為什麼要存"
+     ],
+     [
+      642,
+      "10:42",
+      "第③圈 交給 agent，驗收它怎麼裝套件"
+     ],
+     [
+      815,
+      "13:35",
+      "第③圈 乾淨複本：uv pip install 的套件會怎樣"
+     ],
+     [
+      968,
+      "16:08",
+      "作業"
+     ],
+     [
+      1004,
+      "16:44",
+      "技能樹與下一課"
+     ]
+    ],
+    "homework_heading": "作業（大約 45 分鐘；完整步驟在課程資料夾的 lessons/2-2/README.md）",
+    "homework": [
+     "一、第①圈：到 PyPI 查 rich、寫 pypi.md；uv add rich，看 pyproject.toml 和 uv.lock；刪掉 .venv 再裝回來。",
+     "二、第②圈：deps.txt 3 題（哪一份 pyproject 少了依賴、同學裝到的版本、uv pip install 的套件在乾淨複本會怎樣）。",
+     "三、第③圈：先按存檔點，再請 Copilot 的 agent 用 rich 把報表改成表格（套件一律用 uv add），看它怎麼裝套件、跑檢查，寫 decision.md，收了再按一個存檔點。用聊天版 AI 的同學：一樣先按存檔點，把 report.py 和交辦的話一起貼給 AI，改好的程式貼回 report.py，再自己用 uv run 跑報表。",
+     "做完回到課程資料夾打 uv run check.py 2-2（它會在乾淨複本上打 uv sync --locked 再跑你的 report.py）。"
+    ],
+    "stations": "影片裡有七個思考站：出現「思考站」或「換你做」的時候可以按暫停，想好、做完再回來看答案。",
+    "before": "在課程資料夾打 git pull，再打 uv run check.py start 2-2，把作業複製到帳本的 lessons/2-2。第一次看這門課：課程資料夾和帳本在 0-5 到 0-7 建好（從 0-1 課程導覽開始看最完整）。",
+    "windows": "指令在 Git Bash 照打（安裝見 0-W），⌘ 換成 Ctrl。",
+    "sources": "PyPI 官方文件（docs.pypi.org：首頁、PyPI Basics、Common Security Attacks、Assessing Source Code Security）、pypi.org 的 rich 頁、uv 官方文件（Project structure and files、Working on projects、Managing dependencies、Locking and syncing），2026-11-19 擷取、2026-12-04 再核對；uv add、uv sync、uv tree、uv pip install 在練習用的資料夾實際跑過（uv 0.13.8，12-04 再跑一次結果一樣，rich 還是 15.0.0）。"
    }
   }
  }

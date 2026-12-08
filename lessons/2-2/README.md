@@ -1,5 +1,7 @@
 # 2-2　套件與虛擬環境：uv add、pyproject、uv.lock
 
+> 影片：https://youtu.be/F-ohKkfwc3A｜網頁版：https://lzrong0203.github.io/plusform-course/2-2/
+
 這課大約 45 分鐘。三圈比例 45／30／25。Windows 同學：指令在 Git Bash 照打，⌘ 換成 Ctrl（安裝見 0-W）。
 要會的：uv 專案與 uv run（0-5）、存檔點（0-7）、import（1-21）、class 的方法（1-24）、2-1 的交辦與核准（先存檔、指令看懂才按同意）。
 
@@ -55,26 +57,28 @@ rm -rf .venv
 uv sync
 ```
 
-`.venv` 是真的裝好套件的資料夾（虛擬環境）。刪掉以後，`uv sync` 照 uv.lock 一模一樣裝回來。所以 `.venv` 不用存：uv 在 `.venv` 裡放了一個 `.gitignore`，git 本來就不收它。
+`rm -rf` 刪掉的東西不會進垃圾桶：打完 `rm -rf .venv` 先看清楚是帳本裡的 `.venv`，再按 Enter。`.venv` 是真的裝好套件的資料夾（虛擬環境）。刪掉以後，`uv sync` 照 uv.lock 一模一樣裝回來。所以 `.venv` 不用存：uv 在 `.venv` 裡放了一個 `.gitignore`，git 本來就不收它。
 
-**第②圈：跟 AI 學（`deps.txt`）。** 問家教：「uv.lock 為什麼要放進存檔點？」先說你的想法，再聽它講；它說得對不對，用 uv 官方文件對一次。再做 `deps.txt` 3 題。
+**第②圈：跟 AI 學（`deps.txt`）。** 問家教：「uv.lock 為什麼要放進存檔點？」先說你的想法，再聽它講；它說得對不對，用 uv 官方文件對一次。再做 `deps.txt`：先填前兩題；第 3 題考的是第③圈的事（`uv pip install` 裝的套件到乾淨複本會怎樣），先猜一個，看完第③圈再回來核對、存檔。
 
 **第③圈：存檔，交給 agent，驗收它怎麼裝套件。**
 
 1. 先按存檔點（原始碼控制面板，說明寫「交辦前」）。pyproject.toml、uv.lock 也一起存。
-2. 在 Chat 選 Agent，交辦：
+2. 在右邊的 Chat 輸入框下面選 Agent，其他選單維持預設（影片是 VS Code 1.149：harness 是 Copilot、Interactive、權限 Manual permissions；舊版寫 Local 的那一格最晚 2027 年 2 月移除，一樣維持預設），貼上交辦的話，看一遍沒貼錯再送出：
 
 > 把 lessons/2-2/report.py 印出來的月報改成表格：用 rich 的 Table，分類靠左、金額靠右，日用品那一行也要對齊。rich 已經用 uv add 裝好了，只改 report.py。套件一律用 uv add，不要用 pip；要裝別的套件，先問我。改完用 uv run 跑一次給我看。
 
-3. 它要執行指令時會先問你。**一個一個看懂再按同意**；它要裝套件，看它打的是不是 `uv add`。`pip install`、`uv pip install` 按拒絕，問它為什麼不用 uv add。
+用聊天版 AI 的同學：一樣先按存檔點，把 report.py 和上面這段話一起貼給 AI，改好的程式貼回 report.py，再自己跑報表（步驟 6 的指令）；接著照步驟 4、5 驗收。
+
+3. 它要執行指令時會先問你（標題寫 Run in terminal，按鈕是 **Allow Once**（只同意這一次）、**Skip**（拒絕）、**Explain**（請它解釋）；看狀態的唯讀指令，例如 git status，它可能不問就直接跑）。**一個一個看懂再按同意**；它要裝套件，看它打的是不是 `uv add`。`pip install`、`uv pip install` 按拒絕，問它為什麼不用 uv add。
 4. 驗收它怎麼裝套件：在原始碼控制面板看 pyproject.toml、uv.lock 有沒有變。變了，是它用 uv add 加的嗎？加了什麼？
 5. 跑檢查（`uv run check.py 2-2`）：它會把你的 pyproject.toml、uv.lock、report.py 複製到一個沒有 .venv 的乾淨資料夾，打 `uv sync --locked` 重新裝一次，再跑 report.py。在你電腦跑得起來不算數，乾淨複本跑得起來才算。
-6. 決定收不收，寫在 `decision.md`。收了，按 Keep，再按一個存檔點（說明寫「報表表格」）。
+6. 它說跑過了，自己在終端機再打一次 `uv run lessons/2-2/report.py` 看表格。決定收不收，寫在 `decision.md`。收了，按 Keep（輸入框上面改檔清單那一條），再按一個存檔點（說明寫「報表表格」）。
 
 ## 2. 提示
 
 - **pyproject.toml、uv.lock、.venv 差在哪：** pyproject.toml 是你寫給 uv 的需求單（要 rich，15.0.0 以上）；uv.lock 是 uv 記下的確切版本（rich 15.0.0，還有它需要的每個套件）；.venv 是照 uv.lock 真的裝好的套件。前兩個要存進存檔點，.venv 不用（uv 官方文件：uv.lock should be checked into version control；不建議把 .venv 放進版本控制）。
-- **uv.lock 不要手改：** 它由 uv 管理（官方文件：managed by uv and should not be edited manually）。要加套件打 `uv add`，要拿掉打 `uv remove`。
+- **uv.lock 不要手改：** 它由 uv 管理（官方文件：managed by uv and should not be edited manually）。要加套件打 `uv add`，要拿掉打 `uv remove`、空一格，再接套件名（例如 `uv remove rich`）。
 - **uv sync 會拿掉沒記在 uv.lock 的套件：** 用 `pip install` 或 `uv pip install` 裝進 .venv 的套件，下次打 `uv sync` 就被拿掉（官方文件：uv sync 預設 exact，會移除沒被選進來的套件）。
 - **`uv sync --locked`：** uv.lock 跟 pyproject.toml 對不上（例如手改了 pyproject.toml），就停下來報錯，不會偷偷更新 uv.lock。check 的乾淨複本用的就是它。
 - **uv tree：** 想看 rich 又需要哪些套件，打 `uv tree`，會畫出一棵樹。
@@ -142,4 +146,4 @@ $ uv run lessons/2-2/report.py
 
 check 全對就算這課過了，它會記在你帳本的 `.check/` 裡，不用上傳。在 VS Code 按一個存檔點（說明寫「2-2 完成」）。
 
-技能樹上這課的葉子，要過兩課以後、改天答對回顧題才會長出來。補充說明（uv、PyPI 官方文件的原文、影片裡家教的完整對話、agent 實際做了什麼）在 `補充.md`。
+作業全對以後，它會接著出前面幾課的回顧題（例如 1-27）：那一課不是今天才過的，答對了，那一課的葉子就長出來。打 `uv run check.py tree` 看你自己的技能樹。這課自己的葉子，要過兩課以後、改天答對回顧題才會長出來。補充說明（uv、PyPI 官方文件的原文、影片裡家教的完整對話、agent 實際做了什麼）在 `補充.md`。
