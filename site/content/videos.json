@@ -1,6 +1,6 @@
 {
  "_說明": "由 site/build.py sync 從製作專案產生（只收已公開的課），手改會被蓋掉。",
- "synced_at": "2026-12-09T13:29+08:00",
+ "synced_at": "2026-12-09T16:33+08:00",
  "lessons": {
   "0-0": {
    "youtube_id": "WXXZDcxTIgI",
@@ -2714,9 +2714,81 @@
      "做完回到課程資料夾打 uv run check.py 2-3（它會拿你的測試去跑正確版和每一個壞版本）。"
     ],
     "stations": "影片裡有七個思考站：出現「思考站」或「換你做」的時候可以按暫停，想好、做完再回來看答案。",
-    "before": "在課程資料夾打 git pull，再打 uv run check.py start 2-3，把作業複製到帳本的 lessons/2-3。第一次看這門課：課程資料夾和帳本在 0-5 到 0-7 建好（從 0-1 課程導覽開始看最完整）。",
+    "before": "在課程資料夾打 git pull，再打 uv run check.py start 2-3，把作業複製到帳本的 lessons/2-3。第一次看這門課：課程資料夾和帳本在 0-5 到 0-7 建好。",
     "windows": "指令在 Git Bash 照打（安裝見 0-W），⌘ 換成 Ctrl。",
     "sources": "pytest 官方文件（docs.pytest.org：Get Started、Good Integration Practices、How to parametrize、How to monkeypatch）、Python 官方文件的 decorator 詞條、uv 官方文件（Managing dependencies 的 development dependencies），2026-11-19 擷取、2026-12-05 再核對；uv add --dev pytest、uv run pytest、check 2-3 在練習用的資料夾實際跑過（uv 0.13.8、pytest 9.2.0）。"
+   }
+  },
+  "2-4": {
+   "youtube_id": "ijy2EgTL1zY",
+   "published_at": "2026-12-09T16:32:00+08:00",
+   "duration_s": 1137.53,
+   "yt_title": "Python CSV 與 JSON 教學：備註有逗號、民國年、千分位，對帳單怎麼匯入？｜AI 時代的 Python 零基礎課 2-4",
+   "desc": {
+    "intro": "Python CSV 與 JSON 教學：這一課用 Python 內建的 csv 和 json 模組，解決 1-23 留下來的問題：帳存成用逗號隔開的文字檔，備註裡有逗號，讀回來就壞了。csv 模組存的時候，有逗號的那一格會怎麼存？DictReader 讀回來，每一列是一個 dict；設定存成 JSON，加上 ensure_ascii=False，中文才會照原樣存。接著匯入一份練習用的銀行對帳單（課程編的假資料）：明明有那一欄，程式卻跳出 KeyError，為什麼？民國年用 re 換成西元年，千分位的逗號、只有逗號的空白列一個一個處理。第②圈問家教有沒有更省事的做法：熊問了 pandas，這一課要不要裝？我們在練習用的資料夾實際裝了一次，看它會多裝什麼。第③圈先手算各分類的合計、寫成驗收測試，再交給 Copilot 的 agent 寫匯入程式：它寫的版本留著退款的負號（課程放的 AI 範例會丟掉），兩個測試都過，check 的三份新對帳單也都匯入正確。",
+    "chapters": [
+     [
+      0,
+      "0:00",
+      "這一課要解決的問題：備註有逗號就讀不回來"
+     ],
+     [
+      55,
+      "0:55",
+      "開始之前：只用假資料練習"
+     ],
+     [
+      79,
+      "1:19",
+      "第①圈 csv 存帳、讀帳"
+     ],
+     [
+      237,
+      "3:57",
+      "第①圈 設定存成 JSON"
+     ],
+     [
+      312,
+      "5:12",
+      "第①圈 對帳單：BOM、民國年、千分位、空白列"
+     ],
+     [
+      579,
+      "9:39",
+      "第②圈 問家教：要不要用 pandas"
+     ],
+     [
+      724,
+      "12:04",
+      "第③圈 先手算合計，寫驗收測試"
+     ],
+     [
+      851,
+      "14:11",
+      "第③圈 交給 Copilot agent"
+     ],
+     [
+      1071,
+      "17:51",
+      "作業"
+     ],
+     [
+      1096,
+      "18:16",
+      "技能樹與下一課"
+     ]
+    ],
+    "homework_heading": "作業（大約 55 分鐘；完整步驟在課程資料夾的 lessons/2-4/README.md）",
+    "homework": [
+     "一、第①圈：save_csv.py 用 csv.DictWriter 存成 ledger.csv、read_csv.py 用 DictReader 讀回來；save_settings.py 加上 ensure_ascii=False；peek.py 改用 utf-8-sig；clean.py 的 to_int 拿掉千分位的逗號、read_bank.py 跳過空白列；re.txt 前兩題（看懂解析民國年的 re）。",
+     "二、第②圈：問家教有沒有更省事的做法，問清楚 pandas 要不要另外裝、csv 做不做得到，自己決定用不用，寫 pandas.md。",
+     "三、第③圈：先在 tests/test_import.py 手算各分類的合計，按存檔點，再請 Copilot 的 agent 寫 import_bank.py；uv run pytest lessons/2-4 驗收，改到全過，寫 decision.md，收了再按一個存檔點；re.txt 第 3 題（ai_import_bank.py 的 re.sub）。沒開 GitHub 帳號的同學：在帳本資料夾打 cp lessons/2-4/ai_import_bank.py lessons/2-4/import_bank.py（課程凍結的一份 AI 版本，影片沒示範），用你手算的 test_totals 抓它的錯。",
+     "做完回到課程資料夾打 uv run check.py 2-4（它還會拿三份你沒看過的對帳單試你的 import_bank.py）。"
+    ],
+    "stations": "影片裡有七個思考站：出現「思考站」或「換你做」的時候可以按暫停，想好、做完再回來看答案。",
+    "before": "在課程資料夾打 git pull，再打 uv run check.py start 2-4，把作業複製到帳本的 lessons/2-4。第一次看這門課：課程資料夾和帳本在 0-5 到 0-7 建好（從 0-1 課程導覽開始看最完整）。",
+    "windows": "指令在 Git Bash 照打（安裝見 0-W），⌘ 換成 Ctrl。",
+    "sources": "Python 3.13 官方文件（docs.python.org：csv、json、codecs、re），2026-11-20 擷取；uv add pandas、uv run pytest、check 2-4 在練習用的資料夾實際跑過（uv 0.13.8、Python 3.13.18、pandas 3.1.1）。12-05 再核對：原句都還在，再跑一次輸出一樣。"
    }
   }
  }

@@ -12,7 +12,7 @@
    "id": "r2",
    "q": "json.dump 存設定檔時加上 ensure_ascii=False，差別是什麼？\nA. 中文照原樣存，人打開看得懂\nB. 檔案變小一半\nC. 讀回來的時候才不會壞\n（寫 A、B 或 C）",
    "accept": ["A"],
-   "explain": "預設 ensure_ascii 是 True，中文會存成 \\u9910 這種代碼（讀回來一樣是對的，只是人看不懂）。寫 ensure_ascii=False，中文照原樣存（官方文件：all characters will be output as-is），open 也要寫 encoding=\"utf-8\"。",
+   "explain": "預設 ensure_ascii 是 True，中文會存成 \\u9910 這種代碼（讀回來一樣是對的，只是人看不懂）。寫 ensure_ascii=False，中文這類非 ASCII 的字就會直接寫進檔案，open 也要寫 encoding=\"utf-8\"。",
    "choices": {"A": "中文照原樣存，人打開看得懂", "B": "檔案變小一半", "C": "讀回來的時候才不會壞"}
   },
   {
