@@ -13,11 +13,9 @@ concurrency:
   group: pages
   cancel-in-progress: true
 jobs:
-  deploy:
+  # 12/09：同一個 job 上傳完 0.3 秒就部署，deploy-pages 常找不到剛上傳的 artifact（2-2、2-3、2-4 都失敗、重跑就過）→ 拆成 build、deploy 兩個 job
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - run: python3 site/build.py
@@ -26,5 +24,12 @@ jobs:
         with:
           path: site/dist
           include-hidden-files: true
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v5
