@@ -1,0 +1,221 @@
+# 檢核站 5　第一部分：讀測試（8 題）
+# 全程關掉 AI。這一部分不用跑程式，只要讀。
+# 第一到三段是 pytest 跑完印出來的報告（pytest 9.2.0、Python 3.13 真的跑出來的；最上面四行省略：版本、資料夾、找到幾個測試）。
+# 第四段是一份 AI 寫的測試，找出裡面的兩個假測試。
+# 每一題在「答：」後面寫答案，存檔。選擇題只寫一個字母；問數字的，寫數字。
+# 不會的題目，也寫一個你覺得最可能的答案。
+
+第一段：買滿 500 元送贈品
+gift.py：
+  1  def free_gift(total):
+  2      """買滿 500 元送贈品（交回 True），不滿 500 元不送（交回 False）。"""
+  3      return total > 500
+test_gift.py：
+   1  import pytest
+   2
+   3  from gift import free_gift
+   4
+   5
+   6  @pytest.mark.parametrize("total, expected", [
+   7      (499, False),
+   8      (800, True),
+   9      (500, True),
+  10  ])
+  11  def test_free_gift(total, expected):
+  12      assert free_gift(total) == expected
+在那個資料夾打 uv run pytest，印出（最上面四行省略）：
+    test_gift.py ..F                                                         [100%]
+
+    =================================== FAILURES ===================================
+    ___________________________ test_free_gift[500-True] ___________________________
+
+    total = 500, expected = True
+
+        @pytest.mark.parametrize("total, expected", [
+            (499, False),
+            (800, True),
+            (500, True),
+        ])
+        def test_free_gift(total, expected):
+    >       assert free_gift(total) == expected
+    E       assert False == True
+    E        +  where False = free_gift(500)
+
+    test_gift.py:12: AssertionError
+    =========================== short test summary info ============================
+    FAILED test_gift.py::test_free_gift[500-True] - assert False == True
+    ========================= 1 failed, 2 passed in 0.01s ==========================
+
+第 1 題：第一段，哪一組資料沒過？
+    A. 499 元
+    B. 800 元
+    C. 500 元
+答：
+
+第 2 題：第一段沒過的那一組，free_gift 實際交回什麼？（照印出來的寫）
+答：
+
+第二段：把餐飲的金額加起來
+food.py：
+  1  def food_total(rows):
+  2      """把分類是餐飲的金額加起來（rows 是 csv.DictReader 讀出來的每一列）。"""
+  3      s = 0
+  4      for row in rows:
+  5          if row["分類"] == "餐飲":
+  6              s += int(row["金額"])
+  7      return s
+test_food.py：
+  1  from food import food_total
+  2
+  3
+  4  def test_food_total():
+  5      rows = [{"分類": "餐飲", "金額": "65"}, {"分類": "交通", "金額": "15"}, {"分類": "餐飲", "金額": ""}]
+  6      assert food_total(rows) == 65
+在那個資料夾打 uv run pytest，印出（最上面四行省略）：
+    test_food.py F                                                           [100%]
+
+    =================================== FAILURES ===================================
+    _______________________________ test_food_total ________________________________
+
+        def test_food_total():
+            rows = [{"分類": "餐飲", "金額": "65"}, {"分類": "交通", "金額": "15"}, {"分類": "餐飲", "金額": ""}]
+    >       assert food_total(rows) == 65
+                   ^^^^^^^^^^^^^^^^
+
+    test_food.py:6:
+    _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    rows = [{'分類': '餐飲', '金額': '65'}, {'分類': '交通', '金額': '15'}, {'分類': '餐飲', '金額': ''}]
+
+        def food_total(rows):
+            """把分類是餐飲的金額加起來（rows 是 csv.DictReader 讀出來的每一列）。"""
+            s = 0
+            for row in rows:
+                if row["分類"] == "餐飲":
+    >               s += int(row["金額"])
+                         ^^^^^^^^^^^^^^
+    E               ValueError: invalid literal for int() with base 10: ''
+
+    food.py:6: ValueError
+    =========================== short test summary info ============================
+    FAILED test_food.py::test_food_total - ValueError: invalid literal for int() ...
+    ============================== 1 failed in 0.01s ===============================
+
+第 3 題：第二段的測試沒過，問題出在哪裡？
+    A. 測試寫的期望值 65 算錯了
+    B. 程式在 food.py 裡就出錯了，assert 還沒比到
+    C. pytest 沒有裝好
+答：
+
+第 4 題：第二段，food.py 是第幾行出錯？（寫數字）
+答：
+
+第三段：公車票價
+fare.py：
+  1  def fare(age):
+  2      """公車票價：12 歲以下 8 元，其他 15 元。age 是負的，丟出 ValueError。"""
+  3      if age <= 12:
+  4          return 8
+  5      return 15
+test_fare.py：
+   1  import pytest
+   2
+   3  from fare import fare
+   4
+   5
+   6  def test_child():
+   7      assert fare(6) == 8
+   8
+   9
+  10  def test_age_12():
+  11      assert fare(12) == 8
+  12
+  13
+  14  def test_adult():
+  15      assert fare(30) == 15
+  16
+  17
+  18  def test_negative_age():
+  19      with pytest.raises(ValueError):
+  20          fare(-1)
+在那個資料夾打 uv run pytest，印出（最上面四行省略）：
+    test_fare.py ...F                                                        [100%]
+
+    =================================== FAILURES ===================================
+    ______________________________ test_negative_age _______________________________
+
+        def test_negative_age():
+    >       with pytest.raises(ValueError):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+    E       Failed: DID NOT RAISE ValueError
+
+    test_fare.py:19: Failed
+    =========================== short test summary info ============================
+    FAILED test_fare.py::test_negative_age - Failed: DID NOT RAISE ValueError
+    ========================= 1 failed, 3 passed in 0.01s ==========================
+
+第 5 題：第三段，test_negative_age 為什麼沒過？
+    A. with pytest.raises 那一行寫錯了
+    B. fare(-1) 丟出的錯誤不是 ValueError
+    C. fare(-1) 沒有丟出錯誤，照樣交回一個數字
+答：
+
+第 6 題：第三段，要讓它變綠，該改哪裡？
+    A. 改程式：age 是負的，就丟出 ValueError
+    B. 把 test_negative_age 刪掉
+    C. 改測試：換成 assert fare(-1) == 8
+答：
+
+第四段：AI 替 count_big 寫的五個測試
+big.py：
+  1  def count_big(amounts, limit):
+  2      """數一數有幾筆金額大於等於 limit。"""
+  3      n = 0
+  4      for a in amounts:
+  5          if a >= limit:
+  6              n += 1
+  7      return n
+test_big.py：
+   1  from big import count_big
+   2
+   3  AMOUNTS = [50, 120, 300, 100]
+   4
+   5
+   6  def test_count_again():
+   7      expected = 0
+   8      for a in AMOUNTS:
+   9          if a >= 100:
+  10              expected += 1
+  11      assert count_big(AMOUNTS, 100) == expected
+  12
+  13
+  14  def test_three():
+  15      assert count_big(AMOUNTS, 100) == 3
+  16
+  17
+  18  def test_none():
+  19      assert count_big(AMOUNTS, 500) == 0
+  20
+  21
+  22  def test_not_too_many():
+  23      assert count_big(AMOUNTS, 100) <= len(AMOUNTS)
+  24
+  25
+  26  def test_empty():
+  27      assert count_big([], 100) == 0
+
+第 7 題：第四段，哪一個測試，不管 count_big 寫錯成什麼樣子，幾乎都會過？
+    A. test_count_again
+    B. test_three
+    C. test_none
+    D. test_not_too_many
+    E. test_empty
+答：
+
+第 8 題：第四段，哪一個測試的期望值，是照 big.py 的算法算出來的（沒有自己手算）？
+    A. test_count_again
+    B. test_three
+    C. test_none
+    D. test_not_too_many
+    E. test_empty
+答：

@@ -1,0 +1,253 @@
+{
+ "note": "2-C1 矯正包的對照表（course/production/2-C1/tapes/tools/make_remedial.py 產生，不手改）：錯的題目（items）→ 主題（topics）→ 原課章節的時間碼與練習檔。時間碼取自各課說明欄的章節（影片從那個時間開始看那一章；讀 git HEAD 已經 commit 的版本）；練習檔在 practice/，交卷沒過時 check.py 把用得到的複製到帳本的 lessons/2-C1/practice/。卷 A、卷 B 共用（每一題考的概念一樣，題目 id 也一樣）。",
+ "topics": {
+  "param": {
+   "name": "pytest 報告的方括號：沒過的是哪一組資料（parametrize）",
+   "where": [
+    {
+     "lesson": "2-3",
+     "title": "測試先行：pytest",
+     "time": "4:03",
+     "chapter": "第①圈 parametrize 與 monkeypatch"
+    }
+   ],
+   "practice": "p_param.py",
+   "how": "先在紙上寫下哪幾組沒過、方括號裡寫什麼，再跑"
+  },
+  "assert": {
+   "name": "assert 沒過：左邊是程式實際交回的，右邊是你寫的期望值（where 那一行）",
+   "where": [
+    {
+     "lesson": "2-3",
+     "title": "測試先行：pytest",
+     "time": "1:25",
+     "chapter": "第①圈 裝 pytest、先紅後綠"
+    }
+   ],
+   "practice": "p_assert.py",
+   "how": "先在紙上寫下 pytest 會怎麼說，再跑"
+  },
+  "crash": {
+   "name": "程式先出錯、assert 沒比到：看最後一行的錯誤種類，「檔名:數字」是第幾行",
+   "where": [
+    {
+     "lesson": "2-3",
+     "title": "測試先行：pytest",
+     "time": "6:55",
+     "chapter": "第②圈 家教：漏了哪些邊界情況"
+    },
+    {
+     "lesson": "2-4",
+     "title": "CSV 與 JSON：匯入銀行對帳單（範例示意）",
+     "time": "5:12",
+     "chapter": "第①圈 對帳單：BOM、民國年、千分位、空白列"
+    }
+   ],
+   "practice": "p_crash.py",
+   "how": "先在紙上寫下是什麼錯、第幾行，再跑；最後照 docstring 改好"
+  },
+  "raises": {
+   "name": "pytest.raises：下面那一行要丟出錯，沒丟就是 DID NOT RAISE；要丟錯的情況也要寫測試",
+   "where": [
+    {
+     "lesson": "2-3",
+     "title": "測試先行：pytest",
+     "time": "6:55",
+     "chapter": "第②圈 家教：漏了哪些邊界情況"
+    }
+   ],
+   "practice": "p_raises.py",
+   "how": "照檔案最上面的三步做"
+  },
+  "redgreen": {
+   "name": "測試照需求寫，紅了是程式還沒做到：改程式，不是把測試改成程式現在的樣子",
+   "where": [
+    {
+     "lesson": "2-3",
+     "title": "測試先行：pytest",
+     "time": "1:25",
+     "chapter": "第①圈 裝 pytest、先紅後綠"
+    }
+   ],
+   "practice": "p_redgreen.py",
+   "how": "只改程式那一行，跑到全部都過"
+  },
+  "always": {
+   "name": "假測試（一）：沒寫出應該是多少，不管程式怎麼寫錯都會過",
+   "where": [
+    {
+     "lesson": "2-3",
+     "title": "測試先行：pytest",
+     "time": "10:47",
+     "chapter": "第③圈 AI 寫的測試，你來審"
+    }
+   ],
+   "practice": "p_fake.py",
+   "how": "先在紙上圈出兩個假測試，再跑"
+  },
+  "copyalgo": {
+   "name": "假測試（二）：照程式的算法算期望值，程式錯它也跟著錯；期望值要自己手算",
+   "where": [
+    {
+     "lesson": "2-3",
+     "title": "測試先行：pytest",
+     "time": "10:47",
+     "chapter": "第③圈 AI 寫的測試，你來審"
+    }
+   ],
+   "practice": "p_fake.py",
+   "how": "先在紙上圈出兩個假測試，再跑"
+  },
+  "handcalc": {
+   "name": "期望值自己手算：對的版本上沒過，是期望值算錯了",
+   "where": [
+    {
+     "lesson": "2-5",
+     "title": "SQLite 與 SQL 基礎",
+     "time": "11:44",
+     "chapter": "第③圈 先手算合計，寫驗收測試"
+    }
+   ],
+   "practice": "p_handcalc.py",
+   "how": "先用紙筆算三個期望值，再跑、改算錯的那一個"
+  },
+  "refund": {
+   "name": "退款（負數）的情況也要測：期望值要把退款算進去",
+   "where": [
+    {
+     "lesson": "2-5",
+     "title": "SQLite 與 SQL 基礎",
+     "time": "11:44",
+     "chapter": "第③圈 先手算合計，寫驗收測試"
+    }
+   ],
+   "practice": "p_edges.py",
+   "how": "照檔案最上面的兩步做"
+  },
+  "over": {
+   "name": "結果小於零的情況也要測：花超過的，期望值寫負數",
+   "where": [
+    {
+     "lesson": "2-3",
+     "title": "測試先行：pytest",
+     "time": "6:55",
+     "chapter": "第②圈 家教：漏了哪些邊界情況"
+    }
+   ],
+   "practice": "p_edges.py",
+   "how": "照檔案最上面的兩步做"
+  },
+  "groupby": {
+   "name": "GROUP BY 查各分類的合計：WHERE 挑出那個月，SUM 加起來",
+   "where": [
+    {
+     "lesson": "2-5",
+     "title": "SQLite 與 SQL 基礎",
+     "time": "6:33",
+     "chapter": "第①圈 GROUP BY 查各分類合計"
+    }
+   ],
+   "practice": "p_group.py",
+   "how": "先在紙上算好答案，改好 SQL 再跑"
+  },
+  "notnull": {
+   "name": "金額空白的不算寫 IS NOT NULL（寫大於 0 會連退款一起跳過）；只算那個月",
+   "where": [
+    {
+     "lesson": "2-5",
+     "title": "SQLite 與 SQL 基礎",
+     "time": "15:38",
+     "chapter": "第③圈 課程固定的 AI 版本，跑測試驗收"
+    }
+   ],
+   "practice": "p_null.py",
+   "how": "先在紙上寫下三條各印出什麼，再跑"
+  }
+ },
+ "items": {
+  "read-f1": {
+   "label": "讀測試第 1 題",
+   "topics": [
+    "param"
+   ]
+  },
+  "read-f2": {
+   "label": "讀測試第 2 題",
+   "topics": [
+    "assert"
+   ]
+  },
+  "read-f3": {
+   "label": "讀測試第 3 題",
+   "topics": [
+    "crash"
+   ]
+  },
+  "read-f4": {
+   "label": "讀測試第 4 題",
+   "topics": [
+    "crash"
+   ]
+  },
+  "read-f5": {
+   "label": "讀測試第 5 題",
+   "topics": [
+    "raises"
+   ]
+  },
+  "read-f6": {
+   "label": "讀測試第 6 題",
+   "topics": [
+    "redgreen"
+   ]
+  },
+  "read-k1": {
+   "label": "讀測試第 7 題",
+   "topics": [
+    "always"
+   ]
+  },
+  "read-k2": {
+   "label": "讀測試第 8 題",
+   "topics": [
+    "copyalgo"
+   ]
+  },
+  "mine-wheat": {
+   "label": "寫測試：對的版本全部通過",
+   "topics": [
+    "handcalc"
+   ]
+  },
+  "mine-m1": {
+   "label": "寫測試：退款的情況",
+   "topics": [
+    "refund"
+   ]
+  },
+  "mine-m2": {
+   "label": "寫測試：花超過的情況",
+   "topics": [
+    "over"
+   ]
+  },
+  "mine-m3": {
+   "label": "寫測試：要丟出 ValueError 的情況",
+   "topics": [
+    "raises"
+   ]
+  },
+  "sql": {
+   "label": "SQL：作答檔旁邊那一份帳",
+   "topics": [
+    "groupby"
+   ]
+  },
+  "sql2": {
+   "label": "SQL：沒看過的那一份帳",
+   "topics": [
+    "notnull"
+   ]
+  }
+ }
+}

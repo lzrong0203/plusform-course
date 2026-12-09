@@ -1,0 +1,117 @@
+{
+ "note": "2-C1 卷 B 第一部分：讀測試 8 題，題型和卷 A 一樣（同一題考同一件事，答案字母錯開）：第一段 free_gift 的 [500-True] 沒過、交回 False；第二段 food.py 第 6 行 int('') 丟出 ValueError（金額空白），assert 還沒比到；第三段 fare(-1) DID NOT RAISE，要改程式；第四段 test_not_too_many 永遠會過、test_count_again 照 big.py 的算法算期望值。實跑紀錄 course/production/2-C1/rec/src/runs_out.txt。",
+ "normalize": "text",
+ "how": "A、B 或 C",
+ "strict_choice": true,
+ "questions": [
+  {
+   "id": "f1",
+   "title": "第一段：哪一組資料沒過",
+   "accept": [
+    "C"
+   ],
+   "choices": {
+    "A": "499 元",
+    "B": "800 元",
+    "C": "500 元"
+   },
+   "hint": "找名字後面有方括號的那一行：方括號裡寫的是哪一組？",
+   "explain": "沒過的測試寫成 test_free_gift[500-True]：方括號裡是那一組的資料，total 是 500、expected 是 True。"
+  },
+  {
+   "id": "f2",
+   "title": "第一段：free_gift 實際交回什麼",
+   "accept": [
+    "False"
+   ],
+   "hint": "assert False == True：哪一邊是程式算出來的？下面 where 那一行寫著什麼？",
+   "explain": "assert False == True 的左邊是 free_gift(500) 實際交回的（where False = free_gift(500)），右邊 True 是測試寫的期望值。程式寫 total > 500，剛好 500 元不送。"
+  },
+  {
+   "id": "f3",
+   "title": "第二段：問題出在哪裡",
+   "accept": [
+    "B"
+   ],
+   "choices": {
+    "A": "測試寫的期望值 65 算錯了",
+    "B": "程式在 food.py 裡就出錯了，assert 還沒比到",
+    "C": "pytest 沒有裝好"
+   },
+   "hint": "最後一個 E 開頭的那一行寫的是什麼錯？它在哪一個檔案？",
+   "explain": "報告最下面是 food.py 裡的 ValueError：金額空白的那一列，int('') 看不懂。程式在算的時候就出錯了，還沒交回值，assert 沒比到。"
+  },
+  {
+   "id": "f4",
+   "title": "第二段：food.py 第幾行出錯",
+   "accept": [
+    "6",
+    "第6行",
+    "第六行",
+    "六"
+   ],
+   "hint": "找「檔名:數字: 錯誤的種類」那一行；> 也指著同一行。",
+   "explain": "food.py:6: ValueError 的意思是 food.py 的第 6 行出錯（> 指的也是 s += int(row[\"金額\"]) 那一行）。上面的 test_food.py:6 是測試呼叫它的那一行。"
+  },
+  {
+   "id": "f5",
+   "title": "第三段：test_negative_age 為什麼沒過",
+   "accept": [
+    "C"
+   ],
+   "choices": {
+    "A": "with pytest.raises 那一行寫錯了",
+    "B": "fare(-1) 丟出的錯誤不是 ValueError",
+    "C": "fare(-1) 沒有丟出錯誤，照樣交回一個數字"
+   },
+   "hint": "DID NOT RAISE 的意思是什麼？fare.py 裡有沒有寫 raise？",
+   "explain": "DID NOT RAISE ValueError 是「沒有丟出 ValueError」：fare(-1) 照樣交回 8。fare.py 沒有寫 raise。丟出別的錯，報告會寫那個錯的名字。"
+  },
+  {
+   "id": "f6",
+   "title": "第三段：該改哪裡",
+   "accept": [
+    "A"
+   ],
+   "choices": {
+    "A": "改程式：age 是負的，就丟出 ValueError",
+    "B": "把 test_negative_age 刪掉",
+    "C": "改測試：換成 assert fare(-1) == 8"
+   },
+   "hint": "docstring 寫了 age 是負的要怎樣？測試照的是需求，還是照程式現在的樣子？",
+   "explain": "docstring（需求）寫著 age 是負的要丟出 ValueError，測試照需求寫；紅了是程式還沒做到，所以改程式。把測試改成照程式交回的 8，等於把錯當成對的。"
+  },
+  {
+   "id": "k1",
+   "title": "第四段：永遠會過的測試",
+   "accept": [
+    "D"
+   ],
+   "choices": {
+    "A": "test_count_again",
+    "B": "test_three",
+    "C": "test_none",
+    "D": "test_not_too_many",
+    "E": "test_empty"
+   },
+   "hint": "哪一個測試沒有寫出「應該是多少」？數出來的筆數，會比全部的筆數多嗎？",
+   "explain": "test_not_too_many 只檢查數出來的不超過 4 筆，沒寫應該是 3。count_big 寫錯成等於的不算、數成比較小的、找到一筆就交回 1、永遠交回 0，它都會過。"
+  },
+  {
+   "id": "k2",
+   "title": "第四段：照程式的算法算期望值",
+   "accept": [
+    "A"
+   ],
+   "choices": {
+    "A": "test_count_again",
+    "B": "test_three",
+    "C": "test_none",
+    "D": "test_not_too_many",
+    "E": "test_empty"
+   },
+   "hint": "哪一個測試的 expected 是用迴圈算出來的？那個迴圈跟 big.py 的長得一樣嗎？",
+   "explain": "test_count_again 的期望值，是把 big.py 的迴圈抄一遍算出來的。程式的想法錯了（例如需求其實是大於、不含等於），它也跟著錯。期望值要自己數：120、300、100 三筆（test_three 就是這樣寫的）。"
+  }
+ ]
+}

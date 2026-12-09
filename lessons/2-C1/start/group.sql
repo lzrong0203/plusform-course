@@ -1,0 +1,8 @@
+-- 檢核站 5　第三部分：寫一條 GROUP BY（2 題）
+-- 全程關掉 AI。資料表 entries 有五個欄位：date（日期）、item（項目）、category（分類）、amount（金額）、note（備註），
+--   跟 2-5 一樣；帳在旁邊的 entries.csv（金額空白的存成 NULL，退款記成負數）。
+-- 題目：列出 2026 年 12 月，各分類的合計。第一欄是分類，第二欄是合計。
+--   只算 12 月；金額空白的不算；退款要扣掉。列的順序不管。
+-- 寫好在帳本資料夾打 uv run lessons/2-C1/run_sql.py group.sql 跑跑看。
+-- 交卷時，check 會拿這一份帳，和另一份你沒看過的帳，各跑一次（一份算 1 題）。
+-- 換你寫（寫在下面）：SELECT … FROM entries WHERE … GROUP BY …;

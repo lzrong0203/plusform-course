@@ -1,0 +1,118 @@
+{
+ "note": "2-C1 第一部分（卷 A）：讀測試 8 題。第一到三段是 pytest 9.2.0＋Python 3.13 真的跑出來的報告（course/production/2-C1/tapes/tools/make_runs.py 產生作答檔，實跑紀錄 rec/src/runs_out.txt）：第一段 parametrize 的一組沒過（2-3 第①圈：方括號裡是那一組的資料；assert 的左邊是程式實際交回的、where 那一行寫著怎麼來的），第二段程式在 total.py 第 5 行就丟出 ValueError（千分位的逗號，2-4），assert 還沒比到，第三段 pytest.raises 沒等到錯（DID NOT RAISE；2-3 第②圈），要改的是程式。第四段是一份 AI 寫的測試（2-3 第③圈）：test_bus 只檢查不是負數（永遠會過；make_runs.py 把四種寫錯的 category_total 換上去，它每次都過），test_food_again 的期望值是把 report.py 的迴圈抄一遍算的。選擇題開 strict_choice。",
+ "normalize": "text",
+ "how": "A、B 或 C",
+ "strict_choice": true,
+ "questions": [
+  {
+   "id": "f1",
+   "title": "第一段：哪一組資料沒過",
+   "accept": [
+    "B"
+   ],
+   "choices": {
+    "A": "999 元",
+    "B": "1000 元",
+    "C": "1500 元"
+   },
+   "hint": "找名字後面有方括號的那一行：FAILURES 下面的標題、最下面 FAILED 那一行，方括號裡寫的是哪一組？",
+   "explain": "沒過的測試寫成 test_shipping[1000-0]：方括號裡是那一組的資料，total 是 1000、expected 是 0。上面那一行也寫著 total = 1000, expected = 0。"
+  },
+  {
+   "id": "f2",
+   "title": "第一段：shipping 實際交回多少",
+   "accept": [
+    "60",
+    "60元"
+   ],
+   "hint": "assert 60 == 0：哪一邊是程式算出來的？下面 where 那一行寫著 60 是怎麼來的。",
+   "explain": "assert 60 == 0 的左邊是 shipping(1000) 實際交回的（下一行寫著 where 60 = shipping(1000)），右邊 0 是測試寫的期望值。程式寫 total > 1000，剛好 1000 元不算，交回 60。"
+  },
+  {
+   "id": "f3",
+   "title": "第二段：問題出在哪裡",
+   "accept": [
+    "A"
+   ],
+   "choices": {
+    "A": "程式在 total.py 裡就出錯了，assert 還沒比到",
+    "B": "測試寫的期望值 1320 算錯了",
+    "C": "pytest 沒有裝好"
+   },
+   "hint": "最後一個 E 開頭的那一行寫的是什麼錯？它在哪一個檔案？有沒有出現 assert 某某 == 某某？",
+   "explain": "報告最下面是 total.py 裡的 ValueError：int 看不懂有逗號的 1,200（2-4 的千分位）。程式在算的時候就出錯了，還沒交回值，assert 根本沒比到，所以沒有 assert 某某 == 某某 那一行。"
+  },
+  {
+   "id": "f4",
+   "title": "第二段：total.py 第幾行出錯",
+   "accept": [
+    "5",
+    "第5行",
+    "第五行",
+    "五"
+   ],
+   "hint": "找「檔名:數字: 錯誤的種類」那一行；> 也指著同一行。",
+   "explain": "total.py:5: ValueError 的意思是 total.py 的第 5 行出錯（> 指的也是 s += int(row[\"金額\"]) 那一行）。上面的 test_total.py:6 是測試呼叫它的那一行。"
+  },
+  {
+   "id": "f5",
+   "title": "第三段：test_negative 為什麼沒過",
+   "accept": [
+    "B"
+   ],
+   "choices": {
+    "A": "points(-50) 丟出的錯誤不是 ValueError",
+    "B": "points(-50) 沒有丟出錯誤，照樣交回一個數字",
+    "C": "with pytest.raises 那一行寫錯了"
+   },
+   "hint": "DID NOT RAISE 的意思是什麼？points.py 裡有沒有寫 raise？",
+   "explain": "DID NOT RAISE ValueError 是「沒有丟出 ValueError」：with pytest.raises(ValueError) 下面那一行應該要丟錯，可是 points(-50) 照樣算完交回 -1。points.py 只有一行 return，沒有寫 raise。丟出別的錯，報告會寫那個錯的名字（2-3 的 ZeroDivisionError）。"
+  },
+  {
+   "id": "f6",
+   "title": "第三段：該改哪裡",
+   "accept": [
+    "C"
+   ],
+   "choices": {
+    "A": "把 test_negative 刪掉",
+    "B": "改測試：換成 assert points(-50) == -1",
+    "C": "改程式：total 是負的，就丟出 ValueError"
+   },
+   "hint": "docstring 寫了 total 是負的要怎樣？測試照的是需求，還是照程式現在的樣子？",
+   "explain": "docstring（需求）寫著 total 是負的要丟出 ValueError，測試照需求寫，是對的；紅了是程式還沒做到。所以改程式：在 return 前面加 if total < 0: raise ValueError(…)。把測試改成照程式現在交回的 -1，等於把錯當成對的。"
+  },
+  {
+   "id": "k1",
+   "title": "第四段：永遠會過的測試",
+   "accept": [
+    "B"
+   ],
+   "choices": {
+    "A": "test_food",
+    "B": "test_bus",
+    "C": "test_no_such",
+    "D": "test_food_again",
+    "E": "test_empty"
+   },
+   "hint": "哪一個測試沒有寫出「應該是多少」？金額都是正的，加起來會是負數嗎？",
+   "explain": "test_bus 只檢查交通的合計 >= 0，沒寫應該是 15。金額都是正的，category_total 不管寫錯成只加第一筆、不分分類全部加、數成筆數，交回的都不是負數，它都會過。"
+  },
+  {
+   "id": "k2",
+   "title": "第四段：照程式的算法算期望值",
+   "accept": [
+    "D"
+   ],
+   "choices": {
+    "A": "test_food",
+    "B": "test_bus",
+    "C": "test_no_such",
+    "D": "test_food_again",
+    "E": "test_empty"
+   },
+   "hint": "哪一個測試的 expected 是用迴圈算出來的？那個迴圈跟 report.py 的長得一樣嗎？",
+   "explain": "test_food_again 的期望值，是把 report.py 的迴圈抄一遍算出來的。程式怎麼算，它就怎麼算：程式的想法錯了（例如需求其實要連退款一起扣），它也跟著錯。期望值要自己手算：65 加 120 是 185（test_food 就是這樣寫的）。"
+  }
+ ]
+}

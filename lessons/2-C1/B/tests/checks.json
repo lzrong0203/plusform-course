@@ -1,0 +1,92 @@
+{
+ "note": "2-C1 檢核站 5（卷 B）：關掉 AI，30 分鐘（只記錄、不擋）。一共 14 題，第一次交卷過 12 題以上算過（lesson.json pass_at）。第一部分 讀測試 8 題（answers：三段 pytest 9.2.0 的報告各兩題——哪一組沒過、程式實際交回什麼、程式先出錯 assert 沒比到、出錯的行號、DID NOT RAISE、該改程式還是測試；再加一份 AI 寫的測試找兩個假測試——永遠會過、照程式的算法算期望值；2-3、2-4）。第二部分 寫測試 4 題（pytest_chaff：學員替 trip.py 寫的測試，在正確版上全部通過 1 題，抓到 3 個壞版本各 1 題——退款、超支、負數要丟 ValueError；抓到幾個壞版本就是這一部分的突變分數；2-3、2-5）。第三部分 SQL 2 題（run＋sandbox probe：學員的 group.sql 在只在記憶體裡的資料庫跑，一份是作答檔旁邊的 entries.csv、一份是沒看過的 hidden.csv；只算 2026 年 11 月、金額空白的不算、退款要扣掉；列排序後比；2-5）。沒有新加 grader 欄位。",
+ "checks": [
+  {
+   "type": "answers",
+   "id": "read",
+   "file": "lessons/2-C1B/read.txt",
+   "key": "answers/read.json",
+   "group": "第一部分 讀測試",
+   "stage": "第一部分 讀測試"
+  },
+  {
+   "type": "pytest_chaff",
+   "id": "mine",
+   "file": "lessons/2-C1B/test_trip.py",
+   "module": "trip",
+   "reference": "reference/trip.py",
+   "mutants": "mutants/trip.json",
+   "teacher_file": "answers/test_trip.py",
+   "group": "第二部分 寫測試",
+   "stage": "第二部分 寫測試",
+   "wheat_desc": "test_trip.py 在對的版本上全部通過（期望值自己手算）",
+   "mutant_desc": "你的測試抓到第 {i} 個壞版本",
+   "missing_hint": "test_trip.py 應該在帳本的 lessons/2-C1B/ 裡。還沒有的話，卷 A 交卷的隔天以後，在課程資料夾打 uv run check.py start 2-C1B。"
+  },
+  {
+   "type": "run",
+   "id": "sql",
+   "file": "lessons/2-C1B/group.sql",
+   "group": "第三部分 SQL",
+   "stage": "第三部分 SQL",
+   "desc": "group.sql：作答檔旁邊那一份帳（entries.csv），2026 年 11 月各分類的合計",
+   "timeout": 10,
+   "sandbox": {
+    "copy": [
+     "group.sql"
+    ],
+    "probe": {
+     "entries.csv": "start/entries.csv",
+     "sqlprobe.py": "probe/sqlprobe.py",
+     "sql_probe.py": "probe/sql_probe.py"
+    },
+    "steps": [
+     {
+      "run": "sql_probe.py",
+      "cwd": "lesson"
+     }
+    ]
+   },
+   "expect_exact": [
+    "交通 | 680",
+    "娛樂 | 300",
+    "日用品 | 320",
+    "餐飲 | 310"
+   ],
+   "hint": "SELECT category, SUM(amount) FROM entries WHERE date LIKE '2026-11%' AND amount IS NOT NULL GROUP BY category;（金額空白的不算要寫 amount IS NOT NULL；寫 amount > 0 會連退款一起跳過）",
+   "missing_hint": "group.sql 應該在帳本的 lessons/2-C1B/ 裡。還沒有的話，卷 A 交卷的隔天以後，在課程資料夾打 uv run check.py start 2-C1B。"
+  },
+  {
+   "type": "run",
+   "id": "sql2",
+   "file": "lessons/2-C1B/group.sql",
+   "group": "第三部分 SQL",
+   "stage": "第三部分 SQL",
+   "desc": "group.sql：另一份沒看過的帳（別的月份、整類金額空白、退款），2026 年 11 月各分類的合計",
+   "timeout": 10,
+   "sandbox": {
+    "copy": [
+     "group.sql"
+    ],
+    "probe": {
+     "hidden.csv": "probe/hidden.csv",
+     "sqlprobe.py": "probe/sqlprobe.py",
+     "hidden_probe.py": "probe/hidden_probe.py"
+    },
+    "steps": [
+     {
+      "run": "hidden_probe.py",
+      "cwd": "lesson"
+     }
+    ]
+   },
+   "expect_exact": [
+    "交通 | 0",
+    "日用品 | 165",
+    "餐飲 | 145"
+   ],
+   "hint": "SELECT category, SUM(amount) FROM entries WHERE date LIKE '2026-11%' AND amount IS NOT NULL GROUP BY category;（金額空白的不算要寫 amount IS NOT NULL；寫 amount > 0 會連退款一起跳過）",
+   "missing_hint": "group.sql 應該在帳本的 lessons/2-C1B/ 裡。還沒有的話，卷 A 交卷的隔天以後，在課程資料夾打 uv run check.py start 2-C1B。"
+  }
+ ]
+}

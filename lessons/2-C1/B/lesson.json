@@ -1,0 +1,23 @@
+{
+  "id": "2-C1B",
+  "title": "檢核站 5（卷 B）",
+  "paper_of": "2-C1",
+  "paper": "B",
+  "minutes": 30,
+  "fast_minutes": 7,
+  "checkpoint": true,
+  "pass_at": 12,
+  "stages": [
+    "第一部分 讀測試",
+    "第二部分 寫測試",
+    "第三部分 SQL"
+  ],
+  "answer_files": [
+    "read.txt",
+    "test_trip.py",
+    "group.sql"
+  ],
+  "remedial": "../remedial.json",
+  "practice": "../practice",
+  "after_start": "卷 B 開始了，全程關掉 AI。參考時間 30 分鐘（只記錄，不擋你）。\n做完回到課程資料夾打：uv run check.py 2-C1B（交卷）"
+}

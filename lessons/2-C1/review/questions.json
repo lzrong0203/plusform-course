@@ -1,0 +1,47 @@
+{
+  "note": "回顧題：通過檢核站 5 以後，往後第 2 課和第 5 課的檢查會各帶一題（混合 2-3、2-5）。pytest 的那一題照 pytest 9.2.0 印出來的樣子寫。",
+  "questions": [
+    {
+      "id": "r1",
+      "q": "pytest 的報告寫著：\n  E       assert 7 == 8\n  E        +  where 7 = add_fee(70)\nadd_fee(70) 實際交回多少？\nA. 7\nB. 8\nC. 70\n（寫 A、B 或 C）",
+      "accept": [
+        "A"
+      ],
+      "choices": {
+        "A": "7",
+        "B": "8",
+        "C": "70"
+      },
+      "hint": "assert 的左邊和右邊，哪一邊是程式算出來的？where 那一行寫著什麼？",
+      "explain": "assert 7 == 8 的左邊是 add_fee(70) 實際交回的（where 7 = add_fee(70)），右邊 8 是測試寫的期望值。"
+    },
+    {
+      "id": "r2",
+      "q": "下面三個測試，哪一個不管 count_big 寫錯成什麼樣子，幾乎都會過？\nA. assert count_big([50, 120, 300], 100) == 2\nB. assert count_big([], 100) == 0\nC. assert count_big([50, 120, 300], 100) >= 0\n（寫 A、B 或 C）",
+      "accept": [
+        "C"
+      ],
+      "choices": {
+        "A": "== 2",
+        "B": "count_big([], 100) == 0",
+        "C": ">= 0"
+      },
+      "hint": "哪一個沒有寫出「應該是多少」？筆數會是負的嗎？",
+      "explain": "C 只檢查數出來的不是負數，沒寫應該是 2；筆數本來就不會是負的，程式怎麼寫錯它都過。"
+    },
+    {
+      "id": "r3",
+      "q": "SQL 要「金額空白的不算，退款（負數）要扣掉」，WHERE 後面要寫哪一個？\nA. amount > 0\nB. amount IS NOT NULL\nC. amount = NULL\n（寫 A、B 或 C）",
+      "accept": [
+        "B"
+      ],
+      "choices": {
+        "A": "amount > 0",
+        "B": "amount IS NOT NULL",
+        "C": "amount = NULL"
+      },
+      "hint": "退款是負的，會大於 0 嗎？NULL 用等號比得出來嗎？",
+      "explain": "amount IS NOT NULL 只跳過金額空白的；amount > 0 會連退款一起跳過；NULL 要用 IS 來比，用等號比不出來（2-5）。"
+    }
+  ]
+}

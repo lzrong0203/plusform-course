@@ -1,0 +1,104 @@
+{
+  "_說明": "2-C1 課頁文字，寫法照 1-C4.json（檢核站）與 DESIGN.md「課頁導流原則」：思考站只收影片裡的四題練習（tip 的報告、to_ten 的假測試、壞版本、workouts 的 GROUP BY），作答檔的題目和 reference（考題的正確版）不上頁面。quiz 的 t＝題目的程式第一次出現那句的開始秒數取整數減 1（c2c1 時間軸 v2：s033 230.87、s044 308.15、s058 406.23、s073 513.24）。程式照 course/production/2-C1/script.json 的 code 卡（rec/src/runs.json 實跑）；第一題的程式只放到 assert 那一行，報告的 where 那一行不放（會變成答案）。影片公開前 site.json 已經列了這課也沒關係，產生網站時會先跳過，check 用製作稿的說明欄暫代。2026-12-05 準備（第三階段）。 v2（2026-12-05，第一輪審查後）：第四題改成先問「游泳這一列會印出什麼」（影片站 4 改了），程式只放帳和 SQL、不放跑出來的結果；重點第三條「怎麼寫錯都會過」說太滿，改成「算錯了也可能照樣過」。",
+  "updated": "2026-12-05",
+  "seo_title": "Python 測試與 SQL 練習題：關掉 AI 30 分鐘，pytest 報告、假測試、GROUP BY 你真的會嗎？（檢核站 5）",
+  "title_suffix": "｜Python 零基礎課 2-C1",
+  "h1": "Python 測試與 SQL 練習題：關掉 AI 30 分鐘，pytest 報告、假測試、GROUP BY 你真的會嗎？（檢核站 5）",
+  "meta_description": "免費 Python 零基礎課檢核站 5：關掉 AI，用大約 30 分鐘確認 2-1 到 2-5（pytest 和 SQL）不靠 AI 也會。讀 pytest 的報告、找假測試、自己寫測試、寫一條 GROUP BY，三部分共 14 題，開始前先寫預測分數，沒過有矯正包和卷 B。附影片章節、四題練習與開始的指令。",
+  "teaches": [
+    "Python 測試練習題",
+    "讀 pytest 的報告",
+    "找出假測試",
+    "寫 SQL 的 GROUP BY"
+  ],
+  "homework_minutes": 30,
+  "watch_tip": "**先看影片、再開始考。**影片裡的四題練習不在作答檔裡，出現就按暫停，想好再看答案。",
+  "learn": [
+    "**檢核站 5**：關掉 AI，用大約 30 分鐘確認 2-1 到 2-5（重點是 pytest 和 SQL）不靠 AI 也會：讀測試 8 題、寫測試 4 題、SQL 2 題。",
+    "開始前先寫預測分數，交卷時再預測一次。第一次交卷過 12 題以上就過了；沒過，check 給你矯正包，隔天以後考卷 B。"
+  ],
+  "quiz_intro": "影片裡每一部分先做一題練習，練習不在作答檔裡。先在紙上寫下答案，再按「從影片看這一題」。這一頁不放解答，作答檔的題目也不放。",
+  "quiz": [
+    {
+      "t": 229,
+      "q": "程式算出來的，是多少？",
+      "lead": "第一部分「讀測試」的練習：tip 算服務費，加一成。",
+      "code_label": "tip.py 和 pytest 的報告（節錄）",
+      "code": "def tip(bill):\n    return bill // 100 * 10\n\ndef test_tip():\n    assert tip(250) == 25\n\n# 報告\nE       assert 20 == 25",
+      "options": [
+        "算出 25",
+        "算出 20",
+        "算出 250"
+      ],
+      "spoilers": [
+        "左邊是程式算出來的",
+        "零頭不見了"
+      ]
+    },
+    {
+      "t": 307,
+      "q": "哪一個是假測試？",
+      "lead": "第一部分「找假測試」的練習：三個測試都過了。",
+      "code_label": "to_ten.py 和果凍兔的三個測試",
+      "code": "def to_ten(n):\n    \"\"\"金額進位到十元：123 變 130，120 還是 120。\"\"\"\n    return (n + 9) // 10 * 10\n\ndef test_up():\n    assert to_ten(123) == 130\ndef test_ten():\n    assert to_ten(123) % 10 == 0\ndef test_small():\n    assert to_ten(7) == 10",
+      "options": [
+        "test_up",
+        "test_small",
+        "test_ten"
+      ],
+      "spoilers": [
+        "沒寫應該是多少",
+        "照樣會過"
+      ]
+    },
+    {
+      "t": 405,
+      "q": "抓得到幾個壞版本？",
+      "lead": "第二部分「寫測試」的練習：拿掉假測試，剩兩個測試。",
+      "code_label": "兩個測試和三個壞版本",
+      "code": "def test_up():\n    assert to_ten(123) == 130\ndef test_small():\n    assert to_ten(7) == 10\n\n# 三個壞版本（各錯一個地方）\n# 往下捨去：123 → 120\n# 剛好十的倍數也進位：120 → 130\n# 進位到百元：123 → 200",
+      "options": [
+        "兩個",
+        "三個全部",
+        "一個"
+      ],
+      "spoilers": [
+        "溜過去",
+        "沒試到"
+      ]
+    },
+    {
+      "t": 512,
+      "q": "游泳這一列會印出什麼？",
+      "lead": "第三部分「SQL」的練習：熊的運動紀錄。",
+      "code_label": "帳和 SQL",
+      "code": "2026-12-02  游泳  （空白）\n2026-12-06  游泳  （空白）\n\nSELECT kind, SUM(minutes) FROM workouts\nWHERE date LIKE '2026-12%'\nGROUP BY kind;",
+      "options": [
+        "印出 0",
+        "印出 None",
+        "整列不見"
+      ],
+      "spoilers": [
+        "只加有值的",
+        "一個都沒有"
+      ]
+    }
+  ],
+  "homework_lead": "全程關掉 AI。在課程資料夾打這三行，check 會把作答檔複製到帳本的 `lessons/2-C1/`，再問你覺得會過幾題：",
+  "homework_rows": [
+    "第一部分 讀測試：read.txt 三段 pytest 報告 6 題，再找出兩個假測試。",
+    "第二部分 寫測試：替 budget.py 的 left_after 寫 pytest 測試，check 拿 3 個壞版本來試。",
+    "第三部分 SQL：group.sql 寫一條 GROUP BY，查 2026 年 12 月各分類的合計。",
+    "交卷：回到課程資料夾打 uv run check.py 2-C1；過 12 題以上就過，沒過照矯正包練。"
+  ],
+  "windows": "指令在 Git Bash 照打（安裝見 0-W）；VS Code 裡 ⌘ 換成 Ctrl。",
+  "homework_ask": "**交卷前再預測一次：**十四題你會過幾題？跟開始前寫的一樣嗎？",
+  "key_points": [
+    "全程關掉 AI：讀測試 8 題、寫測試 4 題、SQL 2 題，第一次交卷過 12 題以上就過了。",
+    "讀報告先看最下面；assert 左邊是程式算出來的，右邊是測試寫的期望值。",
+    "假測試：沒寫出應該是多少的，程式算錯了也可能照樣過；期望值要自己手算。",
+    "寫測試：docstring 的每一件事一個測試；SQL 金額空白的不算，寫 IS NOT NULL。",
+    "開始和交卷各預測一次分數；沒過照矯正包回去看那一課，隔天以後考卷 B。"
+  ],
+  "supplement": "check 怎麼拿壞版本測你的測試、卡住了回哪一課看、矯正包和卷 B 怎麼用、Windows、出處"
+}

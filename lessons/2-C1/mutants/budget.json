@@ -1,0 +1,8 @@
+{
+ "note": "2-C1 第二部分（卷 A）：left_after 的 3 個壞版本，每一個只錯 docstring 的一句（退款、超支、預算是負的）。hint 是溜過去時 check 印的提示（一行 68 欄內）；what 給老師看。",
+ "mutants": [
+  {"file": "budget_m1.py", "what": "退款（負數）沒算進去", "hint": "有退款（負數）的時候，退款沒算進去"},
+  {"file": "budget_m2.py", "what": "花超過預算交回 0", "hint": "花超過預算的時候，它交回 0，不是負數"},
+  {"file": "budget_m3.py", "what": "預算是負的沒有丟出 ValueError", "hint": "預算是負的，它沒有丟出 ValueError"}
+ ]
+}

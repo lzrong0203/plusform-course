@@ -1,0 +1,8 @@
+{
+ "note": "2-C1 第二部分（卷 B）：trip_left 的 3 個壞版本，跟卷 A 同一題考同一件事（退錢、超支、基金是負的）。",
+ "mutants": [
+  {"file": "trip_m1.py", "what": "退錢（負數）沒算進去", "hint": "有人退錢（負數）的時候，退的錢沒算進去"},
+  {"file": "trip_m2.py", "what": "超支交回正數", "hint": "花超過基金的時候，它交回正數，不是負數"},
+  {"file": "trip_m3.py", "what": "基金是負的沒有丟出 ValueError", "hint": "基金是負的，它沒有丟出 ValueError"}
+ ]
+}

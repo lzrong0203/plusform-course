@@ -1,0 +1,219 @@
+# 檢核站 5　第一部分：讀測試（8 題）
+# 全程關掉 AI。這一部分不用跑程式，只要讀。
+# 第一到三段是 pytest 跑完印出來的報告（pytest 9.2.0、Python 3.13 真的跑出來的；最上面四行省略：版本、資料夾、找到幾個測試）。
+# 第四段是一份 AI 寫的測試，找出裡面的兩個假測試。
+# 每一題在「答：」後面寫答案，存檔。選擇題只寫一個字母；問數字的，寫數字。
+# 不會的題目，也寫一個你覺得最可能的答案。
+
+第一段：買滿 1000 元免運費
+shipping.py：
+  1  def shipping(total):
+  2      """買滿 1000 元免運費，不滿 1000 元，運費 60 元。"""
+  3      if total > 1000:
+  4          return 0
+  5      return 60
+test_shipping.py：
+   1  import pytest
+   2
+   3  from shipping import shipping
+   4
+   5
+   6  @pytest.mark.parametrize("total, expected", [
+   7      (999, 60),
+   8      (1000, 0),
+   9      (1500, 0),
+  10  ])
+  11  def test_shipping(total, expected):
+  12      assert shipping(total) == expected
+在那個資料夾打 uv run pytest，印出（最上面四行省略）：
+    test_shipping.py .F.                                                     [100%]
+
+    =================================== FAILURES ===================================
+    ____________________________ test_shipping[1000-0] _____________________________
+
+    total = 1000, expected = 0
+
+        @pytest.mark.parametrize("total, expected", [
+            (999, 60),
+            (1000, 0),
+            (1500, 0),
+        ])
+        def test_shipping(total, expected):
+    >       assert shipping(total) == expected
+    E       assert 60 == 0
+    E        +  where 60 = shipping(1000)
+
+    test_shipping.py:12: AssertionError
+    =========================== short test summary info ============================
+    FAILED test_shipping.py::test_shipping[1000-0] - assert 60 == 0
+    ========================= 1 failed, 2 passed in 0.01s ==========================
+
+第 1 題：第一段，哪一組資料沒過？
+    A. 999 元
+    B. 1000 元
+    C. 1500 元
+答：
+
+第 2 題：第一段沒過的那一組，shipping 實際交回多少？（寫數字）
+答：
+
+第二段：把每一列的金額加起來
+total.py：
+  1  def total(rows):
+  2      """把每一列的金額加起來（rows 是 csv.DictReader 讀出來的每一列）。"""
+  3      s = 0
+  4      for row in rows:
+  5          s += int(row["金額"])
+  6      return s
+test_total.py：
+  1  from total import total
+  2
+  3
+  4  def test_total():
+  5      rows = [{"項目": "午餐", "金額": "120"}, {"項目": "手機殼", "金額": "1,200"}]
+  6      assert total(rows) == 1320
+在那個資料夾打 uv run pytest，印出（最上面四行省略）：
+    test_total.py F                                                          [100%]
+
+    =================================== FAILURES ===================================
+    __________________________________ test_total __________________________________
+
+        def test_total():
+            rows = [{"項目": "午餐", "金額": "120"}, {"項目": "手機殼", "金額": "1,200"}]
+    >       assert total(rows) == 1320
+                   ^^^^^^^^^^^
+
+    test_total.py:6:
+    _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    rows = [{'項目': '午餐', '金額': '120'}, {'項目': '手機殼', '金額': '1,200'}]
+
+        def total(rows):
+            """把每一列的金額加起來（rows 是 csv.DictReader 讀出來的每一列）。"""
+            s = 0
+            for row in rows:
+    >           s += int(row["金額"])
+                     ^^^^^^^^^^^^^^
+    E           ValueError: invalid literal for int() with base 10: '1,200'
+
+    total.py:5: ValueError
+    =========================== short test summary info ============================
+    FAILED test_total.py::test_total - ValueError: invalid literal for int() with...
+    ============================== 1 failed in 0.01s ===============================
+
+第 3 題：第二段的測試沒過，問題出在哪裡？
+    A. 程式在 total.py 裡就出錯了，assert 還沒比到
+    B. 測試寫的期望值 1320 算錯了
+    C. pytest 沒有裝好
+答：
+
+第 4 題：第二段，total.py 是第幾行出錯？（寫數字）
+答：
+
+第三段：每滿 100 元給 1 點
+points.py：
+  1  def points(total):
+  2      """每滿 100 元給 1 點。total 是負的，丟出 ValueError。"""
+  3      return total // 100
+test_points.py：
+   1  import pytest
+   2
+   3  from points import points
+   4
+   5
+   6  def test_under_100():
+   7      assert points(99) == 0
+   8
+   9
+  10  def test_exactly_100():
+  11      assert points(100) == 1
+  12
+  13
+  14  def test_many():
+  15      assert points(1250) == 12
+  16
+  17
+  18  def test_negative():
+  19      with pytest.raises(ValueError):
+  20          points(-50)
+在那個資料夾打 uv run pytest，印出（最上面四行省略）：
+    test_points.py ...F                                                      [100%]
+
+    =================================== FAILURES ===================================
+    ________________________________ test_negative _________________________________
+
+        def test_negative():
+    >       with pytest.raises(ValueError):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+    E       Failed: DID NOT RAISE ValueError
+
+    test_points.py:19: Failed
+    =========================== short test summary info ============================
+    FAILED test_points.py::test_negative - Failed: DID NOT RAISE ValueError
+    ========================= 1 failed, 3 passed in 0.01s ==========================
+
+第 5 題：第三段，test_negative 為什麼沒過？
+    A. points(-50) 丟出的錯誤不是 ValueError
+    B. points(-50) 沒有丟出錯誤，照樣交回一個數字
+    C. with pytest.raises 那一行寫錯了
+答：
+
+第 6 題：第三段，要讓它變綠，該改哪裡？
+    A. 把 test_negative 刪掉
+    B. 改測試：換成 assert points(-50) == -1
+    C. 改程式：total 是負的，就丟出 ValueError
+答：
+
+第四段：AI 替 category_total 寫的五個測試
+report.py：
+  1  def category_total(rows, cat):
+  2      """把分類是 cat 的金額加起來（rows 裡每一筆是 (項目, 分類, 金額)）。"""
+  3      total = 0
+  4      for item, c, amount in rows:
+  5          if c == cat:
+  6              total += amount
+  7      return total
+test_report.py：
+   1  from report import category_total
+   2
+   3  ROWS = [("早餐店", "餐飲", 65), ("公車", "交通", 15), ("便當店", "餐飲", 120)]
+   4
+   5
+   6  def test_food():
+   7      assert category_total(ROWS, "餐飲") == 185
+   8
+   9
+  10  def test_bus():
+  11      assert category_total(ROWS, "交通") >= 0
+  12
+  13
+  14  def test_no_such():
+  15      assert category_total(ROWS, "娛樂") == 0
+  16
+  17
+  18  def test_food_again():
+  19      expected = 0
+  20      for item, c, amount in ROWS:
+  21          if c == "餐飲":
+  22              expected += amount
+  23      assert category_total(ROWS, "餐飲") == expected
+  24
+  25
+  26  def test_empty():
+  27      assert category_total([], "餐飲") == 0
+
+第 7 題：第四段，哪一個測試，不管 category_total 寫錯成什麼樣子，幾乎都會過？
+    A. test_food
+    B. test_bus
+    C. test_no_such
+    D. test_food_again
+    E. test_empty
+答：
+
+第 8 題：第四段，哪一個測試的期望值，是照 report.py 的算法算出來的（沒有自己手算）？
+    A. test_food
+    B. test_bus
+    C. test_no_such
+    D. test_food_again
+    E. test_empty
+答：
