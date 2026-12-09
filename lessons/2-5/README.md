@@ -1,5 +1,7 @@
 # 2-5　SQLite 與 SQL 基礎
 
+> 影片：https://youtu.be/49qRqkMsPgY｜網頁版：https://lzrong0203.github.io/plusform-course/2-5/
+
 這課大約 50 分鐘。三圈比例 45／30／25。Windows 同學：指令在 Git Bash 照打，⌘ 換成 Ctrl（安裝見 0-W）。
 要會的：dict（1-15）、for（1-11）、def 與 return（1-18）、import（1-21）、with open 與 Path（1-23）、class 的方法（1-24）、pytest（2-3）、csv.DictReader（2-4）、2-1 的交辦與核准（先存檔、指令看懂才按同意）。
 
@@ -76,7 +78,7 @@ SELECT category, COUNT(*), COUNT(amount), AVG(amount)
 FROM t GROUP BY category;
 ```
 
-不要只聽它說：用 **5 筆小資料**自己跑一次（`tiny.sql`：故意放一筆金額空白的，先自己算答案再跑），對照它的解釋。`uv run lessons/2-5/run_sql.py tiny.sql`（這個檔自己建一張小表，跑在用完就丟的空資料庫，不動 practice.db）。再答 `null.txt` 3 題，寫 `verify.md`（五個標籤都寫了就算交了）。
+不要只聽它說：用 **5 筆小資料**自己跑一次。`tiny.sql` 的起點只有兩筆餐飲，先把資料補到五筆（故意放一筆金額空白的，寫 NULL），先自己算答案再跑，對照它的解釋。`uv run lessons/2-5/run_sql.py tiny.sql`（這個檔自己建一張小表，跑在用完就丟的空資料庫，不動 practice.db）。再答 `null.txt` 3 題，寫 `verify.md`（五個標籤都寫了就算交了）。
 
 **第③圈：先寫驗收，再交給 AI。**
 
@@ -92,7 +94,7 @@ def test_totals():
 
 2. 到原始碼控制面板按存檔點，說明寫「交辦前」（2-1 學過：交給 AI 之前先存檔）。
 
-3. 在 Copilot Chat 選 Agent，貼上這四欄（沒開 GitHub 帳號：用聊天版 AI 寫好再貼上，或打 `cp lessons/2-5/ai_db_report.py lessons/2-5/db_report.py`）：
+3. 在右邊的 Chat 選 Agent（輸入框下面那一顆），其他選單維持預設（影片是 2026-12 的 VS Code 1.149：再下面一排寫著 Copilot，旁邊只有圖示的按鈕是模式和權限，預設 Interactive、Manual permissions），貼上這四欄（沒開 GitHub 帳號：用聊天版 AI 寫好再貼上，或打 `cp lessons/2-5/ai_db_report.py lessons/2-5/db_report.py`）：
 
 ```
 目標：寫 lessons/2-5/db_report.py 的 category_totals(con, month)，查某個月（例如 "2026-11"）各分類的合計，交回 {分類: 合計}。
@@ -101,14 +103,14 @@ def test_totals():
 怎樣算做完：合計跟 CSV 版（csv_totals.py）算出來的一樣；uv run pytest lessons/2-5 全部通過，附上輸出。
 ```
 
-4. 它要執行的指令看懂才按同意。跑 `uv run pytest lessons/2-5` 驗收。課程凍結的 AI 版本（`ai_db_report.py`）會錯在 `交通`：它想跳過金額空白的，寫了 `amount > 0`，退票是負的，也被跳過了。改成 `amount IS NOT NULL`，改到全過。
+4. 交辦裡寫了「它要執行的指令先給我看」，它會先把指令列出來，再跳出確認（標題 Run in terminal 後面接一句它寫的說明，下面是那一行指令，按鈕是 **Allow Once**（同意這一次）、**Skip**（拒絕）、**Explain**（請它解釋）），看懂才按同意。跑 `uv run pytest lessons/2-5` 驗收。課程凍結的 AI 版本（`ai_db_report.py`）會錯在 `交通`：它想跳過金額空白的，寫了 `amount > 0`，退票是負的，也被跳過了。改成 `amount IS NOT NULL`，改到全過。
 5. 寫 `decision.md`，收了再按一個存檔點。
 
 ## 2. 提示
 
 - **SQLite 是一個檔案：** `sqlite3.connect("practice.db")` 打開（沒有就建一個新的）；改了資料要 `con.commit()` 才會存進檔案。`":memory:"` 是只在記憶體裡、用完就丟的資料庫（測試用）。
 - **SQL 的四個字：** `SELECT` 拿哪幾欄、`FROM` 哪一張表、`WHERE` 挑出哪幾筆、`GROUP BY` 照什麼分組。大小寫都可以，習慣上關鍵字寫大寫。
-- **值一律用問號交：** 不要用 f-string 或 `+` 把值拼進 SQL。單引號、奇怪的備註、有人故意寫的一段 SQL，都會變成指令的一部分。
+- **值另外交給 execute：** 不要用 f-string 或 `+` 把值拼進 SQL（官方文件提醒，用字串組 SQL 容易被 SQL 注入）。單引號、奇怪的備註、有人故意寫的一段 SQL，都會變成指令的一部分。這一課用問號，每個問號對應一個值。
 - **NULL：** 沒有值。`SUM`、`AVG`、`COUNT(amount)` 都會跳過 NULL；`COUNT(*)` 數的是列數，NULL 那一列也算。要挑出空白的用 `amount IS NULL`，跳過空白的用 `amount IS NOT NULL`。
 - **amount > 0 不等於跳過空白：** 它也會跳過負的（退款、退票）。
 - **第 2 級交辦給 agent 的三條規矩：** 它不能改 `tests/`、不能用 pip 裝套件、沒附測試的輸出不算做完。

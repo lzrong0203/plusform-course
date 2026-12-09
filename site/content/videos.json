@@ -1,6 +1,6 @@
 {
  "_說明": "由 site/build.py sync 從製作專案產生（只收已公開的課），手改會被蓋掉。",
- "synced_at": "2026-12-09T16:33+08:00",
+ "synced_at": "2026-12-09T21:58+08:00",
  "lessons": {
   "0-0": {
    "youtube_id": "WXXZDcxTIgI",
@@ -2789,6 +2789,88 @@
     "before": "在課程資料夾打 git pull，再打 uv run check.py start 2-4，把作業複製到帳本的 lessons/2-4。第一次看這門課：課程資料夾和帳本在 0-5 到 0-7 建好（從 0-1 課程導覽開始看最完整）。",
     "windows": "指令在 Git Bash 照打（安裝見 0-W），⌘ 換成 Ctrl。",
     "sources": "Python 3.13 官方文件（docs.python.org：csv、json、codecs、re），2026-11-20 擷取；uv add pandas、uv run pytest、check 2-4 在練習用的資料夾實際跑過（uv 0.13.8、Python 3.13.18、pandas 3.1.1）。12-05 再核對：原句都還在，再跑一次輸出一樣。"
+   }
+  },
+  "2-5": {
+   "youtube_id": "49qRqkMsPgY",
+   "published_at": "2026-12-09T21:58:00+08:00",
+   "duration_s": 1124.27,
+   "yt_title": "Python SQLite 教學：不用另外裝資料庫，一句 SQL 就能查出每一類花多少？｜AI 時代的 Python 零基礎課 2-5",
+   "desc": {
+    "intro": "Python SQLite 教學：這一課把帳放進 SQLite，用 SQL 查出來。用資料庫一定要另外裝一套軟體嗎？Python 內建 sqlite3 模組，一個檔案就是一個資料庫。熊先用 sqlite3 建一張資料表，用 f-string 把每一筆帳拼成 INSERT 的 SQL，結果跑到第九筆就當掉了：為什麼偏偏是這一筆？改成用問號，把值另外交給 execute（官方文件提醒，用字串組 SQL 容易被 SQL 注入），十一筆都放進去了。接著用 SELECT、WHERE 挑出餐飲，用 GROUP BY 查本月各分類的合計：跑之前先猜會印出幾列，最後四個數字要跟 CSV 版一樣。第②圈請家教看一條有 COUNT、AVG 的 SQL：家教不直接講答案，要熊先猜、拿三筆數字算兩次，再自己做實驗；熊用五筆小資料跑一次，看 AVG 會不會把空的那一筆算進去。第③圈先手算各分類的合計、寫成驗收測試，再交給 Copilot 的 agent 寫查詢，它要執行一條指令，該不該按同意？課程固定的另一份 AI 版本，跑得過熊的測試嗎？影片裡都先猜，再跑給你看。",
+    "chapters": [
+     [
+      0,
+      "0:00",
+      "這一課要解決的問題：一句 SQL 查得出合計嗎"
+     ],
+     [
+      54,
+      "0:54",
+      "前情提要"
+     ],
+     [
+      89,
+      "1:29",
+      "第①圈 SQLite 是什麼、建一張表"
+     ],
+     [
+      201,
+      "3:21",
+      "第①圈 第九筆為什麼當掉：用問號交值"
+     ],
+     [
+      341,
+      "5:41",
+      "第①圈 SELECT、WHERE"
+     ],
+     [
+      393,
+      "6:33",
+      "第①圈 GROUP BY 查各分類合計"
+     ],
+     [
+      534,
+      "8:54",
+      "第②圈 用 5 筆小資料驗證 AI 的解釋"
+     ],
+     [
+      704,
+      "11:44",
+      "第③圈 先手算合計，寫驗收測試"
+     ],
+     [
+      799,
+      "13:19",
+      "第③圈 交給 Copilot agent、驗收、存檔"
+     ],
+     [
+      938,
+      "15:38",
+      "第③圈 課程固定的 AI 版本，跑測試驗收"
+     ],
+     [
+      1056,
+      "17:36",
+      "作業"
+     ],
+     [
+      1083,
+      "18:03",
+      "技能樹與下一課"
+     ]
+    ],
+    "homework_heading": "作業（大約 50 分鐘；完整步驟在課程資料夾的 lessons/2-5/README.md）",
+    "homework": [
+     "一、第①圈：import_csv.py 先寫 CREATE TABLE，再把 f-string 拼的 INSERT 改成用問號交值；q1.sql 用 WHERE 挑出餐飲、q2.sql 用 GROUP BY 查本月各分類合計（要跟 csv_totals.py 一樣）；sql.txt 三題。",
+     "二、第②圈：請家教解釋一條 SQL（先自己猜），先把 tiny.sql 的資料補到五筆（其中一筆金額寫 NULL），自己跑一次驗證；null.txt 三題、寫 verify.md。",
+     "三、第③圈：先在 tests/test_db.py 手算 11 月各分類的合計，按存檔點，再請 Copilot 的 agent 寫 db_report.py（沒有 GitHub 帳號：在帳本打 cp lessons/2-5/ai_db_report.py lessons/2-5/db_report.py，用課程固定的 AI 版本）；uv run pytest lessons/2-5 驗收，改到全過，寫 decision.md，收了再按一個存檔點。",
+     "做完回到課程資料夾打 uv run check.py 2-5（它還會拿一份你沒看過的帳試你的 db_report.py）。"
+    ],
+    "stations": "影片裡有七個思考站：出現「思考站」或「換你做」的時候可以按暫停，想好、做完再回來看答案。",
+    "before": "在課程資料夾打 git pull，再打 uv run check.py start 2-5，把作業複製到帳本的 lessons/2-5。第一次看這門課：課程資料夾和帳本在 0-5 到 0-7 建好（從 0-1 課程導覽開始看最完整）。",
+    "windows": "指令在 Git Bash 照打（安裝見 0-W），⌘ 換成 Ctrl。",
+    "sources": "Python 3.13 官方文件（docs.python.org：sqlite3）、SQLite 官方文件（sqlite.org：About SQLite、Built-in Aggregate Functions），2026-11-20 擷取、2026-12-05 再核對；import_csv.py、run_sql.py、uv run pytest、check 2-5 在練習用的資料夾實際跑過（uv 0.13.8、Python 3.13.18，12-05 再跑一次輸出一樣）。"
    }
   }
  }

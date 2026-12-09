@@ -1,0 +1,124 @@
+{
+ "_說明": "2-5 課頁的文字（手寫），照 content/2-4.json 的範本與 DESIGN.md「課頁導流原則」寫。影片 ID、章節、作業、依據由 build.py 從 videos.json（sync 產生）與說明欄、README 帶入；影片公開前 site.json 已經列了這課也沒關係，產生網站時會先跳過，check 用製作稿的說明欄暫代。五個猜題站都收（① 為什麼這一筆會當掉、① 會印出幾列合計、② 交通的 AVG、③ 十一月交通的合計、③ 按不按同意）；兩個換你做不收。思考站的字照 course/production/2-5/script.json 的站卡（選項照站卡原字）。quiz 的 t＝題目畫面第一次出現那句的開始秒數取整數減 1（c205 v19 時間軸 s027 214.91、s057 419.80、s085 635.80、s097 731.71、s114 852.23；時間軸再改版要重對；VS Code 1.149 重錄 s110–s124 若改台詞，s114 那題要重對）。entries.csv 是課程編的假資料。2-5 沒有補充.md（不寫 supplement）。2026-12-05 準備（v17 第二階段）。",
+ "updated": "2026-12-09",
+ "seo_title": "Python SQLite 教學：不用另外裝資料庫，一句 SQL 就能查出每一類花多少？",
+ "title_suffix": "｜Python 零基礎課 2-5",
+ "h1": "Python SQLite 教學：不用另外裝資料庫，一句 SQL 就能查出每一類花多少？",
+ "meta_description": "免費 Python 零基礎教學 2-5：用 Python 內建的 sqlite3 建一張資料表，把帳放進去，用 SELECT、WHERE、GROUP BY 查出各分類的合計。值為什麼要用問號交給 execute？先用五筆小資料驗證家教對 COUNT、AVG 的解釋，再手算合計寫成驗收測試，交給 Copilot 的 agent 寫查詢。附影片章節、思考站題目與作業。",
+ "teaches": [
+  "用 sqlite3 建表，把帳放進去",
+  "值用問號交給 execute",
+  "SELECT、WHERE、GROUP BY 查各分類合計",
+  "用小資料、用測試驗收 AI"
+ ],
+ "homework_minutes": 50,
+ "watch_tip": "**先看影片、先猜再看。**影片裡出現「思考站」就按暫停，想好再看答案。",
+ "learn": [
+  "**每想問一個新問題，就要改一次程式**：這一課把帳放進 Python 內建的 SQLite，用一句 SQL 查出各分類的合計。",
+  "接著用五筆小資料驗證家教的解釋；再手算合計寫好測試，驗收 AI 寫的查詢。"
+ ],
+ "quiz_intro": "先在紙上寫下答案，再按「從影片看這一題」，一兩分鐘內揭曉。這一頁不放解答。",
+ "quiz": [
+  {
+   "t": 213,
+   "q": "為什麼這一筆會當掉？",
+   "lead": "f-string 拼的 SQL，跑到第九筆（備註是熊's 生日蛋糕）就當掉：",
+   "code_label": "終端機",
+   "code": "sqlite3.OperationalError: near \"s\": syntax error",
+   "options": [
+    "金額四百五十太大",
+    "備註的單引號，被當成 SQL 的一部分",
+    "資料庫存不了中文"
+   ],
+   "spoilers": [
+    "答案是 B",
+    "提早把字串收掉"
+   ]
+  },
+  {
+   "t": 418,
+   "q": "這一句會印出幾列合計？",
+   "lead": "帳裡還有一筆醫療，金額空白。q2.sql 查本月各分類合計，跑之前先猜：",
+   "code_label": "q2.sql",
+   "code": "SELECT category, SUM(amount) FROM entries\nWHERE date LIKE '2026-11%'\nGROUP BY category;",
+   "options": [
+    "十一列",
+    "四列，跟 CSV 版一樣",
+    "五列"
+   ],
+   "spoilers": [
+    "答案是 C",
+    "醫療 | None"
+   ]
+  },
+  {
+   "t": 634,
+   "q": "交通的 AVG(amount) 是多少？",
+   "lead": "tiny.sql 建一張小表，交通三筆裡有一筆是空的：",
+   "code_label": "tiny.sql（節錄）",
+   "code": "  ('交通', 50), ('交通', NULL), ('交通', 40);\nSELECT category, COUNT(*), COUNT(amount), AVG(amount)\nFROM t GROUP BY category;",
+   "options": [
+    "30，空的算成 0",
+    "45，空的那一筆不算",
+    "90，全部加起來"
+   ],
+   "spoilers": [
+    "答案是 B",
+    "交通 | 3 | 2 | 45.0"
+   ]
+  },
+  {
+   "t": 730,
+   "q": "十一月交通的合計是多少？",
+   "lead": "entries.csv 十一月的交通有三筆：",
+   "code_label": "entries.csv（節錄）",
+   "code": "2026-11-02,捷運加值,交通,500,\n2026-11-12,客運,交通,420,回家\n2026-11-16,客運退票,交通,-420,改期",
+   "options": [
+    "920，退票不算",
+    "1340，退票也加上去",
+    "500，退票要扣掉"
+   ],
+   "spoilers": [
+    "答案是 C",
+    "退票負 420"
+   ]
+  },
+  {
+   "t": 851,
+   "q": "它要執行這條指令，按不按同意？",
+   "lead": "Copilot 的 agent 接著要執行這一行：",
+   "code_label": "終端機",
+   "code": "uv run pytest lessons/2-5",
+   "options": [
+    "按，這條只是跑測試",
+    "不按，AI 要跑的指令都不能按",
+    "不用看，全部按同意"
+   ],
+   "spoilers": [
+    "答案是 A",
+    "交辦時就說好了"
+   ]
+  }
+ ],
+ "homework_lead": "作業在課程資料夾（0-7 用 git clone 下載過）。在終端機打這三行，把這課的起點檔複製到你的帳本：",
+ "homework_rows": [
+  "第①圈：建表、改成用問號交值；q1.sql、q2.sql 查帳；sql.txt 三題。",
+  "第②圈：請家教解釋一條 SQL，用 tiny.sql 驗證；null.txt、verify.md。",
+  "第③圈：先手算合計寫好測試，存檔後交給 agent；驗收到全過，寫 decision.md。"
+ ],
+ "windows": "指令在 Git Bash 照打（安裝見 0-W），⌘ 換成 Ctrl；存檔是 Ctrl＋S。",
+ "homework_ask": "**第③圈交件前問自己：**你的測試，抓得到「沒篩月份」的版本嗎？",
+ "key_points": [
+  "f-string 把值拼進 SQL，單引號會改掉指令；值要另外交給 execute（這一課用問號）。",
+  "GROUP BY 把同一類分成一組；SUM、AVG、COUNT(amount) 都跳過 NULL。",
+  "要跳過空白就寫 IS NOT NULL；寫大於 0，負的退票也會一起被跳過。",
+  "AI 的解釋用小資料驗證；AI 寫的 SQL，用手算的合計寫成測試再收。"
+ ],
+ "reference": [
+  {
+   "text": "db_report.py 的一種正確寫法",
+   "path": "lessons/2-5/reference/db_report.py",
+   "note": "做完作業再看"
+  }
+ ]
+}
