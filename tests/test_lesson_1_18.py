@@ -140,6 +140,16 @@ class Total(unittest.TestCase):
         self.assertFalse(out.results[0].ok)
         self.assertIn("[10, 20]", out.results[0].detail)
 
+    def test_copying_video_months_py_data_lines_passes(self):
+        """v11（上架前新手角度同類坑，照 1-15 v15／1-17 v14）：照抄影片 months.py 的 def 和 nov、dec 兩行貼在註解下面，
+        起點檔原本的 nov、dec 還在、兩段加總改成呼叫 total；nov 寫了兩次，total-run 的 swap 寫了 all，兩處都換，照抄也判對。"""
+        head = (D / "start" / "total.py").read_text(encoding="utf-8").split("\nnov = ")[0]
+        write(mine("total.py"), head + "\ndef total(amounts):\n    s = 0\n    for a in amounts:\n        s = s + a\n    return s\n\n"
+              "nov = [120, 85, 300]\ndec = [65, 200]\n\nnov = [120, 85, 300]\ndec = [65, 200]\n\n"
+              "print(\"11 月合計\", total(nov), \"元\")\nprint(\"12 月合計\", total(dec), \"元\")\n")
+        out = ev(self.IDS)
+        self.assertTrue(all(r.ok for r in out.results), [(r.id, r.detail) for r in out.results])
+
     def test_sum_inside_also_passes(self):
         write(mine("total.py"), "def total(amounts):\n    return sum(amounts)\n\n"
               "nov = [120, 85, 300]\ndec = [65, 200]\nprint(\"11 月合計\", total(nov), \"元\")\nprint(\"12 月合計\", total(dec), \"元\")\n")
@@ -186,7 +196,7 @@ class ByCategory(unittest.TestCase):
     def test_start_fails_and_reference_passes(self):
         out = ev(self.IDS)
         self.assertFalse(any(r.ok for r in out.results), [(r.id, r.ok) for r in out.results])
-        self.assertIn("「輸入：」後面還空着", part(out, "doc").detail)
+        self.assertIn("「輸入：」後面還空著", part(out, "doc").detail)
         shutil.copy(D / "reference" / "by_category.py", mine("by_category.py"))
         out = ev(self.IDS)
         self.assertTrue(all(r.ok for r in out.results), [(r.id, r.detail) for r in out.results])

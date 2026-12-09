@@ -1,0 +1,122 @@
+{
+ "_說明": "2-3 課頁的文字（手寫），照 content/2-4.json 的範本與 DESIGN.md「課頁導流原則」寫。影片 ID、章節、作業、依據由 build.py 從 videos.json（sync 產生）與說明欄、README 帶入；影片公開前 site.json 已經列了這課也沒關係，產生網站時會先跳過，check 用製作稿的說明欄暫代。五個猜題站都收（① 這次 pytest 會怎麼說、① 今天是 11 月 3 日，明天再跑會怎樣（v16 補今天日期）、② 還要自己寫 raise 嗎、③ 哪一個測試怎麼寫錯都會過、③ 三個測試有哪一個算過 1 月（v16 改問法））；兩個換你做不收。思考站的字照 course/production/2-3/script.json 的站卡（選項照站卡原字；第③圈第一站是 2026-12-06 VS Code 1.149 重錄、Copilot 新寫的三個測試）。quiz 的 t＝題目畫面第一次出現那句的開始秒數取整數減 1（c203 v16 時間軸 s021 164.54、s045 320.35、s067 504.94、s103 763.60、s119 869.62；時間軸再改版要重對；v15 第②圈 lead 補需求卡，40 字上限內）。2026-12-06 準備（v14 第二階段）。",
+ "updated": "2026-12-06",
+ "seo_title": "Python pytest 測試教學：先寫測試再寫程式，AI 寫的測試全部都過就能收下嗎？",
+ "title_suffix": "｜Python 零基礎課 2-3",
+ "h1": "Python pytest 測試教學：先寫測試再寫程式，AI 寫的測試全部都過就能收下嗎？",
+ "meta_description": "免費 Python 零基礎教學 2-3：用 uv add --dev 裝 pytest，把 assert 搬進測試檔，先寫測試看它紅、再改程式讓它變綠；用 parametrize 一次測六組、monkeypatch 換掉今天。再請 Copilot 的 agent 寫測試，拿四個寫錯的版本去跑，看它抓不抓得到錯。附影片章節、思考站題目與作業。",
+ "teaches": [
+  "裝 pytest、跑 uv run pytest",
+  "先寫測試看它紅，再讓它變綠",
+  "parametrize、monkeypatch",
+  "用壞版本審 AI 的測試"
+ ],
+ "homework_minutes": 50,
+ "watch_tip": "**先看影片、先猜再看。**影片裡出現「思考站」就按暫停，想好再看答案。",
+ "learn": [
+  "**第 1 級的 assert 停在第一條不成立的**。這一課換成 pytest，一個指令跑完 test_ 開頭的檔；先寫測試看它紅，再改程式讓它變綠。",
+  "最後請 Copilot 的 agent 寫測試，你來審。"
+ ],
+ "quiz_intro": "先在紙上寫下答案，再按「從影片看這一題」，一兩分鐘內揭曉。這一頁不放解答。",
+ "quiz": [
+  {
+   "t": 163,
+   "q": "這次 pytest 會怎麼說？",
+   "lead": "搬進 tests/test_split.py 以後，熊打：",
+   "code_label": "終端機",
+   "code": "uv run pytest",
+   "options": [
+    "跟剛才一樣，停在第一條不成立的",
+    "三個測試，各自說過了沒有",
+    "什麼都不印"
+   ],
+   "spoilers": [
+    "答案是 B",
+    "1 failed, 2 passed"
+   ]
+  },
+  {
+   "t": 319,
+   "q": "今天是 11 月 3 日，明天再跑會怎樣？",
+   "lead": "fill_date 收到空的字串就交回今天。這個測試今天會過：",
+   "code_label": "tests/test_dates.py（節錄）",
+   "code": "assert dates.fill_date(\"\") == \"11/03\"",
+   "options": [
+    "照樣過",
+    "pytest 自動改成明天",
+    "不過了"
+   ],
+   "spoilers": [
+    "答案是 C",
+    "只有 11 月 3 號那天會過"
+   ]
+  },
+  {
+   "t": 503,
+   "q": "還要自己寫 raise 嗎？",
+   "lead": "需求卡：人數至少 1 個人，不然丟 ValueError。人數 0 時 Python 也丟錯：",
+   "code_label": "終端機",
+   "code": "ZeroDivisionError: integer division or modulo by zero",
+   "options": [
+    "不用，反正 Python 會丟錯",
+    "要，需求卡寫的是 ValueError，負數也要擋",
+    "不用測，人數是 0 不會發生"
+   ],
+   "spoilers": [
+    "答案是 B",
+    "碰巧丟出來的"
+   ]
+  },
+  {
+   "t": 762,
+   "q": "哪一個測試，不管程式怎麼寫錯，都照樣會過？",
+   "lead": "Copilot 寫的三個測試：",
+   "code_label": "tests/test_monthly.py（節錄）",
+   "code": "assert monthly_total(entries, 11) == 135\nassert monthly_total([], 11) == 0\nassert monthly_total(entries, 11) == 0",
+   "options": [
+    "第二個：空的帳是 0",
+    "第三個：沒有 11 月是 0",
+    "一個都沒有"
+   ],
+   "spoilers": [
+    "答案是 C",
+    "都跟算好的數字比"
+   ]
+  },
+  {
+   "t": 868,
+   "q": "剛看過的三個測試，有哪一個算過 1 月？",
+   "lead": "check 要拿四個壞版本，跑 Copilot 寫的那三個測試：",
+   "options": [
+    "一個都沒有",
+    "第一個",
+    "第三個"
+   ],
+   "spoilers": [
+    "答案是 A",
+    "三個算的都是 11 月"
+   ]
+  }
+ ],
+ "homework_lead": "作業在課程資料夾（0-7 用 git clone 下載過）。在終端機打這三行，把這課的起點檔複製到你的帳本：",
+ "homework_rows": [
+  "第①圈：裝 pytest、先紅後綠、parametrize 六組、monkeypatch 換掉今天。",
+  "第②圈：問家教漏了哪些邊界情況，寫好 edges.md。",
+  "第③圈：先存檔，請 agent 寫測試；你來審，改到四個壞版本都抓到。"
+ ],
+ "windows": "指令在 Git Bash 照打（安裝見 0-W），⌘ 換成 Ctrl；存檔是 Ctrl＋S。",
+ "homework_ask": "**第③圈交件前問自己：**測試全都過，四個寫錯的版本也抓得到嗎？",
+ "key_points": [
+  "先寫測試、跑一次看它紅，再改程式讓它變綠；沒紅過的測試，不知道它抓不抓得到錯。",
+  "期望值要自己手算；照程式的算法算出來的，程式想錯了它也跟著錯。",
+  "AI 寫的測試全部都過不夠：拿寫錯的版本去跑，看它抓不抓得到。"
+ ],
+ "supplement": "官方文件原句、家教完整對話、Copilot 寫的測試",
+ "reference": [
+  {
+   "text": "test_split.py、test_dates.py、test_monthly.py 的一種寫法",
+   "path": "lessons/2-3/answers/",
+   "note": "做完作業再看"
+  }
+ ]
+}

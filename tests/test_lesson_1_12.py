@@ -236,17 +236,17 @@ class Grading(unittest.TestCase):
         p = L / "lessons/1-12/tutor.md"
         out = ev("1-12", ["tutor"])
         self.assertFalse(out.results[0].ok)
-        self.assertIn("第 1 題的「家教問：」後面還空着", out.results[0].detail)
+        self.assertIn("第 1 題的「家教問：」後面還空著", out.results[0].detail)
         fill_tutor(p, 2)
-        self.assertIn("第 3 題的「家教問：」後面還空着", ev("1-12", ["tutor"]).results[0].detail)
+        self.assertIn("第 3 題的「家教問：」後面還空著", ev("1-12", ["tutor"]).results[0].detail)
         fill_tutor(p, 3)
         self.assertTrue(ev("1-12", ["tutor"]).results[0].ok)
-        # 回答寫在下一行（往下接着寫）也算；「我的回答：」只寫一個問號不算
+        # 回答寫在下一行（往下接著寫）也算；「我的回答：」只寫一個問號不算
         t = p.read_text(encoding="utf-8").replace(f"我的回答：{TUTOR_QA[0][1]}", "我的回答：\n黃燈，\n因為剛好等於也成立。")
         p.write_text(t, encoding="utf-8")
         self.assertTrue(ev("1-12", ["tutor"]).results[0].ok)
         p.write_text(t.replace(f"我的回答：{TUTOR_QA[1][1]}", "我的回答：？"), encoding="utf-8")
-        self.assertIn("第 2 題的「我的回答：」後面還空着", ev("1-12", ["tutor"]).results[0].detail)
+        self.assertIn("第 2 題的「我的回答：」後面還空著", ev("1-12", ["tutor"]).results[0].detail)
         p.write_text(t.replace("## 第 3 題\n\n家教問：", "## 第 3 題\n\n"), encoding="utf-8")
         self.assertIn("找不到第 3 題的「家教問：」", ev("1-12", ["tutor"]).results[0].detail)
 

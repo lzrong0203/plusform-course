@@ -122,6 +122,32 @@ class Scope(unittest.TestCase):
         self.assertFalse(out.results[0].ok)
 
 
+class WarnDemo(unittest.TestCase):
+    """v11（2026-12-03 上架前 Codex 新手角度）：影片 s055–s060 熊的示範檔 warn.py 放進起點檔，學員照影片打 uv run lessons/1-19/warn.py 找得到檔；
+    行號跟影片一樣（第 1 行 def 還沒有預設值、第 6 行 print(warn(1200))、第 7 行空著），照影片改那兩行跑出來就是畫面上的兩行。"""
+
+    def test_start_warn_py_lines_match_video(self):
+        lines = (D / "start" / "warn.py").read_text(encoding="utf-8").splitlines()
+        self.assertEqual(lines[:7], ["def warn(total, budget):", "    if total > budget:", '        return "超過預算"', '    return "還在預算內"', "",
+                                     "print(warn(1200))", ""])
+        self.assertTrue(all(ln == "" or ln.startswith("#") for ln in lines[7:]), lines[7:])
+
+    def test_video_edits_print_two_lines(self):
+        import contextlib
+        import io
+        lines = (D / "start" / "warn.py").read_text(encoding="utf-8").splitlines()
+        lines[0] = "def warn(total, budget=1000):"
+        lines[6] = "print(warn(1200, budget=1500))"
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            exec(compile("\n".join(lines) + "\n", "warn.py", "exec"), {})
+        self.assertEqual(buf.getvalue(), "超過預算\n還在預算內\n")
+
+    def test_start_copies_warn_py(self):
+        start()
+        self.assertTrue(mine("warn.py").is_file())
+
+
 class AddEntry(unittest.TestCase):
     IDS = ["add-def", "add-1", "add-2", "add-3", "add-run"]
 
@@ -199,7 +225,7 @@ class Tutor(unittest.TestCase):
     def test_empty_then_filled(self):
         out = ev(["tutor"])
         self.assertFalse(out.results[0].ok)
-        self.assertIn("「我踩到的錯：」後面還空着", out.results[0].detail)
+        self.assertIn("「我踩到的錯：」後面還空著", out.results[0].detail)
         p = mine("tutor.md")
         txt = p.read_text(encoding="utf-8")
         for lab in ("我踩到的錯：", "家教問我的：", "我的回答：", "我出的題目：", "家教的回答：", "跑出來對不對："):
@@ -218,7 +244,7 @@ class OverLimit(unittest.TestCase):
     def test_start_fails_and_reference_passes(self):
         out = ev(self.IDS)
         self.assertFalse(any(r.ok for r in out.results), [(r.id, r.ok) for r in out.results])
-        self.assertIn("「輸入：」後面還空着", part(out, "doc").detail)
+        self.assertIn("「輸入：」後面還空著", part(out, "doc").detail)
         shutil.copy(D / "reference" / "over_limit.py", mine("over_limit.py"))
         out = ev(self.IDS)
         self.assertTrue(all(r.ok for r in out.results), [(r.id, r.detail) for r in out.results])
@@ -286,6 +312,16 @@ class Asserts(unittest.TestCase):
     def test_bear_three_lines_catch_all_three(self):
         out = r3(BEAR)
         self.assertTrue(all(r.ok for r in out.results), [(r.id, r.detail) for r in out.results])
+
+    def test_copying_video_checks_whole_below_start_passes(self):
+        """v11：學員照影片 K10 把熊的 checks_over_limit.py 整段（連 import、第一條範例）抄在起點檔下面：import 和範例重複也照樣全過、green 也過。"""
+        video = (D / "answers" / "checks_over_limit.py").read_text(encoding="utf-8").split("\n", 1)[1]   # 影片 K10＝答案檔第 2 行起
+        text = (D / "start" / "checks_over_limit.py").read_text(encoding="utf-8") + video
+        out = r3(text)
+        self.assertTrue(all(r.ok for r in out.results), [(r.id, r.detail) for r in out.results])
+        write(mine("over_limit.py"), HEAD + DOC + BODY)
+        out = ev(["green"])
+        self.assertTrue(out.results[0].ok, out.results[0].detail)
 
     def test_without_keyword_misses_hardcoded_300(self):
         out = r3(IMP + A1 + A3 + "assert over_limit([500, 320, 80]) == [500, 320]\n")

@@ -250,7 +250,7 @@ class Tutor(unittest.TestCase):
     def test_empty_then_filled(self):
         out = ev(["tutor"])
         self.assertFalse(out.results[0].ok)
-        self.assertIn("「家教問我的：」後面還空着", out.results[0].detail)
+        self.assertIn("「家教問我的：」後面還空著", out.results[0].detail)
         p = mine("tutor.md")
         txt = p.read_text(encoding="utf-8")
         for lab in ("家教問我的：", "我一開始的回答：", "家教怎麼說：", "我加 print 跑出來的："):
@@ -269,7 +269,7 @@ class Top3(unittest.TestCase):
     def test_start_fails_and_reference_passes(self):
         out = ev(self.IDS)
         self.assertFalse(any(r.ok for r in out.results), [(r.id, r.ok) for r in out.results])
-        self.assertIn("「輸入：」後面還空着", part(out, "doc").detail)
+        self.assertIn("「輸入：」後面還空著", part(out, "doc").detail)
         shutil.copy(D / "reference" / "top3.py", mine("top3.py"))
         out = ev(self.IDS)
         self.assertTrue(all(r.ok for r in out.results), [(r.id, r.detail) for r in out.results])

@@ -41,6 +41,7 @@ check.py（學員端）和 tools/validate_lesson.py（老師端）共用這一�
                   檢查寫出來的檔案內容、不該出現的檔案；不碰學員帳本裡真的 ledger.txt。ast_require 加 with_open（open 要寫在 with 後面）、
                   open_utf8（每個 open 都要寫 encoding="utf-8"））
                 （2-1 在 run 加 exact_spaces：expect_exact 的行內空格要一模一樣（對齊的報表；一般的比法會把連續空白併成一個））
+                （1-15 在 swap 加 all：true＝換掉全部符合的地方（預設只換第一個）；照抄影片整段貼在起點檔下面、資料那一行寫了兩次也換得到）
                 （1-24 在 run 的 sandbox 加 probe：{檔名: 課程這一課資料夾裡的路徑}，課程準備的小程式複製進暫存資料夾，
                   步驟跑它：它 import 學員的檔（例如 entry.py 的 Entry）另外做幾筆資料試試看，印出來的照一般的 expect_* 比）
   func_shape    學員寫的函式長得對不對（1-18 起；只看程式的樣子、不跑）：有沒有 def 那個名字、docstring 有沒有寫輸入／輸出／例子、
@@ -840,6 +841,12 @@ def error_kind(stderr: str) -> str | None:
     return None
 
 
+def swap_count(swap: dict) -> int:
+    """swap 要換掉幾個地方（re.sub 的 count）：預設只換第一個；1-15 起寫了 "all": true 的題目換掉全部出現的地方
+    （照抄影片整段貼在起點檔下面，totals／entries／limits 寫了兩次，只換第一個的話後面那一行又蓋回原本的資料）。"""
+    return 0 if swap.get("all") else 1
+
+
 class RunCheck(Check):
     def own_timeout(self) -> float | None:
         """1-10 起：checks.json 這一題寫了 timeout（秒）就用它（再上限環境的逾時），沒寫照舊用環境的（預設 30 秒）。"""
@@ -906,7 +913,7 @@ class RunCheck(Check):
                         if sib.name != path.name and sib.is_file():
                             shutil.copyfile(sib, tmpdir / sib.name)
                 moved = tmpdir / path.name
-                moved.write_text(pat.sub(swap["to"], src, count=1), encoding="utf-8")
+                moved.write_text(pat.sub(swap["to"], src, count=swap_count(swap)), encoding="utf-8")
                 p = self.ctx.env.run_file(moved, stdin=stdin)
             finally:
                 shutil.rmtree(tmpdir, ignore_errors=True)
@@ -1017,7 +1024,7 @@ class RunCheck(Check):
                 pat = re.compile(swap["find"], re.MULTILINE)
                 if not pat.search(originals.get(target, "")):
                     return None, [swap.get("missing", "找不到題目規定要有的那一行。")], ""
-                swapped[target] = pat.sub(swap["to"], originals[target], count=1)
+                swapped[target] = pat.sub(swap["to"], originals[target], count=swap_count(swap))
             last = None
             steps = sb.get("steps", [{"run": path.name, "cwd": "."}])
             for k, st in enumerate(steps, start=1):
@@ -1387,7 +1394,7 @@ class FilledCheck(Check):
                     return
                 body = "".join(found[lab][n - 1].split()).strip("？?。.…")
                 if len(body) < need:
-                    r.detail = f"{name}：{where}的「{shown}」後面還空着。寫完存檔，再打一次。" + (
+                    r.detail = f"{name}：{where}的「{shown}」後面還空著。寫完存檔，再打一次。" + (
                         f"\n  提示：{self.spec['hint']}" if self.spec.get("hint") else "")
                     return
                 if lab in md_list and not any(re.match(r"\d+[.)]\s*\S", x) for x in rows[lab][n - 1]):
@@ -1452,11 +1459,11 @@ class FuncShapeCheck(Check):
             sec = _doc_sections(doc, labels)
             for lab, shown in zip(labels, s["docstring"]):
                 if lab not in sec:
-                    r.detail = f"{func} 的 docstring 裡找不到「{shown}」：一行寫一個，標籤後面接着寫。"
+                    r.detail = f"{func} 的 docstring 裡找不到「{shown}」：一行寫一個，標籤後面接著寫。"
                     return
                 body = "".join(sec[lab].split()).strip("？?。.…")
                 if len(body) < 2:
-                    r.detail = f"{func} 的 docstring：「{shown}」後面還空着。" + (f"\n  提示：{s['hint']}" if s.get("hint") else "")
+                    r.detail = f"{func} 的 docstring：「{shown}」後面還空著。" + (f"\n  提示：{s['hint']}" if s.get("hint") else "")
                     return
             ex = next((lab for lab, shown in zip(labels, s["docstring"]) if "例子" in shown), None)
             if s.get("example") and ex is not None and f"{func}(" not in "".join(sec[ex].split()):

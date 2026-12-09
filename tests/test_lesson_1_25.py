@@ -168,7 +168,7 @@ class Debug(unittest.TestCase):
         start()
 
     def test_right_answers(self):
-        answer("debug.txt", ["B", "A", "C", "B"])
+        answer("debug.txt", ["B", "A", "C", "C"])
         out = ev(["debug"])
         self.assertTrue(all(r.ok for r in out.results), [(r.id, r.detail) for r in out.results])
 
@@ -180,7 +180,7 @@ class Debug(unittest.TestCase):
 
     def test_key(self):
         key = json.loads((D / "answers" / "debug.json").read_text(encoding="utf-8"))
-        self.assertEqual([q["accept"] for q in key["questions"]], [["B"], ["A"], ["C"], ["B"]])
+        self.assertEqual([q["accept"] for q in key["questions"]], [["B"], ["A"], ["C"], ["C"]])
 
 
 class Ask(unittest.TestCase):
@@ -188,12 +188,12 @@ class Ask(unittest.TestCase):
         start()
 
     def test_right_answers(self):
-        answer("ask.txt", ["B", "C", "A"])
+        answer("ask.txt", ["B", "A", "A"])
         out = ev(["ask"])
         self.assertTrue(all(r.ok for r in out.results), [(r.id, r.detail) for r in out.results])
 
     def test_wrong_answers(self):
-        answer("ask.txt", ["A", "A", "C"])
+        answer("ask.txt", ["A", "B", "C"])
         out = ev(["ask"])
         self.assertFalse(any(r.ok for r in out.results))
 
@@ -243,11 +243,11 @@ class BugReport(unittest.TestCase):
         self.assertIn("編號", out.results[0].detail)
 
     def test_empty_number_is_not_a_step(self):
-        """只留起點檔的「1. 」沒寫字：算還空着。"""
+        """只留起點檔的「1. 」沒寫字：算還空著。"""
         write(mine("bug_report.md"), GOOD_REPORT.replace("1. 在帳本資料夾打 `uv run lessons/1-25/report.py`\n2. 看終端機印出來的字\n", "1. \n"))
         out = ev(["bug-report"])
         self.assertFalse(out.results[0].ok)
-        self.assertIn("還空着", out.results[0].detail)
+        self.assertIn("還空著", out.results[0].detail)
 
     def test_missing_expected(self):
         write(mine("bug_report.md"), GOOD_REPORT.replace("印出 下期扣款 2026-02-28（2 月沒有 31 號，用 2 月最後一天）\n", ""))

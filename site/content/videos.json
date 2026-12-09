@@ -1,6 +1,6 @@
 {
  "_說明": "由 site/build.py sync 從製作專案產生（只收已公開的課），手改會被蓋掉。",
- "synced_at": "2026-12-09T01:06+08:00",
+ "synced_at": "2026-12-09T13:29+08:00",
  "lessons": {
   "0-0": {
    "youtube_id": "WXXZDcxTIgI",
@@ -2650,6 +2650,73 @@
     "before": "在課程資料夾打 git pull，再打 uv run check.py start 2-2，把作業複製到帳本的 lessons/2-2。第一次看這門課：課程資料夾和帳本在 0-5 到 0-7 建好（從 0-1 課程導覽開始看最完整）。",
     "windows": "指令在 Git Bash 照打（安裝見 0-W），⌘ 換成 Ctrl。",
     "sources": "PyPI 官方文件（docs.pypi.org：首頁、PyPI Basics、Common Security Attacks、Assessing Source Code Security）、pypi.org 的 rich 頁、uv 官方文件（Project structure and files、Working on projects、Managing dependencies、Locking and syncing），2026-11-19 擷取、2026-12-04 再核對；uv add、uv sync、uv tree、uv pip install 在練習用的資料夾實際跑過（uv 0.13.8，12-04 再跑一次結果一樣，rich 還是 15.0.0）。"
+   }
+  },
+  "2-3": {
+   "youtube_id": "CvGt5Jb_P34",
+   "published_at": "2026-12-09T13:29:00+08:00",
+   "duration_s": 1058.6,
+   "yt_title": "Python pytest 測試教學：先寫測試再寫程式，AI 寫的測試全部都過就能收下嗎？｜AI 時代的 Python 零基礎課 2-3",
+   "desc": {
+    "intro": "Python pytest 測試教學：這一課用 pytest 寫測試，而且先寫測試、再寫程式。第 1 級的 assert 一條一條寫在最外層，第一條不成立程式就停了，後面的根本沒跑。換成 pytest，一個指令跑完 test_ 開頭的檔，報告會長什麼樣子？先紅後綠：先寫測試、跑一次看它紅，再改程式讓它變綠（沒紅過的測試，你不知道它抓不抓得到錯）。零頭的情況很多，用 parametrize 讓同一個測試跑六組資料；日期直接按 Enter 就用今天，這種程式怎麼測？用 monkeypatch 把「今天」暫時換掉，測完 pytest 自動換回來。第②圈請 AI 家教用問題帶我們想漏了哪些邊界情況：人數是 0 時，Python 自己也會丟錯，那還要自己寫 raise 嗎？決定要擋，就先用 pytest.raises 寫測試。第③圈請 Copilot 的 agent 幫 monthly_total 寫測試，我們來審：看它讀了哪些檔、改了什麼、要執行的指令看懂才按同意、有沒有附上輸出。它寫的三個測試，有沒有「不管程式怎麼寫錯都照樣會過」的？拿四個寫錯的版本去跑，它抓得到幾個？再對照課程固定的一份 AI 測試：漏算一筆也照樣會過的測試、照程式的算法算期望值的測試。期望值要自己手算。影片裡都先猜，再跑給你看。",
+    "chapters": [
+     [
+      0,
+      "0:00",
+      "這一課要解決的問題：assert 停在第一條"
+     ],
+     [
+      54,
+      "0:54",
+      "前情提要"
+     ],
+     [
+      85,
+      "1:25",
+      "第①圈 裝 pytest、先紅後綠"
+     ],
+     [
+      243,
+      "4:03",
+      "第①圈 parametrize 與 monkeypatch"
+     ],
+     [
+      415,
+      "6:55",
+      "第②圈 家教：漏了哪些邊界情況"
+     ],
+     [
+      647,
+      "10:47",
+      "第③圈 AI 寫的測試，你來審"
+     ],
+     [
+      851,
+      "14:11",
+      "第③圈 用壞版本試它的測試"
+     ],
+     [
+      992,
+      "16:32",
+      "作業"
+     ],
+     [
+      1019,
+      "16:59",
+      "技能樹與下一課"
+     ]
+    ],
+    "homework_heading": "作業（大約 50 分鐘；完整步驟在課程資料夾的 lessons/2-3/README.md）",
+    "homework": [
+     "一、第①圈：uv add --dev pytest；把 checks_split.py 的 assert 搬進 tests/test_split.py，先紅後綠（修好 split.py 的零頭）；改成 parametrize 寫六組；tests/test_dates.py 寫兩個測試（有填日期就保留原值、空的用 monkeypatch 換掉今天）。",
+     "二、第②圈：問家教漏了哪些邊界情況，一條一條決定加、不加、還是先問需求（edges.md）；人數是 0 先用 pytest.raises 寫測試，再改 split.py。",
+     "三、第③圈：打開課程固定的 ai_test_monthly.py，回答 review.txt 兩題；先按存檔點，再請 Copilot 的 agent 幫 monthly_total 寫測試，用 check 跑四個壞版本、改到四個都抓到；自己收到的測試收不收寫在 decision.md，收了再按一個存檔點。",
+     "做完回到課程資料夾打 uv run check.py 2-3（它會拿你的測試去跑正確版和每一個壞版本）。"
+    ],
+    "stations": "影片裡有七個思考站：出現「思考站」或「換你做」的時候可以按暫停，想好、做完再回來看答案。",
+    "before": "在課程資料夾打 git pull，再打 uv run check.py start 2-3，把作業複製到帳本的 lessons/2-3。第一次看這門課：課程資料夾和帳本在 0-5 到 0-7 建好（從 0-1 課程導覽開始看最完整）。",
+    "windows": "指令在 Git Bash 照打（安裝見 0-W），⌘ 換成 Ctrl。",
+    "sources": "pytest 官方文件（docs.pytest.org：Get Started、Good Integration Practices、How to parametrize、How to monkeypatch）、Python 官方文件的 decorator 詞條、uv 官方文件（Managing dependencies 的 development dependencies），2026-11-19 擷取、2026-12-05 再核對；uv add --dev pytest、uv run pytest、check 2-3 在練習用的資料夾實際跑過（uv 0.13.8、pytest 9.2.0）。"
    }
   }
  }
