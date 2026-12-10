@@ -1,6 +1,6 @@
 # 2-7　金鑰與環境變數：.env、.gitignore、python-dotenv
 
-> 影片（分三支）：第一支 https://youtu.be/97m2zVw7S44｜第二支 https://youtu.be/3AKFR7w9kc8｜網頁版：https://lzrong0203.github.io/plusform-course/2-7/
+> 影片（分三支）：第一支 https://youtu.be/97m2zVw7S44｜第二支 https://youtu.be/3AKFR7w9kc8｜第三支 https://youtu.be/b72_E7OyvEE｜網頁版：https://lzrong0203.github.io/plusform-course/2-7/
 
 這課大約 50 分鐘。三圈比例 45／30／25。Windows 同學：指令在 Git Bash 照打（把 `RATE_KEY=…` 寫在指令前面的寫法也一樣），⌘ 換成 Ctrl（安裝見 0-W）。
 要會的：httpx、狀態碼、`r.raise_for_status()`、假回應 MockTransport（2-6）、pytest 的 monkeypatch、pytest.raises、tmp_path（2-3）、uv add（2-2）、存檔點（0-7）、2-1 的交辦與核准（先存檔、指令看懂才按同意）。

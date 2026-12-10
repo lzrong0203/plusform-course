@@ -1,6 +1,6 @@
 {
  "_說明": "由 site/build.py sync 從製作專案產生（只收已公開的課），手改會被蓋掉。",
- "synced_at": "2026-12-11T01:20+08:00",
+ "synced_at": "2026-12-11T01:23+08:00",
  "lessons": {
   "0-0": {
    "youtube_id": "WXXZDcxTIgI",
@@ -2958,14 +2958,19 @@
   "2-7": {
    "youtube_id": "97m2zVw7S44",
    "published_at": "2026-12-11T01:00:00+08:00",
-   "duration_s": 705.6,
+   "duration_s": 1053.13,
    "yt_title": "Python .env 環境變數教學：API 金鑰要放哪裡，才不會被別人看到？（分 3 支）｜AI 時代的 Python 零基礎課 2-7",
    "desc": {
-    "homework_heading": "作業在第三支最後一起講（大約 50 分鐘；完整步驟在課程資料夾的 lessons/2-7/README.md）。這一支講第①圈的前三步（開練習站、環境變數、.env），第四步 .gitignore 在第二支。",
-    "homework": [],
+    "homework_heading": "作業（大約 50 分鐘；完整步驟在課程資料夾的 lessons/2-7/README.md）",
+    "homework": [
+     "一、第①圈：開練習站，不帶金鑰跑 fx.py；在帳本最上層建 .env（RATE_KEY=練習站的金鑰），fx.py 加上 load_dotenv()；在帳本最上層建 .gitignore（.env、*.log）；keys.txt 三題。",
+     "二、第②圈：quick.py 的金鑰寫在程式裡，問家教寫在程式裡會被誰看到（不要把金鑰貼給家教），再改成從 .env 讀；leak.txt 三題、寫 tutor.md。",
+     "三、第③圈：先在 tests/test_key.py 補上兩段驗收，按存檔點，再請 Copilot 的 agent 寫 daily.py；接著打 cp lessons/2-7/ai_daily.py lessons/2-7/daily.py 換成課程的 AI 範例，用 uv run pytest lessons/2-7 和 uv run lessons/2-7/key_scan.py 驗收，改到全過，寫 decision.md，收了再按一個存檔點。",
+     "做完回到課程資料夾打 uv run check.py 2-7（它還會拿另一組你沒看過的情況試你的 daily.py：沒設、空的、另一把金鑰）。"
+    ],
     "before": "在課程資料夾打 git pull，再打 uv run check.py start 2-7，把作業複製到帳本的 lessons/2-7（練習站和 python-dotenv 跟著影片的步驟再開、再裝）。第一次看這門課：課程資料夾和帳本在 0-5 到 0-7 建好（從 0-1 課程導覽開始看最完整）。",
     "windows": "指令在 Git Bash 照打（RATE_KEY=… 寫在指令前面的寫法也一樣；安裝見 0-W），⌘ 換成 Ctrl。.env、.gitignore 請在 VS Code 的檔案總管新增，避免變成 .env.txt。",
-    "sources": "git 官方文件 gitignore（PATTERN FORMAT、NOTES）、python-dotenv 1.2.4 官方說明（PyPI：建議把 .env 寫進 .gitignore），2026-12-05 擷取；.gitignore、quick.py、pytest 在練習用的資料夾實際跑過（uv 0.13.8、Python 3.13.18、httpx 0.29.0、python-dotenv 1.2.4、pytest 9.2.0）。",
+    "sources": "python-dotenv 1.2.4 官方說明（PyPI：load_dotenv 怎麼找 .env、建議把 .env 寫進 .gitignore）、git 官方文件 gitignore（PATTERN FORMAT、NOTES）、MDN 401 Unauthorized、Python 3.13 官方文件 os.getenv、uv 官方文件 uv run --env-file，2026-12-05 擷取；fx.py、quick.py、pytest、金鑰掃描、check 2-7 在練習用的資料夾實際跑過（uv 0.13.8、Python 3.13.18、httpx 0.29.0、python-dotenv 1.2.4）。",
     "intro": "Python .env 環境變數教學（2-7 的第一支，共三支）：有些 API 要金鑰（API key）才肯回答。金鑰就像密碼，寫進程式、存進存檔點、印進 log，就可能被別人看到。這一支用課程準備的練習匯率站：熊先不帶金鑰問一次，會發生什麼事？接著學環境變數，把金鑰搬進 .env，用 python-dotenv 的 load_dotenv() 讀。最後打開原始碼控制，.env 和練習站的 log 都還在待存清單裡，下一支接著擋。"
    },
    "parts_total": 3,
@@ -3042,6 +3047,44 @@
         263,
         "4:23",
         "第③圈 先寫驗收測試"
+       ]
+      ]
+     }
+    },
+    {
+     "key": "c207c",
+     "n": 3,
+     "youtube_id": "b72_E7OyvEE",
+     "published_at": "2026-12-11T01:23:00+08:00",
+     "duration_s": 347.53,
+     "yt_title": "Python 驗收測試教學：AI agent 寫的程式，金鑰會不會外流？（3／3）｜AI 時代的 Python 零基礎課 2-7",
+     "desc": {
+      "intro": "Python 驗收測試教學（2-7 的第三支，共三支）：上一支熊先寫好兩個驗收測試，還沒有 daily.py，所以先紅。這一支把 daily.py 交給 Copilot 的 agent，限制寫了不要打開 .env；它寫的程式，過得了這兩個測試嗎？接著大家驗收同一份課程放的 AI 範例：它有讀環境變數、沒設也會報錯，驗收三件事（程式碼裡沒有金鑰、.env 沒進版本控制、log 裡沒有金鑰），它哪一件沒做到？最後是作業和技能樹。",
+      "chapters": [
+       [
+        0,
+        "0:00",
+        "前情提要：兩個驗收測試先紅"
+       ],
+       [
+        14,
+        "0:14",
+        "第③圈 交給 Copilot agent"
+       ],
+       [
+        92,
+        "1:32",
+        "第③圈 驗收課程的 AI 範例：金鑰掃描"
+       ],
+       [
+        277,
+        "4:37",
+        "作業"
+       ],
+       [
+        306,
+        "5:06",
+        "技能樹與下一課"
        ]
       ]
      }
