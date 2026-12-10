@@ -1,6 +1,6 @@
 {
  "_說明": "由 site/build.py sync 從製作專案產生（只收已公開的課），手改會被蓋掉。",
- "synced_at": "2026-12-11T01:00+08:00",
+ "synced_at": "2026-12-11T01:20+08:00",
  "lessons": {
   "0-0": {
    "youtube_id": "WXXZDcxTIgI",
@@ -2958,14 +2958,14 @@
   "2-7": {
    "youtube_id": "97m2zVw7S44",
    "published_at": "2026-12-11T01:00:00+08:00",
-   "duration_s": 330.57,
+   "duration_s": 705.6,
    "yt_title": "Python .env 環境變數教學：API 金鑰要放哪裡，才不會被別人看到？（分 3 支）｜AI 時代的 Python 零基礎課 2-7",
    "desc": {
     "homework_heading": "作業在第三支最後一起講（大約 50 分鐘；完整步驟在課程資料夾的 lessons/2-7/README.md）。這一支講第①圈的前三步（開練習站、環境變數、.env），第四步 .gitignore 在第二支。",
     "homework": [],
     "before": "在課程資料夾打 git pull，再打 uv run check.py start 2-7，把作業複製到帳本的 lessons/2-7（練習站和 python-dotenv 跟著影片的步驟再開、再裝）。第一次看這門課：課程資料夾和帳本在 0-5 到 0-7 建好（從 0-1 課程導覽開始看最完整）。",
     "windows": "指令在 Git Bash 照打（RATE_KEY=… 寫在指令前面的寫法也一樣；安裝見 0-W），⌘ 換成 Ctrl。.env、.gitignore 請在 VS Code 的檔案總管新增，避免變成 .env.txt。",
-    "sources": "python-dotenv 1.2.4 官方說明（PyPI：load_dotenv 怎麼找 .env、建議把 .env 寫進 .gitignore）、MDN 401 Unauthorized、Python 3.13 官方文件 os.getenv、uv 官方文件 uv run --env-file，2026-12-05 擷取；fx.py 在練習用的資料夾實際跑過（uv 0.13.8、Python 3.13.18、httpx 0.29.0、python-dotenv 1.2.4）。",
+    "sources": "git 官方文件 gitignore（PATTERN FORMAT、NOTES）、python-dotenv 1.2.4 官方說明（PyPI：建議把 .env 寫進 .gitignore），2026-12-05 擷取；.gitignore、quick.py、pytest 在練習用的資料夾實際跑過（uv 0.13.8、Python 3.13.18、httpx 0.29.0、python-dotenv 1.2.4、pytest 9.2.0）。",
     "intro": "Python .env 環境變數教學（2-7 的第一支，共三支）：有些 API 要金鑰（API key）才肯回答。金鑰就像密碼，寫進程式、存進存檔點、印進 log，就可能被別人看到。這一支用課程準備的練習匯率站：熊先不帶金鑰問一次，會發生什麼事？接著學環境變數，把金鑰搬進 .env，用 python-dotenv 的 load_dotenv() 讀。最後打開原始碼控制，.env 和練習站的 log 都還在待存清單裡，下一支接著擋。"
    },
    "parts_total": 3,
@@ -3009,6 +3009,39 @@
         287,
         "4:47",
         "第①圈 原始碼控制裡的 .env"
+       ]
+      ]
+     }
+    },
+    {
+     "key": "c207b",
+     "n": 2,
+     "youtube_id": "3AKFR7w9kc8",
+     "published_at": "2026-12-11T01:20:00+08:00",
+     "duration_s": 375.03,
+     "yt_title": "Python .gitignore 教學：金鑰和 log，怎麼不被存進存檔點？（2／3）｜AI 時代的 Python 零基礎課 2-7",
+     "desc": {
+      "intro": "Python .gitignore 教學（2-7 的第二支，共三支）：上一支把金鑰搬進 .env，程式裡看不到了，可是一按存檔點，.env 和練習站的 log 都會跟著存進去。這一支先寫 .gitignore 擋住 .env 和 *.log，星號點 log 擋得住哪些檔？第②圈熊之前為了省事，把金鑰直接寫在 quick.py 裡，家教反問：金鑰寫在程式裡，會被誰看到？刪掉那一行再存一次，舊的存檔點裡還找得到嗎？第③圈先寫驗收測試（從環境變數讀金鑰、沒設就清楚報錯、log 不能有金鑰），也按了存檔點，準備交給 AI。",
+      "chapters": [
+       [
+        0,
+        "0:00",
+        "前情提要：金鑰搬進 .env 以後"
+       ],
+       [
+        17,
+        "0:17",
+        "第①圈 .gitignore 和萬用字元"
+       ],
+       [
+        117,
+        "1:57",
+        "第②圈 金鑰寫在程式裡，會被誰看到"
+       ],
+       [
+        263,
+        "4:23",
+        "第③圈 先寫驗收測試"
        ]
       ]
      }
