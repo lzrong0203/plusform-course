@@ -35,6 +35,18 @@ Steve 問「網頁每一課很詳細，會不會影響影片觀看？」。量�
 
 播放器：點章節、「從影片看這一題」、帶 `#t=秒數` 進來，都只把播放器停在那一秒（嵌入網址只帶 `start=`），由觀眾自己按播放，下面出現一行「播放器停在 8:10，按播放鍵開始看。」；不帶 `autoplay`，`allow` 也拿掉 autoplay。依據：YouTube 說明「Embedded videos that are autoplayed don't increment video views.」（[嵌入影片說明](https://support.google.com/youtube/answer/171780)），IFrame API 文件「A playback only counts toward a video's official view count if it is initiated via a native play button in the player.」（[IFrame Player API](https://developers.google.com/youtube/iframe_api_reference)）。沒有用 IFrame API 的 `cueVideoById`：要多載一支 youtube.com 的程式，而重載時只帶 `start=` 效果一樣。代價是正在播的時候點章節，播放器會停下來，要再按一次播放。沒有 JavaScript 時，章節照舊連到 YouTube 的 `&t=`。
 
+### 一課分幾支（2026-12-10，2-7 起）
+
+2-7 太長（16 分多），拆成三支 YouTube 影片（c207a／b／c，同一個課號），課頁還是一頁。原則不變（把人帶去看影片），只是要看得出「這課有三支、照順序看」：
+
+- 播放器先放第 1 支。側欄第一行「這一課分成 3 支影片，照順序看。」，下面「在 YouTube 看：第 1 支｜第 2 支｜第 3 支」（還沒公開的寫「第 3 支（準備中）」、不連結）。
+- 章節照支分組：小標「第 N 支」＋片長，下面是那一支自己的章節（說明欄定稿 `parts/<key>/description.txt` 的章節）；點第 2 支的章節，播放器換到第 2 支、停在那一秒（site.js 看連結的 `data-v`、`data-pn`），提示寫「播放器停在第 2 支的 1:57，按播放鍵開始看。」。還沒公開的支只有小標＋「準備中」。三色條把各支的章節接成一條（看得出整課三圈的比例）。
+- 思考站：content 的 `quiz[]` 多寫 `part`（第幾支，1 起），`t` 是那一支自己的秒數；按鈕寫「從第 2 支 0:46 看這一題」。那一支還沒公開就寫「第 3 支影片準備中」。沒分支的課不寫 `part`（寫了 build.py 會停）。`quiz_intro` 裡提到按鈕的字照這個寫（「從影片看這一題」改成「從第幾支看這一題」）。
+- 網址 `#p=2&t=30` 是第 2 支的 30 秒（`#t=30` 是第 1 支）；首頁 hook 連到分支的課可以寫 `hook.part`。
+- 「影片」那一格寫「3 支・共 17:29」，還沒全上架時寫「3 支（已上架 1 支）」。首頁課表的副標用第 1 支的標題，「（1／3）」換成「（分 3 支）」。
+- 說明欄怎麼讀（sync，`merge_parts`）：每支的導言、章節各用各的（JSON-LD 一支一個 VideoObject `#video-1`…）；作業、依據取最後一支有的（作業只寫在最後一支，依據最後一支最齊）；開始前、Windows 這類每支都一樣的取第 1 支。課頁第一支公開就出現（其他支準備中），之後每支公開 sync 一次就補上。
+- 一課分幾支以製作稿總腳本 `course/production/<課號>/script.json` 的 `parts` 為準（sync、check 都讀它；總腳本的 key c207 不上架、不進 videos.json）。
+
 ## 設計從哪裡長出來
 
 全部從影片畫面拿（影片外框的配色設定、1-6 成品抽格），不另外發明品牌：

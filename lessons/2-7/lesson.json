@@ -1,0 +1,11 @@
+{
+ "id": "2-7",
+ "title": "金鑰與環境變數：.env、.gitignore、python-dotenv",
+ "minutes": 50,
+ "fast_minutes": 10,
+ "after_start": "接下來照 README 一步一步做（影片裡熊也是這個順序）：\n  0. 另開一個終端機打 uv run lessons/2-7/rate_server.py，開著練習匯率站（只在你的電腦上，金鑰是假的；已經開著就不用再開）\n  1. 第一圈：沒設金鑰先跑一次 fx.py，跑之前先猜會怎樣；uv add python-dotenv，在帳本最上層建 .env（RATE_KEY=練習站的金鑰），fx.py 加 load_dotenv()；建 .gitignore 擋住 .env 和 *.log；keys.txt 3 題\n  2. 第二圈：quick.py 的金鑰寫在程式裡，問家教會被誰看到，改成從 .env 讀；leak.txt 3 題、寫 tutor.md\n  3. 第三圈：先在 tests/test_key.py 補上兩段驗收，按存檔點，再請 Copilot 的 agent 寫 daily.py；uv run pytest 和 uv run lessons/2-7/key_scan.py 驗收，改到全過，寫 decision.md，收了再按一個存檔點\n做完回到課程資料夾打：uv run check.py 2-7",
+ "validate_packages": [
+  "httpx",
+  "python-dotenv"
+ ]
+}

@@ -14,6 +14,8 @@ check 會用製作稿的說明欄暫代影片資料來檢查（影片 ID 先用 
 site/style.css、site/site.js、site/assets/（吉祥物圖）。設計的由來在 site/DESIGN.md。
 site/content/videos.json 由 sync 產生（YouTube ID、上架時間、片長、說明欄定稿裡的章節、作業、重點小抄），
 只收已經公開的課，所以公開 repo 也能直接產生網站。
+一課分幾支（2026-12-10，2-7 起；key 結尾帶字母 c207a／b／c）：sync 把已公開的幾支合成一課（parts：每支的 ID、片長、章節），
+課頁播放器先放第 1 支、章節照支分組、思考站寫 quiz[].part（第幾支）；寫法見 DESIGN.md「一課分幾支」。
 """
 
 from __future__ import annotations
@@ -71,7 +73,7 @@ def course_lessons(course: dict, cfg: dict) -> list:
 
 # ---------------------------------------------------------------- sync（只在製作專案裡用）
 
-KEY_RE = re.compile(r"c(\d)(\d+|w|c\d*)$")
+KEY_RE = re.compile(r"c(\d)(\d+|w|c\d*)([a-z])?$")   # 結尾的字母：一課分幾支（2026-12-10，2-7 拆成 c207a／b／c）
 
 
 def key_to_lesson(key: str, cfg: dict):
@@ -81,12 +83,54 @@ def key_to_lesson(key: str, cfg: dict):
     m = KEY_RE.match(key)
     if not m:
         return None
-    level, rest = m.groups()
+    level, rest = m.group(1), m.group(2)
     if rest.isdigit():
         return f"{level}-{int(rest)}"
     if rest == "w":
         return f"{level}-W"
     return f"{level}-C{rest[1:]}"
+
+
+def key_part(key: str) -> int:
+    """c207b → 2（這課的第 2 支）；沒分支的 key → 0"""
+    m = KEY_RE.match(key)
+    return ord(m.group(3)) - ord("a") + 1 if m and m.group(3) else 0
+
+
+PART_TAG = re.compile(r"（\d+／\d+）")
+
+
+def merge_parts(lid: str, items: list, total: int) -> dict:
+    """一課分幾支：已公開的幾支合成一課（課頁、首頁課表照課號找）。
+    播放器先放第 1 支；章節、片長、導言照各支（parts）；作業、依據取最後一支有的（作業只寫在最後一支、依據最後一支最齊），
+    開始前、Windows 這類每支都一樣的取第一支。"""
+    items = sorted(items, key=lambda it: it["n"])
+    first = items[0]
+    merged = {}
+    for it in items:
+        for k, val in (it.get("desc") or {}).items():
+            if k in ("intro", "chapters", "stations"):
+                continue
+            if k in ("homework_heading", "homework", "sources") or k not in merged:
+                merged[k] = val
+    merged["intro"] = (first.get("desc") or {}).get("intro", "")
+    parts = [{"key": it["key"], "n": it["n"], "youtube_id": it["youtube_id"], "published_at": it["published_at"],
+              "duration_s": it["duration_s"], "yt_title": it["yt_title"],
+              "desc": {k: (it.get("desc") or {}).get(k) for k in ("intro", "chapters") if (it.get("desc") or {}).get(k)}}
+             for it in items]
+    return {"youtube_id": first["youtube_id"], "published_at": first["published_at"],
+            "duration_s": round(sum(it["duration_s"] for it in items), 2),
+            "yt_title": PART_TAG.sub(f"（分 {total} 支）", first["yt_title"]) if PART_TAG.search(first["yt_title"])
+            else first["yt_title"],
+            "desc": merged, "parts_total": total, "parts": parts}
+
+
+def parts_total(prod: Path, found: int) -> int:
+    """這課總共分幾支：製作稿的總腳本 parts（builder 寫）；讀不到就用已經找到的最大支數"""
+    try:
+        return max(len(load(prod / "script.json").get("parts") or []), found)
+    except (OSError, ValueError):
+        return found
 
 
 def to_sec(stamp: str) -> int:
@@ -136,7 +180,7 @@ def sync(cfg: dict) -> None:
     if not registry.exists():
         sys.exit("sync 只能在製作專案裡跑（找不到 analytics/videos.json）")
     now = dt.datetime.now(TW)
-    lessons = {}
+    lessons, split = {}, {}
     for v in load(registry):
         key = v.get("key", "")
         attrs = v.get("attributes") or {}
@@ -150,10 +194,21 @@ def sync(cfg: dict) -> None:
             continue
         item = {"youtube_id": v["youtube_id"], "published_at": pub,
                 "duration_s": round(float(attrs.get("duration_s") or 0), 2), "yt_title": v.get("title", "")}
+        n = key_part(key)
+        if n:   # 一課分幾支：說明欄在 parts/<key>/，先收起來，最後合成一課
+            desc = project / "course" / "production" / lid / "parts" / key / "description.txt"
+            item.update(key=key, n=n)
+            if desc.exists():
+                item["desc"] = parse_description(desc.read_text(encoding="utf-8"))
+            split.setdefault(lid, []).append(item)
+            continue
         desc = project / "course" / "production" / lid / "description.txt"
         if desc.exists():
             item["desc"] = parse_description(desc.read_text(encoding="utf-8"))
         lessons[lid] = item
+    for lid, items in split.items():
+        lessons[lid] = merge_parts(lid, items, parts_total(project / "course" / "production" / lid,
+                                                          max(it["n"] for it in items)))
     data = {"_說明": "由 site/build.py sync 從製作專案產生（只收已公開的課），手改會被蓋掉。",
             "synced_at": now.isoformat(timespec="minutes"), "lessons": dict(sorted(lessons.items()))}
     text = json.dumps(data, ensure_ascii=False, indent=1) + "\n"
@@ -423,6 +478,21 @@ CUE_FROM_HASH = """<script>
 </script>"""
 
 
+# 分支的課（2-7 起）：#p=2&t=30 是第 2 支的 30 秒（#t=30 是第 1 支）；每支的影片 ID 在播放器的 data-parts（照順序、空白隔開）
+CUE_FROM_HASH_PARTS = """<script>
+(function () {
+  var m = /^#(?:p=(\\d+)&)?t=(\\d+)$/.exec(location.hash), f = document.getElementById('player'), n = document.getElementById('cue-note');
+  if (!m || !f) return;
+  var p = +(m[1] || 1), ids = (f.getAttribute('data-parts') || '').split(' '), t = +m[2];
+  if (!ids[p - 1]) return;
+  var h = Math.floor(t / 3600), mi = Math.floor(t / 60) % 60, s = t % 60;
+  f.setAttribute('data-src', 'https://www.youtube-nocookie.com/embed/' + ids[p - 1]);
+  f.src = f.getAttribute('data-src') + '?start=' + t + '&rel=0';
+  if (n) n.textContent = '播放器停在第 ' + p + ' 支的 ' + (h ? h + ':' + (mi < 10 ? '0' : '') : '') + mi + ':' + (s < 10 ? '0' : '') + s + '，按播放鍵開始看。';
+})();
+</script>"""
+
+
 def done_box(lid: str, text: str, hint: str = "") -> str:
     """「看完了」打勾：記在這台裝置的這個瀏覽器（localStorage）。沒有 JavaScript 或讀不到就不顯示（hidden）。"""
     return (f'<label class="check" hidden><input type="checkbox" data-done="{e(lid)}">'
@@ -439,6 +509,8 @@ def lesson_page(ctx: Ctx, lid: str) -> str:
         sys.exit(f"{lid} 還沒有公開的影片，不能產生課頁（先跑 sync）")
     d = v.get("desc", {})
     yid = v["youtube_id"]
+    parts = v.get("parts") or []   # 一課分幾支：播放器先放第 1 支（yid 就是第 1 支）
+    of = v.get("parts_total") or len(parts)
     url = f"{ctx.base}{lid}/"
     watch = f"https://www.youtube.com/watch?v={yid}"
     embed = f"https://www.youtube-nocookie.com/embed/{yid}"
@@ -447,17 +519,32 @@ def lesson_page(ctx: Ctx, lid: str) -> str:
 
     # 章節（說明欄定稿；chapter_labels 可以換掉會洩題的章名）。圈數用原本的章名判斷。
     labels = page.get("chapter_labels", {})
-    raw = d.get("chapters", [])
-    chapters = [(sec, stamp, labels.get(stamp, name), ring_of(name)) for sec, stamp, name in raw]
-    ch_items = "".join(
-        f'<li class="r{r}"><a href="{e(watch)}&amp;t={sec}s" data-t="{sec}"><span class="t">{e(stamp)}</span>'
-        f'<span class="n">{e(name)}</span></a></li>' for sec, stamp, name, r in chapters)
-    ends = [ch[0] for ch in chapters[1:]] + [int(v["duration_s"])]
-    bar = ringbar([(end - ch[0], ch[3]) for ch, end in zip(chapters, ends)]) if chapters else ""
 
-    def ring_at(t: int) -> int:
+    def chapters_of(desc):
+        return [(sec, stamp, labels.get(stamp, name), ring_of(name)) for sec, stamp, name in desc.get("chapters", [])]
+
+    def chapter_items(chs, watch_url, attrs=""):
+        return "".join(
+            f'<li class="r{r}"><a href="{e(watch_url)}&amp;t={sec}s" data-t="{sec}"{attrs}><span class="t">{e(stamp)}</span>'
+            f'<span class="n">{e(name)}</span></a></li>' for sec, stamp, name, r in chs)
+
+    def bar_parts(chs, dur):
+        ends = [ch[0] for ch in chs[1:]] + [int(dur)]
+        return [(end - ch[0], ch[3]) for ch, end in zip(chs, ends)]
+
+    chapters = chapters_of(d)
+    ch_items = chapter_items(chapters, watch)
+    bar = ringbar(bar_parts(chapters, v["duration_s"])) if chapters else ""
+    # 一課分幾支（2026-12-10，2-7 起）：章節照支分組、三色條接成一條；pv＝第幾支 →（影片資料, 章節, YouTube 網址）
+    pv = {p["n"]: (p, chapters_of(p.get("desc", {})), f"https://www.youtube.com/watch?v={p['youtube_id']}")
+          for p in parts}
+    if parts:
+        segs = [sg for n in sorted(pv) for sg in bar_parts(pv[n][1], pv[n][0]["duration_s"])]
+        bar = ringbar(segs) if segs else ""
+
+    def ring_at(t: int, n: int = 0) -> int:
         r = 0
-        for sec, _stamp, _name, ring in chapters:
+        for sec, _stamp, _name, ring in (pv[n][1] if n in pv else chapters):
             if sec <= t:
                 r = ring
         return r
@@ -485,7 +572,20 @@ def lesson_page(ctx: Ctx, lid: str) -> str:
     # 先猜再看：只放題目和選項，答案在影片裡（按了播放器停在那一秒，由觀眾自己按播放）
     qs = []
     for i, q in enumerate(page.get("quiz", []), 1):
-        r = ring_at(q["t"])
+        qn = int(q.get("part", 1)) if parts else 0   # 分支的課：quiz[].part＝第幾支、t 是那一支的秒數
+        if (parts and not 1 <= qn <= of) or (not parts and "part" in q):
+            sys.exit(f"{lid} quiz 第 {i} 題的 part 不對（{q.get('part')}）：分支的課寫 1～{of}，沒分支的課不寫")
+        r = ring_at(q["t"], qn)
+        if not parts:
+            go = (f'<p class="st-go"><a class="go" href="{e(watch)}&amp;t={q["t"]}s" data-t="{q["t"]}">'
+                  f'從影片 {mmss(q["t"])} 看這一題</a></p>')
+        elif qn in pv:
+            qv = pv[qn][0]["youtube_id"]
+            go = (f'<p class="st-go"><a class="go" href="{e(pv[qn][2])}&amp;t={q["t"]}s" data-t="{q["t"]}" '
+                  f'data-v="{e(qv)}" data-pn="{qn}">從第 {qn} 支 {mmss(q["t"])} 看這一題</a></p>')
+        else:
+            go = f'<p class="st-go soon">第 {qn} 支影片準備中</p>'
+
         opts = ""
         if q.get("options"):
             opts = '<ol class="opts" type="A">' + "".join(f"<li>{e(o)}</li>" for o in q["options"]) + "</ol>"
@@ -497,7 +597,7 @@ def lesson_page(ctx: Ctx, lid: str) -> str:
 {lead}
 {block(q['code'], q.get('code_label', ''), q.get('code_kind', '')) if q.get('code') else ''}
 {code2}{opts}
-<p class="st-go"><a class="go" href="{e(watch)}&amp;t={q['t']}s" data-t="{q['t']}">從影片 {mmss(q['t'])} 看這一題</a></p>
+{go}
 </li>""")
     quiz = f"""<section aria-labelledby="h-quiz" class="quiz-sec">
 <div class="sec-head"><h2 id="h-quiz">先猜再看：影片裡的思考站</h2>{mascot(ctx, 'bear_think', depth, 'sec-mascot')}</div>
@@ -582,7 +682,10 @@ def lesson_page(ctx: Ctx, lid: str) -> str:
 
     sources = (f'<p class="sources"><strong>依據：</strong>{e(d["sources"])}</p>' if d.get("sources") else "")
     level_href = f"../#level-{x['level_no']}"
-    facts = [("級別", x.get("level", "")), ("影片", mmss(v["duration_s"])),
+    vlen = mmss(v["duration_s"])
+    if parts:
+        vlen = f"{of} 支・共 {vlen}" if len(pv) >= of else f"{of} 支（已上架 {len(pv)} 支）"
+    facts = [("級別", x.get("level", "")), ("影片", vlen),
              ("作業", f"約 {page['homework_minutes']} 分鐘" if has_hw and page.get("homework_minutes") else ""),
              ("費用", "免費")]
     facts_html = "".join(f"<div><dt>{e(k)}</dt><dd>{e(val)}</dd></div>" for k, val in facts if val)
@@ -590,6 +693,32 @@ def lesson_page(ctx: Ctx, lid: str) -> str:
                  f'改天答對回顧題就會長出來。</p>' if has_review(lid) else "")
     done = done_box(lid, "我看完這一課了",
                     f'<span class="check-hint" hidden>首頁的課表也會跟著打勾。打勾{e(DONE_NOTE)}</span>')
+    # 看影片那一欄：沒分支跟以前一樣；分支的課列出每一支（照順序、還沒公開的寫準備中），章節照支分組
+    side_links = (f'<ul class="yt-link"><li><a href="{e(watch)}">在 YouTube 看這一課</a></li>'
+                  f'<li><a href="{e(c["playlist_url"])}">整門課的播放清單</a></li></ul>')
+    side_chapters = f'<ol class="chapters" aria-labelledby="h-chapters">{ch_items}</ol>'
+    player_title, player_data, cue = e(lesson_label(x)), "", CUE_FROM_HASH
+    if parts:
+        yt_parts = "｜".join(f'<a href="{e(pv[n][2])}">第 {n} 支</a>' if n in pv else f"第 {n} 支（準備中）"
+                            for n in range(1, of + 1))
+        side_links = (f'<p class="parts-note">這一課分成 {of} 支影片，照順序看。</p>'
+                      f'<ul class="yt-link"><li>在 YouTube 看：{yt_parts}</li>'
+                      f'<li><a href="{e(c["playlist_url"])}">整門課的播放清單</a></li></ul>')
+        groups = []
+        for n in range(1, of + 1):
+            if n not in pv:
+                groups.append(f'<li class="part soon"><h3 class="part-h" id="part-{n}">第 {n} 支'
+                              f'<span class="part-d">準備中</span></h3></li>')
+                continue
+            pvid = pv[n][0]["youtube_id"]
+            items = chapter_items(pv[n][1], pv[n][2], f' data-v="{e(pvid)}" data-pn="{n}"')
+            groups.append(f'<li class="part"><h3 class="part-h" id="part-{n}">第 {n} 支'
+                          f'<span class="part-d">{mmss(pv[n][0]["duration_s"])}</span></h3>'
+                          f'<ol class="chapters" aria-labelledby="part-{n}">{items}</ol></li>')
+        side_chapters = f'<ol class="parts" aria-labelledby="h-chapters">{"".join(groups)}</ol>'
+        player_title += f"（分 {of} 支）"
+        player_data = f' data-parts="{e(" ".join(pv[n][0]["youtube_id"] for n in sorted(pv)))}"'
+        cue = CUE_FROM_HASH_PARTS
     body = f"""<div class="wrap">
 <nav class="crumbs" aria-label="目前位置"><ol>
 <li><a href="../">{e(c['course_name'])}</a></li>
@@ -602,19 +731,19 @@ def lesson_page(ctx: Ctx, lid: str) -> str:
 
 <div class="player">
  <div class="player-video">
-  <iframe id="player" name="player" src="{e(embed)}?rel=0" data-src="{e(embed)}" width="1280" height="720"
-   title="YouTube 影片：{e(lesson_label(x))}" loading="eager"
+  <iframe id="player" name="player" src="{e(embed)}?rel=0" data-src="{e(embed)}"{player_data} width="1280" height="720"
+   title="YouTube 影片：{player_title}" loading="eager"
    allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
   <p class="cue-note" id="cue-note" role="status"></p>
-  {CUE_FROM_HASH}
+  {cue}
  </div>
  <aside class="player-side" aria-label="看影片">
   <p class="watch-tip">{inline(page['watch_tip'], ctx, depth)}</p>
-  <ul class="yt-link"><li><a href="{e(watch)}">在 YouTube 看這一課</a></li><li><a href="{e(c['playlist_url'])}">整門課的播放清單</a></li></ul>
+  {side_links}
   <h2 class="chapters-h" id="h-chapters">章節</h2>
   {bar}
-  <ol class="chapters" aria-labelledby="h-chapters">{ch_items}</ol>
+  {side_chapters}
  </aside>
  <section aria-labelledby="h-learn" class="player-learn">
  <h2 id="h-learn">這一課學什麼</h2>
@@ -635,27 +764,40 @@ def lesson_page(ctx: Ctx, lid: str) -> str:
 </div>"""
 
     o = org(ctx)
-    clips = []
-    for n, (sec, _stamp, name, _r) in enumerate(chapters):
-        end = chapters[n + 1][0] if n + 1 < len(chapters) else int(v["duration_s"])
-        clips.append({"@type": "Clip", "name": name, "startOffset": sec, "endOffset": end,
-                      "url": f"{watch}&t={sec}s"})
+
+    def video_ld(vid_ref, name, about, vid, published, dur, watch_url, chs):
+        clips = []
+        for n, (sec, _stamp, cname, _r) in enumerate(chs):
+            end = chs[n + 1][0] if n + 1 < len(chs) else int(dur)
+            clips.append({"@type": "Clip", "name": cname, "startOffset": sec, "endOffset": end,
+                          "url": f"{watch_url}&t={sec}s"})
+        return {"@type": "VideoObject", "@id": vid_ref, "name": name, "description": about,
+                "thumbnailUrl": [f"https://i.ytimg.com/vi/{vid}/maxresdefault.jpg", f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg"],
+                "uploadDate": published, "duration": iso_duration(dur),
+                "embedUrl": f"https://www.youtube.com/embed/{vid}", "url": watch_url, "inLanguage": "zh-TW",
+                "author": {"@id": o["@id"]}, "hasPart": clips}
+
     thumbs = [f"https://i.ytimg.com/vi/{yid}/maxresdefault.jpg", f"https://i.ytimg.com/vi/{yid}/hqdefault.jpg"]
+    if parts:   # 一支一個 VideoObject（#video-1、#video-2…）
+        vlds = [video_ld(url + f"#video-{n}", pv[n][0]["yt_title"],
+                         (pv[n][0].get("desc") or {}).get("intro") or page["meta_description"], pv[n][0]["youtube_id"],
+                         pv[n][0]["published_at"], pv[n][0]["duration_s"], pv[n][2], pv[n][1]) for n in sorted(pv)]
+        vref = [{"@id": vl["@id"]} for vl in vlds]
+    else:
+        vlds = [video_ld(url + "#video", v["yt_title"], d.get("intro") or page["meta_description"], yid,
+                         v["published_at"], v["duration_s"], watch, chapters)]
+        vref = {"@id": url + "#video"}
     ld = {"@context": "https://schema.org", "@graph": [
         o,
         {"@type": "Course", "@id": ctx.base + "#course", "name": c["course_name"], "url": ctx.base,
          "provider": {"@id": o["@id"]}, "inLanguage": "zh-TW", "isAccessibleForFree": True},
-        {"@type": "VideoObject", "@id": url + "#video", "name": v["yt_title"],
-         "description": d.get("intro") or page["meta_description"], "thumbnailUrl": thumbs,
-         "uploadDate": v["published_at"], "duration": iso_duration(v["duration_s"]),
-         "embedUrl": f"https://www.youtube.com/embed/{yid}", "url": watch, "inLanguage": "zh-TW",
-         "author": {"@id": o["@id"]}, "hasPart": clips},
+        *vlds,
         {"@type": "LearningResource", "@id": url + "#lesson", "name": lesson_label(x),
          "headline": page["h1"], "description": page["meta_description"], "url": url,
          "learningResourceType": "lesson", "educationalLevel": "beginner", "inLanguage": "zh-TW",
          "isAccessibleForFree": True, "teaches": page.get("teaches", []), "position": x["position"],
          "dateModified": page["updated"], "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-         "author": {"@id": o["@id"]}, "isPartOf": {"@id": ctx.base + "#course"}, "video": {"@id": url + "#video"}},
+         "author": {"@id": o["@id"]}, "isPartOf": {"@id": ctx.base + "#course"}, "video": vref},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": c["course_name"], "item": ctx.base},
             {"@type": "ListItem", "position": 2, "name": lesson_label(x), "item": url}]},
@@ -678,15 +820,18 @@ def hero_station(ctx: Ctx, s: dict, depth: int) -> str:
     if hook:
         # 揭曉後的鉤子：下一個問題留給影片，連到課頁並讓播放器停在那一秒（沒有課頁就連 YouTube 的那一秒）
         lid, t = hook["lesson"], int(hook["t"])
+        pn = int(hook.get("part", 1))   # 分支的課：hook.part＝第幾支
         v = ctx.video(lid)
         if lid in ctx.pages:
-            href = f"{ctx.href(lid, depth)}#t={t}"
+            href = f"{ctx.href(lid, depth)}#{f'p={pn}&' if pn > 1 else ''}t={t}"
         elif v:
-            href = f"https://www.youtube.com/watch?v={v['youtube_id']}&t={t}s"
+            hv = next((p["youtube_id"] for p in v.get("parts", []) if p["n"] == pn), v["youtube_id"])
+            href = f"https://www.youtube.com/watch?v={hv}&t={t}s"
         else:
             sys.exit(f"home.json 的 hook 連到 {lid}，可是它還沒有影片")
+        where = f"第 {pn} 支" if pn > 1 else "影片"
         answer += (f'<p class="st-hook"><strong>{e(hook["lead"])}</strong>{e(hook["q"])}'
-                   f'<a href="{e(href)}">從 {e(lid)} 影片的 {mmss(t)} 看</a></p>')
+                   f'<a href="{e(href)}">從 {e(lid)} {where}的 {mmss(t)} 看</a></p>')
     return f"""<section class="station hero-station r1" aria-labelledby="h-station">
 {mascot(ctx, 'bear_think', depth, 'st-mascot', lazy=False)}
 <h2 class="st-q" id="h-station"><span class="st-tag">{ctx.hand(s['label'])}</span><span class="vh">：</span>{e(s['q'])}</h2>
@@ -976,13 +1121,34 @@ def preview_video(lid: str):
     公開 repo 裡沒有製作稿，回 None（那就跳過這課）。"""
     prod = REPO.parent / "production" / lid
     desc = prod / "description.txt"
-    if not desc.exists():
+    if not desc.exists() and not (prod / "parts").is_dir():
         return None
-    d = parse_description(desc.read_text(encoding="utf-8"))
     try:
         sc = load(prod / "script.json")
     except (OSError, ValueError):
         sc = {}
+    if sc.get("parts"):   # 一課分幾支：每支用 parts/<key>/ 的說明欄和腳本（影片 ID 先用 PENDING_ID0、1、2…）
+        items = []
+        for i, pt in enumerate(sorted(sc["parts"], key=lambda x: int(x["n"]))):
+            pdir = prod / "parts" / pt["key"]
+            if not (pdir / "description.txt").exists():
+                return None
+            pd = parse_description((pdir / "description.txt").read_text(encoding="utf-8"))
+            try:
+                psc = load(pdir / "script.json")
+            except (OSError, ValueError):
+                psc = {}
+            plast = pd["chapters"][-1][0] if pd.get("chapters") else 0
+            items.append({"key": pt["key"], "n": int(pt["n"]), "youtube_id": PENDING_ID[:-1] + str(i),
+                          "published_at": dt.datetime.now(TW).isoformat(timespec="minutes"),
+                          "duration_s": max(float((psc.get("duration_est") or {}).get("seconds") or 0), plast + 30.0),
+                          "yt_title": psc.get("title", pt.get("title", "")), "desc": pd})
+        out = merge_parts(lid, items, len(items))
+        out["preview"] = True
+        return out
+    if not desc.exists():
+        return None
+    d = parse_description(desc.read_text(encoding="utf-8"))
     last = d["chapters"][-1][0] if d.get("chapters") else 0
     dur = max(float((sc.get("duration_est") or {}).get("seconds") or 0), last + 30.0)
     return {"youtube_id": PENDING_ID, "published_at": dt.datetime.now(TW).isoformat(timespec="minutes"),

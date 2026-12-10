@@ -1,0 +1,50 @@
+{
+ "note": "2-7 第①圈：環境變數、401、.gitignore 的萬用字元（對答，選擇題）。",
+ "normalize": "text",
+ "how": "A、B 或 C",
+ "strict_choice": true,
+ "questions": [
+  {
+   "id": "q1",
+   "title": "環境變數",
+   "accept": [
+    "B"
+   ],
+   "choices": {
+    "A": "程式裡用等號設的普通變數",
+    "B": "程式外面設好（終端機、.env）、程式執行時讀得到的「名字＝值」",
+    "C": ".gitignore 裡的設定"
+   },
+   "hint": "第①圈熊在指令前面寫 RATE_KEY=…，程式裡用 os.getenv(\"RATE_KEY\") 讀：值是在哪裡設的？",
+   "explain": "環境變數是程式外面設好的「名字＝值」，程式執行時用 os.getenv 或 os.environ 讀（Python 官方文件：os.environ 是代表這個程式執行環境的對照表，os.getenv 有這個名字就交回它的值，沒有就交回 None）。.env 只是把這些「名字＝值」寫在檔案裡，load_dotenv() 幫你讀進來。"
+  },
+  {
+   "id": "q2",
+   "title": "401",
+   "accept": [
+    "C"
+   ],
+   "choices": {
+    "A": "網址找不到",
+    "B": "一段時間內查太多次",
+    "C": "沒帶有效的金鑰（服務不知道你是誰）"
+   },
+   "hint": "第①圈還沒設金鑰就去問練習站，拿到的是哪一個？404、429 是 2-6 學過的。",
+   "explain": "401 Unauthorized：請求沒帶有效的身分證明（MDN：lacks valid authentication credentials），練習站裡就是沒帶金鑰或金鑰不對。404 是找不到、429 是查太多次（2-6）。"
+  },
+  {
+   "id": "q3",
+   "title": "*.log",
+   "accept": [
+    "A"
+   ],
+   "choices": {
+    "A": "lessons/2-7/rate_server.log",
+    "B": "log.py",
+    "C": "logs.txt"
+   },
+   "hint": "*.log 的星號代表任何字，後面一定要接 .log。哪一個檔名是 .log 結尾？",
+   "explain": "星號代表任何字（git 官方文件：An asterisk \"*\" matches anything except a slash），*.log 就是所有 .log 結尾的檔；沒有斜線的寫法，帳本裡每一層資料夾都算，所以 lessons/2-7/rate_server.log 也擋住了。log.py、logs.txt 不是 .log 結尾，照樣存。"
+  }
+ ]
+}

@@ -1,0 +1,238 @@
+{
+ "note": "2-7 的檢查：第一圈 uv add python-dotenv（uv_deps）、fx.py（run sandbox＋probe：暫存資料夾最上層放一個 check 自己的 .env、把 httpx 真的連線換成假的練習站，看 fx.py 有沒有自己讀 .env；程式裡不能寫死金鑰）、帳本最上層的 .gitignore（run sandbox，file 是 .gitignore：probe 在暫存資料夾開空的 git 存放庫，用 git check-ignore 問 .env、*.log 擋住了沒、其他檔有沒有被誤擋；不看這台電腦的全域設定）、keys.txt 對答 3 題。第二圈 quick.py（同 fx.py 的做法，查日圓）、leak.txt 對答 3 題、tutor.md（filled）。第三圈 tests/test_key.py（pytest_chaff：學員補的兩段抓到 log 寫了金鑰、沒設不報錯、報錯不清楚、寫死的備用金鑰四個壞版本；extra_files 放 conftest.py〔關掉 load_dotenv、擋真網路〕、keyrate.py）、daily.py 的隱藏情況（run sandbox＋probe：沒設、空的、另一把金鑰、log 與印出來的都不能有金鑰）、金鑰掃描（run 帳本裡的 key_scan.py：程式碼、.env、log 三件事）、交辦前先存檔（saved_before ai_daily.py）＋改好的檔與 .gitignore 都存進存檔點、decision.md。測試與 check 全部不打真網路、不開練習站、不讀學員的 .env（金鑰掃描只讀 .env 來比對，不印出來）。沒有新加 grader 欄位。",
+ "checks": [
+  {
+   "type": "uv_deps",
+   "id": "dotenv",
+   "group": "第一圈",
+   "packages": [
+    "python-dotenv"
+   ],
+   "desc": "用 uv add 裝了 python-dotenv（pyproject.toml、uv.lock 都記了）",
+   "ok_note": "pyproject.toml 和 uv.lock 都記了 python-dotenv"
+  },
+  {
+   "type": "run",
+   "id": "fx",
+   "file": "lessons/2-7/fx.py",
+   "group": "第一圈",
+   "desc": "fx.py：自己讀帳本最上層的 .env（load_dotenv），帶著金鑰問到匯率；程式裡沒有寫死金鑰（check 用假的練習站，不打真網路）",
+   "timeout": 15,
+   "sandbox": {
+    "copy": [
+     "fx.py"
+    ],
+    "probe": {
+     "keyrate.py": "start/keyrate.py",
+     "fx_probe.py": "probe/fx_probe.py"
+    },
+    "steps": [
+     {
+      "run": "fx_probe.py",
+      "cwd": "lesson"
+     }
+    ]
+   },
+   "expect_contains": [
+    "程式裡沒有寫死金鑰",
+    "讀到 .env 的金鑰",
+    "1 美元 = 30.88 台幣"
+   ],
+   "hint": "fx.py 上面加 from dotenv import load_dotenv，金鑰那一行之前加 load_dotenv()；金鑰本身只寫在帳本最上層的 .env（RATE_KEY=練習站的金鑰）。check 不會幫你加 --env-file，所以 fx.py 要自己讀 .env。",
+   "missing_hint": "fx.py 應該在帳本的 lessons/2-7/ 裡。還沒有的話，在課程資料夾打 uv run check.py start 2-7。"
+  },
+  {
+   "type": "run",
+   "id": "ignore",
+   "file": ".gitignore",
+   "group": "第一圈",
+   "desc": "帳本最上層的 .gitignore：擋住 .env 和所有 .log（*.log），其他檔照樣存（check 用真的 git 問，只看你的 .gitignore）",
+   "timeout": 20,
+   "sandbox": {
+    "copy": [
+     ".gitignore"
+    ],
+    "probe": {
+     "ignore_probe.py": "probe/ignore_probe.py"
+    },
+    "steps": [
+     {
+      "run": "ignore_probe.py",
+      "cwd": "lesson"
+     }
+    ]
+   },
+   "expect_contains": [
+    ".env → 不存",
+    "fx.log → 不存",
+    "lessons/2-7/rate_server.log → 不存",
+    "logs/2026-12.log → 不存",
+    "其他檔照樣存"
+   ],
+   "hint": "帳本最上層（跟 pyproject.toml 同一層）的 .gitignore 一行寫一個：.env、*.log（星號代表任何字，所有 .log 結尾的檔都擋住）。不要寫 * 或 *.py 這種會把程式也擋掉的。",
+   "missing_hint": "帳本最上層還沒有 .gitignore：在 VS Code 檔案總管的帳本最上層按新增檔案，檔名打 .gitignore，寫兩行 .env 和 *.log。"
+  },
+  {
+   "type": "answers",
+   "id": "keys",
+   "group": "第一圈",
+   "file": "lessons/2-7/keys.txt",
+   "key": "answers/keys.json"
+  },
+  {
+   "type": "run",
+   "id": "quick",
+   "file": "lessons/2-7/quick.py",
+   "group": "第二圈",
+   "desc": "quick.py：金鑰不寫在程式裡，改成從 .env 讀，照樣查得到日圓（check 用假的練習站）",
+   "timeout": 15,
+   "sandbox": {
+    "copy": [
+     "quick.py"
+    ],
+    "probe": {
+     "keyrate.py": "start/keyrate.py",
+     "quick_probe.py": "probe/quick_probe.py"
+    },
+    "steps": [
+     {
+      "run": "quick_probe.py",
+      "cwd": "lesson"
+     }
+    ]
+   },
+   "expect_contains": [
+    "程式裡沒有寫死金鑰",
+    "讀到 .env 的金鑰",
+    "1 日圓 = 0.2077 台幣"
+   ],
+   "hint": "照 fx.py：import os、from dotenv import load_dotenv，先 load_dotenv()，金鑰用 os.getenv(\"RATE_KEY\")；KEY = \"…\" 那一行整個刪掉。",
+   "missing_hint": "quick.py 應該在帳本的 lessons/2-7/ 裡。還沒有的話，在課程資料夾打 uv run check.py start 2-7。"
+  },
+  {
+   "type": "answers",
+   "id": "leak",
+   "group": "第二圈",
+   "file": "lessons/2-7/leak.txt",
+   "key": "answers/leak.json"
+  },
+  {
+   "type": "filled",
+   "id": "tutor",
+   "group": "第二圈",
+   "file": "lessons/2-7/tutor.md",
+   "labels": [
+    "我問家教的：",
+    "家教反問我的：",
+    "我想到會被誰看到：",
+    "quick.py 我改了哪裡："
+   ],
+   "count": 1,
+   "item": "",
+   "desc": "tutor.md：問家教「金鑰寫在程式裡，會被誰看到」的紀錄（自評，內容不改對錯）",
+   "hint": "照第②圈：你問了家教什麼、家教反問你什麼、你想到哪些人看得到、quick.py 改了哪裡。",
+   "missing_hint": "tutor.md 應該在帳本的 lessons/2-7/ 裡。還沒有的話，在課程資料夾打 uv run check.py start 2-7。"
+  },
+  {
+   "type": "pytest_chaff",
+   "id": "accept",
+   "group": "第三圈",
+   "file": "lessons/2-7/tests/test_key.py",
+   "module": "daily",
+   "reference": "reference/daily.py",
+   "mutants": "mutants/daily.json",
+   "teacher_file": "answers/test_key.py",
+   "extra_files": {
+    "conftest.py": "start/conftest.py",
+    "keyrate.py": "start/keyrate.py"
+   },
+   "wheat_desc": "test_key.py 在正確版上全部通過（假金鑰、假回應，不讀 .env、不打真網路）",
+   "mutant_desc": "你的驗收測試抓到第 {i} 個壞版本",
+   "missing_hint": "tests/test_key.py 應該在帳本的 lessons/2-7/ 裡。還沒有的話，在課程資料夾打 uv run check.py start 2-7。"
+  },
+  {
+   "type": "run",
+   "id": "hidden",
+   "file": "lessons/2-7/daily.py",
+   "group": "第三圈",
+   "desc": "daily.py：另一組沒看過的情況（沒設、空的、另一把金鑰）都對；log 和印出來的都沒有金鑰（假金鑰、假回應）",
+   "timeout": 15,
+   "sandbox": {
+    "copy": [
+     "daily.py"
+    ],
+    "probe": {
+     "keyrate.py": "start/keyrate.py",
+     "daily_probe.py": "probe/daily_probe.py"
+    },
+    "steps": [
+     {
+      "run": "daily_probe.py",
+      "cwd": "lesson"
+     }
+    ]
+   },
+   "expect_contains": [
+    "沒設 RATE_KEY → 報錯（有寫 RATE_KEY 和 .env）",
+    "RATE_KEY 是空的 → 報錯（有寫 RATE_KEY 和 .env）",
+    "有金鑰 → 29.9",
+    "log 有記匯率",
+    "log 沒有金鑰",
+    "印出來的沒有金鑰"
+   ],
+   "hint": "照需求卡：get_key() 從環境變數 RATE_KEY 讀，沒設或是空的就 raise RuntimeError，訊息寫出 RATE_KEY 和要去 .env 設；daily_rate 在 log 記時間、幣別、匯率，不寫金鑰本身。",
+   "missing_hint": "daily.py 是第③圈交給 AI 寫的。沒開 GitHub 帳號的話，在帳本資料夾打：cp lessons/2-7/ai_daily.py lessons/2-7/daily.py，再照影片改好"
+  },
+  {
+   "type": "run",
+   "id": "scan",
+   "file": "lessons/2-7/key_scan.py",
+   "group": "第三圈",
+   "desc": "金鑰掃描三件事都過：程式碼裡沒有金鑰、.env 沒進版本控制、log 裡沒有金鑰（跑你帳本裡的 key_scan.py，只讀、不印金鑰）",
+   "timeout": 30,
+   "expect_contains": [
+    "✓ 程式碼裡沒有金鑰",
+    "✓ .env 沒進版本控制",
+    "✓ log 裡沒有金鑰"
+   ],
+   "hint": "在帳本資料夾打 uv run lessons/2-7/key_scan.py，照 ✗ 那一行下面的箭頭改。寫過金鑰的 log 要刪掉。",
+   "missing_hint": "key_scan.py 應該在帳本的 lessons/2-7/ 裡。還沒有的話，在課程資料夾打 uv run check.py start 2-7。"
+  },
+  {
+   "type": "git_commits",
+   "id": "saved",
+   "group": "第三圈",
+   "min": 2,
+   "saved_before": {
+    "file": "lessons/2-7/ai_daily.py",
+    "start": "start/ai_daily.py",
+    "hint": "存檔點裡還沒有 lessons/2-7 的檔：交給 AI 寫程式之前，要先按一個存檔點。\n  到原始碼控制面板按存檔點（說明寫「交辦前」），再交給 AI。"
+   },
+   "committed": [
+    "lessons/2-7/daily.py",
+    "lessons/2-7/tests/test_key.py",
+    ".gitignore"
+   ],
+   "desc": "交給 AI 寫程式之前先存檔；改好的 daily.py、test_key.py 和 .gitignore 也存進存檔點（.env 不存）",
+   "ok_note": "交辦前存過檔，改好的程式、驗收測試和 .gitignore 也存進存檔點了"
+  },
+  {
+   "type": "filled",
+   "id": "decision",
+   "group": "第三圈",
+   "file": "lessons/2-7/decision.md",
+   "labels": [
+    "它跑了什麼指令：",
+    "uv run pytest 的結果：",
+    "金鑰掃描的結果：",
+    "我改了哪一行：",
+    "收不收，為什麼："
+   ],
+   "count": 1,
+   "item": "",
+   "desc": "decision.md：AI 寫的 daily.py 收不收（自評，內容不改對錯）",
+   "hint": "照第③圈的順序寫：它要執行什麼指令、pytest 的結果、金鑰掃描哪一件沒過、你改了哪一行、最後收不收。",
+   "missing_hint": "decision.md 應該在帳本的 lessons/2-7/ 裡。還沒有的話，在課程資料夾打 uv run check.py start 2-7。"
+  }
+ ]
+}

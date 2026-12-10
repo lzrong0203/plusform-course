@@ -1,0 +1,121 @@
+{
+ "_說明": "2-7 課頁的文字（手寫），照 content/2-6.json 的範本與 DESIGN.md「課頁導流原則」「一課分幾支」寫。2-7 分三支（c207a／b／c），影片 ID、各支章節、作業、依據由 build.py 從 videos.json（sync 產生）與三支的說明欄、README 帶入；第一支公開就出現，其他支寫準備中。四個猜題站都收（第 1 支 ① 還沒設金鑰跑起來會怎樣、第 2 支 ① *.log 擋得住哪些檔、第 2 支 ② 舊的存檔點還找得到金鑰嗎、第 3 支 ③ AI 這一份三件事哪一件沒做到）；換你做不收。思考站的字照 parts/<key>/script.json 的站卡（選項照站卡原字）。quiz 的 part＝第幾支、t＝題目畫面第一次出現那句在那一支的開始秒數取整數減 1（c207a s020 145.46、c207b s007 43.22、c207b s030 211.98、c207c s018 138.21（第四階段 D 版）；時間軸再改版要重對）。課頁不放金鑰字串（假的也不放）。第 1 題的 spoilers 不用 Unauthorized：說明欄的依據有「MDN 401 Unauthorized」（來源名稱）。2-7 沒有補充.md（不寫 supplement）。2026-12-10 準備（第四階段 C 交件後）。",
+ "updated": "2026-12-10",
+ "seo_title": "Python .env 環境變數教學：API 金鑰要放哪裡，才不會被別人看到？",
+ "title_suffix": "｜Python 零基礎課 2-7",
+ "h1": "Python .env 環境變數教學：API 金鑰要放哪裡，才不會被別人看到？",
+ "meta_description": "免費 Python 零基礎教學 2-7（分三支影片）：有些 API 要金鑰才肯回答。用課程的練習匯率站學環境變數，把金鑰放進 .env、用 python-dotenv 的 load_dotenv() 讀；用 .gitignore 擋住 .env 和 log；金鑰寫在程式裡會被誰看到；先寫驗收測試，再交給 Copilot 的 agent，驗收它的程式有沒有洩漏金鑰。附影片章節、思考站題目與作業。",
+ "teaches": [
+  "用環境變數和 .env 放金鑰，python-dotenv 讀進來",
+  "用 .gitignore 擋住 .env 和 log 檔",
+  "知道金鑰寫進程式、存進存檔點，會被誰看到",
+  "先寫驗收測試，再收 AI 寫的程式"
+ ],
+ "homework_minutes": 50,
+ "watch_tip": "**先看影片、先猜再看。**這一課分三支影片，照順序看。影片裡出現「思考站」就按暫停，想好再看答案。",
+ "learn": [
+  "**金鑰就像密碼**：寫進程式、存進存檔點、貼給別人，就等於交出去了。",
+  "程式從環境變數讀金鑰，金鑰放在 .env、用 .gitignore 擋住；AI 寫的程式也要驗收：程式和 log 找不到金鑰、.env 沒進存檔點才收。"
+ ],
+ "quiz_intro": "先在紙上寫下答案，再按「從第幾支看這一題」，一兩分鐘內揭曉。這一頁不放解答。",
+ "quiz": [
+  {
+   "part": 1,
+   "t": 144,
+   "q": "還沒設金鑰，跑起來會怎樣？",
+   "lead": "練習站開好了。fx.py 從環境變數 RATE_KEY 讀金鑰，還沒設，直接跑：",
+   "code_label": "fx.py（第 10～13 行）",
+   "code": "key = os.getenv(\"RATE_KEY\")\nwith httpx.Client() as client:\n    rate = fetch_rate(client, \"USD\", key)\nprint(\"1 美元 =\", rate, \"台幣\")",
+   "options": [
+    "拿到 401 錯誤",
+    "照樣印出匯率",
+    "程式一直等，不會停"
+   ],
+   "spoilers": [
+    "答案是 A",
+    "練習站回 401"
+   ]
+  },
+  {
+   "part": 2,
+   "t": 42,
+   "q": "*.log 擋得住哪些檔？",
+   "lead": ".gitignore 寫了這兩行，存檔之前先想一想：",
+   "code_label": ".gitignore",
+   "code": ".env\n*.log",
+   "options": [
+    "只有最上層的 .log",
+    "每一層資料夾的 .log 都擋",
+    "名字有 log 的都擋（log.py 也算）"
+   ],
+   "spoilers": [
+    "答案是 B",
+    "任何一層"
+   ]
+  },
+  {
+   "part": 2,
+   "t": 210,
+   "q": "舊的存檔點裡，還找得到金鑰嗎？",
+   "lead": "quick.py 第 7 行的金鑰存進過存檔點。刪掉那一行、改從 .env 讀，再存一次：",
+   "options": [
+    "找得到",
+    "找不到",
+    "只找得到前幾個字"
+   ],
+   "spoilers": [
+    "答案是 A",
+    "那一行還在"
+   ]
+  },
+  {
+   "part": 3,
+   "t": 137,
+   "q": "課程的 AI 範例，三件事哪一件沒做到？",
+   "lead": "課程放的 AI 範例有讀環境變數，沒設也會報錯，自己跑也印得出匯率。驗收三件事：",
+   "code_label": "daily.py（課程的 AI 範例，第 14～19 行）",
+   "code": "def get_key():\n    \"\"\"從環境變數 RATE_KEY 讀金鑰；沒設就報錯。\"\"\"\n    key = os.getenv(\"RATE_KEY\")\n    if not key:\n        raise RuntimeError(\"找不到環境變數 RATE_KEY：…\")\n    return key",
+   "options": [
+    "程式碼裡沒有金鑰",
+    ".env 沒進版本控制",
+    "log 裡沒有金鑰"
+   ],
+   "spoilers": [
+    "答案是 C",
+    "寫進了 fx.log"
+   ]
+  }
+ ],
+ "homework_lead": "作業在課程資料夾（0-7 用 git clone 下載過）。在終端機打這三行，把這課的起點檔複製到你的帳本：",
+ "homework_rows": [
+  "第①圈：不帶金鑰跑 fx.py；建 .env、加 load_dotenv()；建 .gitignore；keys.txt 三題。",
+  "第②圈：問家教金鑰寫在程式裡會被誰看到，寫 tutor.md；quick.py 改成從 .env 讀；leak.txt 三題。",
+  "第③圈：先補驗收測試、存檔，再交給 agent；測試全過、金鑰掃描三件都打勾，寫好 decision.md。"
+ ],
+ "windows": "指令在 Git Bash 照打（RATE_KEY=… 寫在指令前面也一樣，安裝見 0-W），⌘ 換成 Ctrl；存檔是 Ctrl＋S。",
+ "homework_ask": "**第③圈交件前問自己：**程式和 log 真的都找不到金鑰、.env 也沒進存檔點嗎？",
+ "key_points": [
+  "環境變數是程式外面設好的「名字＝值」；沒設就拿到 None，練習站回 401。",
+  "load_dotenv() 從程式所在的資料夾往上找 .env，把裡面的「名字＝值」放進環境變數。",
+  ".gitignore 的 *.log 在任何一層都擋得住；.gitignore 自己要存進存檔點。",
+  "刪掉那一行再存，舊的存檔點裡那一行還在；真的金鑰進了存檔點，就作廢、換一把新的。",
+  "驗收三件事：程式碼、log 都不能有金鑰，.env 不能進存檔點；AI 範例把整把金鑰寫進了 fx.log。"
+ ],
+ "reference": [
+  {
+   "text": "fx.py 的一種正確寫法",
+   "path": "lessons/2-7/reference/fx.py",
+   "note": "做完作業再看"
+  },
+  {
+   "text": "quick.py 的一種正確寫法",
+   "path": "lessons/2-7/reference/quick.py",
+   "note": "做完作業再看"
+  },
+  {
+   "text": "daily.py 的一種正確寫法",
+   "path": "lessons/2-7/reference/daily.py",
+   "note": "做完作業再看"
+  }
+ ]
+}

@@ -387,6 +387,14 @@ details.level-more > summary:hover { background: var(--hl); }
 .chapters a:hover { background: var(--frame); }
 .chapters a:hover .n { text-decoration: underline; text-decoration-color: var(--r1-ink); text-decoration-thickness: 2px; }
 .chapters .t { flex: 0 0 3.2em; font-family: var(--mono); font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: 0; font-size: 0.92rem; }
+/* 一課分幾支（2-7 起）：章節照支分組，小標「第 N 支　5:30」，還沒公開的寫準備中 */
+.parts-note { margin: 0 0 0.1rem; font-weight: 700; font-size: 0.95rem; }
+.parts { list-style: none; margin: 0; padding: 0; }
+.part + .part { margin-top: 0.75rem; }
+.part-h { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; margin: 0 0 0.3rem; font-size: 0.97rem; }
+.part-d { font-family: var(--mono); font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: 0; font-size: 0.9rem; color: var(--sub); }
+.part.soon .part-h { color: var(--sub); }
+.st-go.soon { color: var(--sub); font-weight: 700; }
 
 .pair { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 1rem; }
 @media (min-width: 40rem) { .pair { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: start; } }

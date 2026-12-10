@@ -1,0 +1,10 @@
+{
+  "target": "daily.py",
+  "note": "2-7 第③圈：daily.py 的四個壞版本。學員的驗收測試（test_key.py：起點已經有 test_rate_and_log 的前半，學員補上「log 裡不能有金鑰」那一行和 test_missing_key 的 pytest.raises）要四個都抓到、正確版全部通過。課程凍結的 AI 版本（start/ai_daily.py）就是 m1 的寫法（log 寫了金鑰）。",
+  "mutants": [
+    {"id": "m1", "file": "daily_m1.py", "hint": "log 那一行把金鑰也寫進去了", "what": "log 裡有金鑰"},
+    {"id": "m2", "file": "daily_m2.py", "hint": "沒設金鑰也不報錯，交回 None（送出去才被 401 擋下來，看不出是少了金鑰）", "what": "沒設不報錯"},
+    {"id": "m3", "file": "daily_m3.py", "hint": "沒設會報錯，可是錯誤訊息沒說少了 RATE_KEY", "what": "報錯不清楚"},
+    {"id": "m4", "file": "daily_m4.py", "hint": "沒設金鑰就偷偷用寫死在程式裡的那一把", "what": "寫死的備用金鑰"}
+  ]
+}

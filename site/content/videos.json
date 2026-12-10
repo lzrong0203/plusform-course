@@ -1,6 +1,6 @@
 {
  "_說明": "由 site/build.py sync 從製作專案產生（只收已公開的課），手改會被蓋掉。",
- "synced_at": "2026-12-10T10:15+08:00",
+ "synced_at": "2026-12-11T01:00+08:00",
  "lessons": {
   "0-0": {
    "youtube_id": "WXXZDcxTIgI",
@@ -2954,6 +2954,66 @@
     "windows": "指令在 Git Bash 照打（安裝見 0-W），⌘ 換成 Ctrl。",
     "sources": "HTTPX 0.28 官方文件（python-httpx.org：QuickStart 的 Response Status Codes 與 Exceptions、Timeouts、Transports 的 Mock transports）、Frankfurter 官方說明與常見問題（frankfurter.dev：不用金鑰、quotes 參數、錯誤狀態碼、限流與快取、預設的混合匯率（blended rates）可免費使用；程式碼 MIT 授權），2026-11-21 擷取；rate.py、jpy.py、uv run pytest、check 2-6 在練習用的資料夾實際跑過（uv 0.13.8、Python 3.13.18、httpx 0.28.1）。12-05 再核對：Frankfurter 的說明改了措辭，這一課用到的說法都還在；httpx 新版 0.29.0（11-26）把最低 Python 版本改成 3.10，這一課的寫法一樣（影片裡是 0.28.1）。"
    }
+  },
+  "2-7": {
+   "youtube_id": "97m2zVw7S44",
+   "published_at": "2026-12-11T01:00:00+08:00",
+   "duration_s": 330.57,
+   "yt_title": "Python .env 環境變數教學：API 金鑰要放哪裡，才不會被別人看到？（分 3 支）｜AI 時代的 Python 零基礎課 2-7",
+   "desc": {
+    "homework_heading": "作業在第三支最後一起講（大約 50 分鐘；完整步驟在課程資料夾的 lessons/2-7/README.md）。這一支講第①圈的前三步（開練習站、環境變數、.env），第四步 .gitignore 在第二支。",
+    "homework": [],
+    "before": "在課程資料夾打 git pull，再打 uv run check.py start 2-7，把作業複製到帳本的 lessons/2-7（練習站和 python-dotenv 跟著影片的步驟再開、再裝）。第一次看這門課：課程資料夾和帳本在 0-5 到 0-7 建好（從 0-1 課程導覽開始看最完整）。",
+    "windows": "指令在 Git Bash 照打（RATE_KEY=… 寫在指令前面的寫法也一樣；安裝見 0-W），⌘ 換成 Ctrl。.env、.gitignore 請在 VS Code 的檔案總管新增，避免變成 .env.txt。",
+    "sources": "python-dotenv 1.2.4 官方說明（PyPI：load_dotenv 怎麼找 .env、建議把 .env 寫進 .gitignore）、MDN 401 Unauthorized、Python 3.13 官方文件 os.getenv、uv 官方文件 uv run --env-file，2026-12-05 擷取；fx.py 在練習用的資料夾實際跑過（uv 0.13.8、Python 3.13.18、httpx 0.29.0、python-dotenv 1.2.4）。",
+    "intro": "Python .env 環境變數教學（2-7 的第一支，共三支）：有些 API 要金鑰（API key）才肯回答。金鑰就像密碼，寫進程式、存進存檔點、印進 log，就可能被別人看到。這一支用課程準備的練習匯率站：熊先不帶金鑰問一次，會發生什麼事？接著學環境變數，把金鑰搬進 .env，用 python-dotenv 的 load_dotenv() 讀。最後打開原始碼控制，.env 和練習站的 log 都還在待存清單裡，下一支接著擋。"
+   },
+   "parts_total": 3,
+   "parts": [
+    {
+     "key": "c207a",
+     "n": 1,
+     "youtube_id": "97m2zVw7S44",
+     "published_at": "2026-12-11T01:00:00+08:00",
+     "duration_s": 330.57,
+     "yt_title": "Python .env 環境變數教學：API 金鑰要放哪裡，才不會被別人看到？（1／3）｜AI 時代的 Python 零基礎課 2-7",
+     "desc": {
+      "intro": "Python .env 環境變數教學（2-7 的第一支，共三支）：有些 API 要金鑰（API key）才肯回答。金鑰就像密碼，寫進程式、存進存檔點、印進 log，就可能被別人看到。這一支用課程準備的練習匯率站：熊先不帶金鑰問一次，會發生什麼事？接著學環境變數，把金鑰搬進 .env，用 python-dotenv 的 load_dotenv() 讀。最後打開原始碼控制，.env 和練習站的 log 都還在待存清單裡，下一支接著擋。",
+      "chapters": [
+       [
+        0,
+        "0:00",
+        "這一課要解決的問題：金鑰就像密碼"
+       ],
+       [
+        43,
+        "0:43",
+        "前情提要"
+       ],
+       [
+        81,
+        "1:21",
+        "第①圈 開練習站，不帶金鑰問一次"
+       ],
+       [
+        184,
+        "3:04",
+        "第①圈 環境變數"
+       ],
+       [
+        214,
+        "3:34",
+        "第①圈 .env 和 python-dotenv"
+       ],
+       [
+        287,
+        "4:47",
+        "第①圈 原始碼控制裡的 .env"
+       ]
+      ]
+     }
+    }
+   ]
   },
   "2-C1": {
    "youtube_id": "UGxyZjedilg",

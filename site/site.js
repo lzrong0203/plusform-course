@@ -1,5 +1,6 @@
 // 課程網站的小功能（沒有 JavaScript 時，網頁一樣能用）：
 // 1. 課頁：點章節或「從影片看這一題」，讓上面的播放器停在那一秒，由觀眾自己按播放（沒有 JavaScript 時直接開 YouTube 的那一秒）。
+//    一課分幾支的課（2-7 起）：連結帶 data-v／data-pn，播放器先換到那一支再停在那一秒。
 //    不加 autoplay：YouTube 說明「Embedded videos that are autoplayed don't increment video views.」
 //    （https://support.google.com/youtube/answer/171780）。網址帶 #t=秒數 的情況寫在課頁播放器正下方（build.py 的 CUE_FROM_HASH）。
 // 2. 「看完了」打勾：只記在這台裝置的這個瀏覽器（localStorage），讀不到就整個不顯示。
@@ -19,9 +20,12 @@
     if (!f) return;
     ev.preventDefault();
     var t = parseInt(a.getAttribute('data-t'), 10) || 0;
+    // 一課分幾支（2-7 起）：章節和「從第 N 支看這一題」帶 data-v（那一支的影片 ID）、data-pn（第幾支），播放器先換到那一支
+    var vid = a.getAttribute('data-v'), pn = a.getAttribute('data-pn');
+    if (vid) f.setAttribute('data-src', 'https://www.youtube-nocookie.com/embed/' + vid);
     f.src = f.getAttribute('data-src') + '?start=' + t + '&rel=0';
     var note = document.getElementById('cue-note');
-    if (note) note.textContent = '播放器停在 ' + stamp(t) + '，按播放鍵開始看。';
+    if (note) note.textContent = '播放器停在' + (pn ? '第 ' + pn + ' 支的 ' : ' ') + stamp(t) + '，按播放鍵開始看。';
     var r = f.getBoundingClientRect();
     if (r.top < 0 || r.bottom > window.innerHeight) f.scrollIntoView({block: 'start'});
     // 用鍵盤按的（click 的 detail 是 0）：焦點移到播放器，下一個 Tab 就是播放鍵
