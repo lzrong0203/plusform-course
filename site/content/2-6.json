@@ -1,0 +1,124 @@
+{
+ "_說明": "2-6 課頁的文字（手寫），照 content/2-4.json、2-5.json 的範本與 DESIGN.md「課頁導流原則」寫。影片 ID、章節、作業、依據由 build.py 從 videos.json（sync 產生）與說明欄、README 帶入；影片公開前 site.json 已經列了這課也沒關係，產生網站時會先跳過，check 用製作稿的說明欄暫代。五個猜題站都收（① 網址少一個 s 停在哪一行、① timeout 千分之一秒會怎樣、② 參數寫成 symbols 會拿到什麼、③ 這條指令會打到真的匯率服務嗎、③ 熊的兩個驗收測試會過幾個）；兩個換你做不收。思考站的字照 course/production/2-6/script.json 的站卡（選項照站卡原字）。quiz 的 t＝題目畫面第一次出現那句的開始秒數取整數減 1（c206 v13 時間軸 s029 210.69、s048 313.43、s083 564.90、s118 789.53、s133 888.53；時間軸再改版要重對）。匯率是錄影那天查到的，課頁不寫匯率數字。2-6 沒有補充.md（不寫 supplement）。2026-12-05 準備（v11 第二階段）。",
+ "updated": "2026-12-10",
+ "seo_title": "Python 呼叫 API 教學：httpx 拿匯率，網址打錯、對方不回，程式會怎樣？",
+ "title_suffix": "｜Python 零基礎課 2-6",
+ "h1": "Python 呼叫 API 教學：httpx 拿匯率，網址打錯、對方不回，程式會怎樣？",
+ "meta_description": "免費 Python 零基礎教學 2-6：用 httpx 呼叫不用金鑰的匯率 API（Frankfurter），看懂狀態碼、設好逾時；網址打錯、對方不回、查太多次時程式會怎樣。用 httpx 的 MockTransport 做假回應寫測試，一次真的網路都不打；參數名字查官方文件；先寫驗收測試，再交給 Copilot 的 agent 寫匯率快取。附影片章節、思考站題目與作業。",
+ "teaches": [
+  "用 httpx 呼叫匯率 API、讀回 JSON",
+  "看懂狀態碼，加上 raise_for_status",
+  "設好 timeout，知道對方不回會怎樣",
+  "用假回應寫測試，驗收 AI 寫的程式"
+ ],
+ "homework_minutes": 50,
+ "watch_tip": "**先看影片、先猜再看。**影片裡出現「思考站」就按暫停，想好再看答案。",
+ "learn": [
+  "**網路那頭不一定好好回答**：網址打錯、對方沒回、查太多次，程式都要知道怎麼辦。",
+  "測試一次真的網路都不打，用假回應；參數名字查官方文件；先寫驗收，再收 AI 寫的程式。"
+ ],
+ "quiz_intro": "先在紙上寫下答案，再按「從影片看這一題」，一兩分鐘內揭曉。這一頁不放解答。",
+ "quiz": [
+  {
+   "t": 209,
+   "q": "網址少一個 s，程式停在哪一行？",
+   "lead": "第 4 行網址的 rates 少打一個 s，再跑一次：",
+   "code_label": "rate.py（第 4、6、8、10 行）",
+   "code": "URL = \"https://api.frankfurter.dev/v2/rate\"\nr = httpx.get(URL, params={…}, timeout=5)\ndata = r.json()\nprint(\"1 美元 =\", data[0][\"rate\"], \"台幣\")",
+   "options": [
+    "第 6 行　httpx.get(…)",
+    "第 8 行　data = r.json()",
+    "第 10 行　print(… data[0][\"rate\"] …)"
+   ],
+   "spoilers": [
+    "答案是 C",
+    "KeyError: 0"
+   ]
+  },
+  {
+   "t": 312,
+   "q": "timeout 只有千分之一秒，會怎樣？",
+   "lead": "第 6 行的 timeout 改成 0.001，再跑一次：",
+   "code_label": "rate.py",
+   "code": "r = httpx.get(URL, params={…}, timeout=0.001)",
+   "options": [
+    "一下子就停下來",
+    "照樣印出匯率",
+    "等五秒才停"
+   ],
+   "spoilers": [
+    "答案是 A",
+    "ConnectTimeout"
+   ]
+  },
+  {
+   "t": 563,
+   "q": "參數寫成 symbols，會拿到什麼？",
+   "lead": "換成哪一種貨幣，熊憑印象寫成 symbols：",
+   "code_label": "jpy.py（節錄）",
+   "code": "params={\"base\": \"JPY\", \"symbols\": \"TWD\"}\nr.raise_for_status()",
+   "options": [
+    "日圓的匯率",
+    "所有幣別的匯率",
+    "一個錯誤"
+   ],
+   "spoilers": [
+    "答案是 C",
+    "Unprocessable"
+   ]
+  },
+  {
+   "t": 788,
+   "q": "這條指令，會打到真的匯率服務嗎？",
+   "lead": "agent 要跑這條指令，先停下來問：",
+   "code_label": "終端機指令",
+   "code": "uv run pytest lessons/2-6",
+   "options": [
+    "不會，測試全用假回應",
+    "會，測試要拿真的匯率",
+    "不一定，看網路通不通"
+   ],
+   "spoilers": [
+    "答案是 A",
+    "會擋住真的連線"
+   ]
+  },
+  {
+   "t": 887,
+   "q": "熊的兩個驗收測試，會過幾個？",
+   "lead": "AI 範例自己跑印得出匯率。熊的兩個驗收測試：",
+   "code_label": "tests/test_cache.py",
+   "code": "test_cache_one_hour  # 一小時內只問一次\ntest_api_down        # 掛掉就用上一次的值",
+   "options": [
+    "兩個都過",
+    "只過一個",
+    "一個都沒過"
+   ],
+   "spoilers": [
+    "答案是 B",
+    "1 failed"
+   ]
+  }
+ ],
+ "homework_lead": "作業在課程資料夾（0-7 用 git clone 下載過）。在終端機打這三行，把這課的起點檔複製到你的帳本：",
+ "homework_rows": [
+  "第①圈：rate.py 印出匯率、試網址打錯和逾時；test_rates.py 補 test_429；api.txt 三題。",
+  "第②圈：jpy.py 照官方文件改好參數，查的過程寫進 docs.md；codes.txt 三題。",
+  "第③圈：先補驗收測試、存檔，再交給 agent；驗收、改到全過，寫好 decision.md。"
+ ],
+ "windows": "指令在 Git Bash 照打（安裝見 0-W），⌘ 換成 Ctrl；存檔是 Ctrl＋S。",
+ "homework_ask": "**第③圈交件前問自己：**API 沒回應的時候，你的測試抓得到程式整個當掉嗎？",
+ "key_points": [
+  "伺服器回答時附上狀態碼：2 開頭成功、4 開頭多半是我們送錯、5 開頭是伺服器那邊。",
+  "httpx 拿到 404 不會自己喊停；加上 raise_for_status()，錯在哪一眼看得到。",
+  "timeout 設好，對方不回就放棄；HTTPError 同時接住沒回應和狀態碼不對。",
+  "測試用假回應（MockTransport）：不靠網路、每次結果一樣；參數名字以官方文件為準。"
+ ],
+ "reference": [
+  {
+   "text": "rate_cache.py 的一種正確寫法",
+   "path": "lessons/2-6/reference/rate_cache.py",
+   "note": "做完作業再看"
+  }
+ ]
+}

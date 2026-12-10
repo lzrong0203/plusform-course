@@ -1,6 +1,6 @@
 {
  "_說明": "由 site/build.py sync 從製作專案產生（只收已公開的課），手改會被蓋掉。",
- "synced_at": "2026-12-09T23:10+08:00",
+ "synced_at": "2026-12-10T10:15+08:00",
  "lessons": {
   "0-0": {
    "youtube_id": "WXXZDcxTIgI",
@@ -2871,6 +2871,88 @@
     "before": "在課程資料夾打 git pull，再打 uv run check.py start 2-5，把作業複製到帳本的 lessons/2-5。第一次看這門課：課程資料夾和帳本在 0-5 到 0-7 建好（從 0-1 課程導覽開始看最完整）。",
     "windows": "指令在 Git Bash 照打（安裝見 0-W），⌘ 換成 Ctrl。",
     "sources": "Python 3.13 官方文件（docs.python.org：sqlite3）、SQLite 官方文件（sqlite.org：About SQLite、Built-in Aggregate Functions），2026-11-20 擷取、2026-12-05 再核對；import_csv.py、run_sql.py、uv run pytest、check 2-5 在練習用的資料夾實際跑過（uv 0.13.8、Python 3.13.18，12-05 再跑一次輸出一樣）。"
+   }
+  },
+  "2-6": {
+   "youtube_id": "BRVfYbyP1rg",
+   "published_at": "2026-12-10T09:59:30+08:00",
+   "duration_s": 1076.17,
+   "yt_title": "Python 呼叫 API 教學：httpx 拿匯率，網址打錯、對方不回，程式會怎樣？｜AI 時代的 Python 零基礎課 2-6",
+   "desc": {
+    "intro": "Python 呼叫 API 教學：這一課用 Python 的 httpx 呼叫匯率 API，學會看狀態碼、設逾時，再用假回應寫測試。熊先跟 Frankfurter（不用金鑰的匯率服務）要一次美元換台幣，第一行印出狀態碼 200，第二行是 Python 讀好的清單（服務傳回 JSON）。接著故意把網址少打一個 s，伺服器回 404，程式會停在哪一行？再把 timeout 改成千分之一秒，又會怎樣？429（查太多次）、對方沒回應這些狀況，不能為了測試去狂查人家的服務，所以用 httpx 的 MockTransport 做假回應。第②圈熊憑印象把參數寫成 symbols，跑下去會拿到什麼？家教不直接給答案，先反問哪個參數可疑，再要他去查 Frankfurter 的官方說明。第③圈先寫驗收測試（匯率存一小時、API 掛掉時用上一次的值並提示），再交給 Copilot 的 agent；課程放的 AI 範例自己跑印得出匯率，熊的兩個驗收測試會過幾個？",
+    "chapters": [
+     [
+      0,
+      "0:00",
+      "這一課要解決的問題：網路那頭不一定好好回答"
+     ],
+     [
+      48,
+      "0:48",
+      "前情提要"
+     ],
+     [
+      93,
+      "1:33",
+      "第①圈 用 httpx 呼叫匯率 API、讀 JSON"
+     ],
+     [
+      198,
+      "3:18",
+      "第①圈 網址打錯：狀態碼 404"
+     ],
+     [
+      298,
+      "4:58",
+      "第①圈 逾時 timeout"
+     ],
+     [
+      378,
+      "6:18",
+      "第①圈 假回應：MockTransport 寫測試"
+     ],
+     [
+      515,
+      "8:35",
+      "第②圈 參數名字查官方文件"
+     ],
+     [
+      658,
+      "10:58",
+      "第③圈 先寫驗收測試"
+     ],
+     [
+      743,
+      "12:23",
+      "第③圈 交給 Copilot agent"
+     ],
+     [
+      848,
+      "14:08",
+      "第③圈 驗收課程的 AI 範例"
+     ],
+     [
+      1009,
+      "16:49",
+      "作業"
+     ],
+     [
+      1036,
+      "17:16",
+      "技能樹與下一課"
+     ]
+    ],
+    "homework_heading": "作業（大約 50 分鐘；完整步驟在課程資料夾的 lessons/2-6/README.md）",
+    "homework": [
+     "一、第①圈：rate.py 印出匯率；網址故意少打一個 s，看程式停在哪一行，再加上 r.raise_for_status()；timeout 改成 0.001 看會怎樣（看完改回 5）；tests/test_rates.py 補上 test_429（假回應）；api.txt 三題。",
+     "二、第②圈：jpy.py 的參數名字是憑印象寫的，跑跑看，再請家教帶你查官方文件、改好；codes.txt 三題、寫 docs.md。",
+     "三、第③圈：先在 tests/test_cache.py 補上 API 掛掉時的兩行 assert，按存檔點，再請 Copilot 的 agent 寫 rate_cache.py；uv run pytest lessons/2-6 驗收，改到全過，寫 decision.md，收了再按一個存檔點。",
+     "做完回到課程資料夾打 uv run check.py 2-6（它還會拿另一組你沒看過的情況試你的 rate_cache.py：503、429、連不上）。"
+    ],
+    "stations": "影片裡有七個思考站：出現「思考站」或「換你做」的時候可以按暫停，想好、做完再回來看答案。",
+    "before": "在課程資料夾打 git pull，再打 uv run check.py start 2-6，把作業複製到帳本的 lessons/2-6；再在帳本資料夾打 uv add httpx。第一次看這門課：課程資料夾和帳本在 0-5 到 0-7 建好（從 0-1 課程導覽開始看最完整）。",
+    "windows": "指令在 Git Bash 照打（安裝見 0-W），⌘ 換成 Ctrl。",
+    "sources": "HTTPX 0.28 官方文件（python-httpx.org：QuickStart 的 Response Status Codes 與 Exceptions、Timeouts、Transports 的 Mock transports）、Frankfurter 官方說明與常見問題（frankfurter.dev：不用金鑰、quotes 參數、錯誤狀態碼、限流與快取、預設的混合匯率（blended rates）可免費使用；程式碼 MIT 授權），2026-11-21 擷取；rate.py、jpy.py、uv run pytest、check 2-6 在練習用的資料夾實際跑過（uv 0.13.8、Python 3.13.18、httpx 0.28.1）。12-05 再核對：Frankfurter 的說明改了措辭，這一課用到的說法都還在；httpx 新版 0.29.0（11-26）把最低 Python 版本改成 3.10，這一課的寫法一樣（影片裡是 0.28.1）。"
    }
   },
   "2-C1": {

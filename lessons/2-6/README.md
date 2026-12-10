@@ -1,5 +1,7 @@
 # 2-6　呼叫網路 API：狀態碼、逾時、假回應
 
+> 影片：https://youtu.be/BRVfYbyP1rg｜網頁版：https://lzrong0203.github.io/plusform-course/2-6/
+
 這課大約 50 分鐘。三圈比例 45／30／25。Windows 同學：指令在 Git Bash 照打，⌘ 換成 Ctrl（安裝見 0-W）。
 要會的：dict 與 list（1-13、1-15）、def 與 return（1-18）、import 與 `if __name__ == "__main__":`（1-21）、try／except（1-22）、with 與 Path（1-23）、uv add（2-2）、pytest（2-3：pytest.raises、tmp_path、monkeypatch）、JSON（2-4）、2-1 的交辦與核准（先存檔、指令看懂才按同意）。
 
@@ -11,7 +13,7 @@
 
 **第①圈：自己來（GET、狀態碼、逾時、假回應）。**
 
-A. 先在帳本資料夾裝 httpx（2-2 學過）：
+A. 先在帳本資料夾裝 httpx（2-2 學過；影片裡裝到的是 0.28.1，2026-11-26 起新版是 0.29.0，把最低 Python 版本改成 3.10，這一課的寫法一樣）：
 
 ```bash
 uv add httpx
@@ -75,7 +77,7 @@ def test_429():
 
 2. 到原始碼控制面板按存檔點，說明寫「交辦前」。
 
-3. 在 Copilot Chat 選 Agent，貼上這四欄（沒開 GitHub 帳號：用聊天版 AI 寫好再貼上，或打 `cp lessons/2-6/ai_rate_cache.py lessons/2-6/rate_cache.py`）：
+3. 在 Copilot Chat 輸入框下面點 Agent 那個按鈕，在跳出來的選單裡再點一次 Agent，其他選單維持預設（影片是 2026-12 的 VS Code 1.149：再下面一排寫著 Copilot，旁邊只有圖示的按鈕是模式和權限，預設 Interactive、Manual permissions），貼上這四欄（沒開 GitHub 帳號：用聊天版 AI 寫好再貼上，或在帳本資料夾打 `cp lessons/2-6/ai_rate_cache.py lessons/2-6/rate_cache.py`，Windows 在 Git Bash 照打同一行）：
 
 ```
 目標：寫 lessons/2-6/rate_cache.py 的 cached_rate(client, base, now, cache_file)，交回 (匯率, 提示)。
@@ -84,7 +86,9 @@ def test_429():
 怎樣算做完：uv run pytest lessons/2-6 全部通過，附上輸出。
 ```
 
-4. 它要執行的指令看懂才按同意。跑 `uv run pytest lessons/2-6` 驗收。課程凍結的 AI 版本（`ai_rate_cache.py`）自己跑印得出匯率，但 `test_api_down` 會紅：它只接住 `httpx.HTTPStatusError`（狀態碼不對），API 沒回應是 `ConnectTimeout`，沒接住就整個當掉。改成 `except httpx.HTTPError:`（兩種的上一層），改到全過。
+   送出以後，它可能會先跳出一張表單，把要執行的指令列成清單，問你可不可以照著開始；看懂清單再選（影片裡列了六條，前五條只看不改、最後一條是跑測試，熊選「可以，照清單執行」）。
+
+4. 真的要執行指令時，它會再停下來問一次（標題 Run in terminal，下面是那一行指令，按鈕是 **Allow Once**（同意這一次）、**Skip**（拒絕）、**Explain**（請它解釋）），看懂才按同意。它寫完，按 Keep 收下、按一個存檔點（影片說明寫「匯率快取」，跳出來問要不要全部存進去就按 Yes）。接下來大家驗收同一份：用過 Copilot 的也一樣，在帳本資料夾打 `cp lessons/2-6/ai_rate_cache.py lessons/2-6/rate_cache.py`（Windows 在 Git Bash 照打同一行），把課程凍結的 AI 版本複製成 `rate_cache.py`（Copilot 那一份已經在存檔點裡，不會不見），再跑 `uv run pytest lessons/2-6` 驗收。這一份自己跑印得出匯率，但 `test_api_down` 會紅：它只接住 `httpx.HTTPStatusError`（狀態碼不對），API 沒回應是 `ConnectTimeout`，沒接住就整個當掉。改成 `except httpx.HTTPError:`（兩種的上一層），改到全過。
 5. 寫 `decision.md`，收了再按一個存檔點。
 
 ## 2. 提示
