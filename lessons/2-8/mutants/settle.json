@@ -1,0 +1,10 @@
+{
+  "target": "settle.py",
+  "note": "2-8：settle.py 的四個壞版本。學員的 test_settle.py（起點只有範例一 test_trip1，一個都抓不到）：第①圈補範例二、三（test_trip2、test_trip3）抓到 m3、m4；第②圈訪談補的兩條（test_not_joined 有人沒參加某一筆、test_leftover 零頭給誰）抓到 m1、m2。四個都抓到、正確版全部通過才算過。hint 是沒抓到時畫面上顯示的提示。",
+  "mutants": [
+    {"id": "m1", "file": "settle_m1.py", "hint": "有人沒參加某一筆的時候，他還會被算進去分嗎？", "what": "沒參加的人也分：每一筆都算全部的人"},
+    {"id": "m2", "file": "settle_m2.py", "hint": "除不盡的時候，多出來的 1 元給了誰？", "what": "零頭給了名單最後一個人"},
+    {"id": "m3", "file": "settle_m3.py", "hint": "同一個人先被分攤、後來又付了一筆，他的淨額對嗎？", "what": "付款人的錢用蓋的，前面分攤的被蓋掉"},
+    {"id": "m4", "file": "settle_m4.py", "hint": "有兩個人該拿回錢的時候，轉完每個人都是 0 嗎？", "what": "大家都付給被欠最多的那一個人"}
+  ]
+}

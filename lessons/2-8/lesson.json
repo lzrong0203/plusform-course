@@ -1,0 +1,7 @@
+{
+ "id": "2-8",
+ "title": "需求單：目標、背景、限制、怎樣算做完",
+ "minutes": 55,
+ "fast_minutes": 10,
+ "after_start": "接下來照 README 一步一步做（影片裡熊也是這個順序）：\n  1. 第一圈：用 Markdown 寫需求單.md 的四段（目標、背景、限制、怎樣算做完），把範例二、三寫成 tests/test_settle.py 的測試；done.txt 3 題\n  2. 第二圈：請 AI 反過來訪談你（有人沒參加某一筆、零頭給誰…），補進需求單和測試；寫 interview.md、ask.txt 3 題\n  3. 第三圈：按存檔點，把需求單交給 Copilot 的 agent 寫 settle.py；跑保留題（uv run check.py 2-8）；照結果改需求單、再交一次；counter.txt 3 題、decision.md、checklist.md，收了再按一個存檔點\n做完回到課程資料夾打：uv run check.py 2-8"
+}

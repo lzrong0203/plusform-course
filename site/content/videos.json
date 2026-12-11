@@ -1,6 +1,6 @@
 {
  "_說明": "由 site/build.py sync 從製作專案產生（只收已公開的課），手改會被蓋掉。",
- "synced_at": "2026-12-11T01:23+08:00",
+ "synced_at": "2026-12-11T23:34+08:00",
  "lessons": {
   "0-0": {
    "youtube_id": "WXXZDcxTIgI",
@@ -3090,6 +3090,88 @@
      }
     }
    ]
+  },
+  "2-8": {
+   "youtube_id": "jNSy6PBQ7RY",
+   "published_at": "2026-12-11T23:34:00+08:00",
+   "duration_s": 981.27,
+   "yt_title": "Python 需求單教學：交給 AI 的需求，要寫到多清楚，它才不會做錯？｜AI 時代的 Python 零基礎課 2-8",
+   "desc": {
+    "intro": "Python 需求單教學：交給 AI 的需求，要寫到多清楚，它才不會做錯？這一課的題目是多人分帳：出去玩每一筆都有人先付，最後算出每個人該轉多少、轉給哪一位。第①圈用 Markdown 寫需求單的四段（目標、背景、限制、怎樣算做完），熊寫了三句「怎樣算做完」，哪一句寫得成測試？再把自己手算的範例帳寫成 pytest 測試。第②圈反過來，請 AI 先不要寫程式、一次問一個問題來訪談你：付錢的人不在名單裡、名字重複、負數金額……哪一題不用寫進需求單？第③圈把需求單交給 Copilot 的 agent，再用十筆你沒看過的帳（保留題）驗收：五個測試全過的程式，保留題會怎樣？照結果改需求單、再交一次；最後試試把需求單寫成兩頁，交回來的程式會不會更好。",
+    "chapters": [
+     [
+      0,
+      "0:00",
+      "這一課要解決的問題：只有一句話不一樣"
+     ],
+     [
+      42,
+      "0:42",
+      "前情提要：多人分帳"
+     ],
+     [
+      92,
+      "1:32",
+      "第①圈 Markdown"
+     ],
+     [
+      160,
+      "2:40",
+      "第①圈 需求單的四段"
+     ],
+     [
+      236,
+      "3:56",
+      "第①圈 範例帳寫成測試"
+     ],
+     [
+      334,
+      "5:34",
+      "第②圈 讓 AI 反過來訪談你"
+     ],
+     [
+      524,
+      "8:44",
+      "第③圈 交給 Copilot agent"
+     ],
+     [
+      625,
+      "10:25",
+      "第③圈 保留題"
+     ],
+     [
+      707,
+      "11:47",
+      "第③圈 改需求單：不超過人數−1"
+     ],
+     [
+      842,
+      "14:02",
+      "第③圈 寫成兩頁會更好嗎"
+     ],
+     [
+      913,
+      "15:13",
+      "作業"
+     ],
+     [
+      940,
+      "15:40",
+      "技能樹與下一課"
+     ]
+    ],
+    "homework_heading": "作業（大約 55 分鐘；完整步驟在課程資料夾的 lessons/2-8/README.md）",
+    "homework": [
+     "一、第①圈：用 Markdown 寫好 需求單.md 的四段，「怎樣算做完」寫一個指令和範例一到三；把範例二、三寫進 tests/test_settle.py；done.txt 三題。",
+     "二、第②圈：請 AI 反過來訪談你（README 有那段話可以照打），問出來的情況補進需求單和測試；interview.md 記兩題、ask.txt 三題。",
+     "三、第③圈：按存檔點，再把需求單交給 Copilot 的 agent；接著打 cp lessons/2-8/ai_settle.py lessons/2-8/settle.py 換成課程的 AI 範例，用 uv run pytest lessons/2-8 和 uv run check.py 2-8 驗收；照保留題的結果改需求單和測試，再換成第二份 ai_settle2.py 驗收一次；counter.txt 三題、寫 decision.md、checklist.md，收了再按一個存檔點。",
+     "做完回到課程資料夾打 uv run check.py 2-8（保留題放在課程資料夾，不在帳本裡）。"
+    ],
+    "stations": "影片裡有六個思考站：出現「思考站」或「換你做」的時候可以按暫停，想好、做完再回來看答案。",
+    "before": "在課程資料夾打 git pull，再打 uv run check.py start 2-8，把作業複製到帳本的 lessons/2-8。第一次看這門課：課程資料夾和帳本在 0-5 到 0-7 建好（從 0-1 課程導覽開始看最完整）。",
+    "windows": "指令在 Git Bash 照打（cp 也一樣；安裝見 0-W），⌘ 換成 Ctrl。需求單.md 在 VS Code 裡打開來寫，存檔時檔名維持 .md。",
+    "sources": "CommonMark 0.31.2 規格（ATX headings、清單）；Verhoeff (2004) Settling Multiple Debts Efficiently, Informatics in Education 3(1)；Pătcaș & Bartha (2014) arXiv:1402.6556，2026-12-11 擷取。settle.py、pytest、保留題、check 2-8 在練習用的資料夾實際跑過（uv 0.13.8、Python 3.13.18）。"
+   }
   },
   "2-C1": {
    "youtube_id": "UGxyZjedilg",

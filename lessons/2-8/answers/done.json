@@ -1,0 +1,50 @@
+{
+ "note": "2-8 第①圈：寫得成測試的一句、Markdown 標題、怎樣算做完（對答，選擇題）。",
+ "normalize": "text",
+ "how": "A、B 或 C",
+ "strict_choice": true,
+ "questions": [
+  {
+   "id": "q1",
+   "title": "寫得出測試的一句",
+   "accept": [
+    "A"
+   ],
+   "choices": {
+    "A": "轉完以後，每個人都是 0",
+    "B": "程式要好用",
+    "C": "算得快一點"
+   },
+   "hint": "哪一句可以寫成 assert，跑一次就知道過了沒？「好用」「快一點」要怎麼寫成 assert？",
+   "explain": "「轉完每個人都是 0」寫得成 assert（test_settle.py 的 left）；「好用」「快一點」沒說多快、對誰好用，寫不成測試。要寫進需求單，就改成量得到的說法，例如「二十個人的帳 1 秒內算完」。"
+  },
+  {
+   "id": "q2",
+   "title": "Markdown 的 ##",
+   "accept": [
+    "B"
+   ],
+   "choices": {
+    "A": "註解，不會顯示出來",
+    "B": "標題（第二層），預覽時會變成大字",
+    "C": "程式碼"
+   },
+   "hint": "打開需求單.md 的預覽（右上角的預覽按鈕），## 目標 變成什麼樣子？",
+   "explain": "Markdown 一行開頭寫 #、空一格，就是標題；# 是第一層、## 是第二層（CommonMark 規格：The heading level is equal to the number of # characters in the opening sequence）。- 開頭是清單，反引號包起來是程式碼。"
+  },
+  {
+   "id": "q3",
+   "title": "怎樣算做完",
+   "accept": [
+    "B"
+   ],
+   "choices": {
+    "A": "做好就好",
+    "B": "一個跑得起來的指令，加上幾筆範例帳：每筆寫出淨額和轉幾筆",
+    "C": "程式要寫幾行"
+   },
+   "hint": "「怎樣算做完」要讓你跟 AI 都能自己檢查：看什麼結果，就知道做完了？",
+   "explain": "怎樣算做完要能自己檢查：一個指令（uv run pytest lessons/2-8）＋幾筆範例帳，每筆寫出答案。行數跟做完沒有關係。"
+  }
+ ]
+}

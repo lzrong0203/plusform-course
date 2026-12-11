@@ -1,0 +1,157 @@
+{
+ "note": "2-8 的檢查：第一圈 需求單.md（filled：四段的標題都在、底下都寫了字；Markdown 的 ## 標題當標籤）、done.txt 對答 3 題。第二圈 tests/test_settle.py（pytest_chaff：範例二、三抓到 m3 付款人的錢用蓋的、m4 都付給被欠最多的人；訪談補的兩條抓到 m1 沒參加的人也分、m2 零頭給最後一個人；extra_files 放 conftest.py、split.py）、interview.md（filled，至少兩題）、ask.txt 對答 3 題。第三圈 交辦前先存檔（git_commits saved_before ai_settle.py）＋改好的 settle.py、test_settle.py、需求單.md 都存進存檔點、保留題（run sandbox＋probe：課程資料夾裡 10 筆學員沒看過的帳，淨額、結清、筆數不超過人數−1、每筆最多等 3 秒）、counter.txt 反例題 3 題（第 3 題的答案是「需求有問題」）、decision.md、checklist.md（自評的需求單檢核表）。全部不連網。沒有新加 grader 欄位。",
+ "checks": [
+  {
+   "type": "filled",
+   "id": "req",
+   "group": "第一圈",
+   "file": "lessons/2-8/需求單.md",
+   "labels": [
+    "## 目標",
+    "## 背景",
+    "## 限制",
+    "## 怎樣算做完"
+   ],
+   "count": 1,
+   "item": "",
+   "min_chars": 6,
+   "desc": "需求單.md：目標、背景、限制、怎樣算做完四段都寫了（自評，內容不改對錯；保留題會替你檢查做出來的程式）",
+   "hint": "四個 ## 標題不要刪，每個標題底下往下寫（一行一條，用 - 開頭）。標題底下不要再開 ### 小標題：寫到下一個 # 開頭的行就算這一段結束。",
+   "missing_hint": "需求單.md 應該在帳本的 lessons/2-8/ 裡。還沒有的話，在課程資料夾打 uv run check.py start 2-8。"
+  },
+  {
+   "type": "answers",
+   "id": "done",
+   "group": "第一圈",
+   "file": "lessons/2-8/done.txt",
+   "key": "answers/done.json"
+  },
+  {
+   "type": "pytest_chaff",
+   "id": "accept",
+   "group": "第二圈",
+   "file": "lessons/2-8/tests/test_settle.py",
+   "module": "settle",
+   "reference": "reference/settle.py",
+   "mutants": "mutants/settle.json",
+   "teacher_file": "answers/test_settle.py",
+   "extra_files": {
+    "conftest.py": "start/conftest.py",
+    "split.py": "start/split.py"
+   },
+   "wheat_desc": "test_settle.py 在正確版上全部通過",
+   "mutant_desc": "你的驗收測試抓到第 {i} 個壞版本",
+   "missing_hint": "tests/test_settle.py 應該在帳本的 lessons/2-8/ 裡。還沒有的話，在課程資料夾打 uv run check.py start 2-8。"
+  },
+  {
+   "type": "filled",
+   "id": "interview",
+   "group": "第二圈",
+   "file": "lessons/2-8/interview.md",
+   "labels": [
+    "AI 問我的：",
+    "我的回答：",
+    "補進需求單的："
+   ],
+   "count": 2,
+   "item": "第 {n} 題",
+   "desc": "interview.md：請 AI 反過來訪談你，至少記兩題（自評，內容不改對錯）",
+   "hint": "照第②圈：AI 問了你什麼、你怎麼回答、需求單補了哪一句。沒開 GitHub 帳號的同學，用聊天版 AI 或家教問也可以。",
+   "missing_hint": "interview.md 應該在帳本的 lessons/2-8/ 裡。還沒有的話，在課程資料夾打 uv run check.py start 2-8。"
+  },
+  {
+   "type": "answers",
+   "id": "ask",
+   "group": "第二圈",
+   "file": "lessons/2-8/ask.txt",
+   "key": "answers/ask.json"
+  },
+  {
+   "type": "git_commits",
+   "id": "saved",
+   "group": "第三圈",
+   "min": 2,
+   "saved_before": {
+    "file": "lessons/2-8/ai_settle.py",
+    "start": "start/ai_settle.py",
+    "hint": "存檔點裡還沒有 lessons/2-8 的檔：交給 AI 寫程式之前，要先按一個存檔點。\n  到原始碼控制面板按存檔點（說明寫「交辦前」），再交給 AI。"
+   },
+   "committed": [
+    "lessons/2-8/settle.py",
+    "lessons/2-8/tests/test_settle.py",
+    "lessons/2-8/需求單.md"
+   ],
+   "desc": "交給 AI 寫程式之前先存檔；改好的 settle.py、test_settle.py、需求單.md 也存進存檔點",
+   "ok_note": "交辦前存過檔，改好的程式、驗收測試和需求單也存進存檔點了"
+  },
+  {
+   "type": "run",
+   "id": "holdout",
+   "group": "第三圈",
+   "file": "lessons/2-8/settle.py",
+   "desc": "保留題：10 筆你沒看過的帳（放在課程資料夾，不在帳本裡），淨額對、轉完每個人都是 0、筆數不超過人數−1，每一筆 3 秒內算完",
+   "timeout": 30,
+   "sandbox": {
+    "copy": [
+     "settle.py"
+    ],
+    "probe": {
+     "split.py": "start/split.py",
+     "holdout_probe.py": "probe/holdout_probe.py"
+    },
+    "steps": [
+     {
+      "run": "holdout_probe.py",
+      "cwd": "lesson"
+     }
+    ]
+   },
+   "expect_contains": [
+    "保留題：10/10 筆對"
+   ],
+   "hint": "看上面哪一筆沒對。淨額不對：回到需求單的限制（沒參加的人、付錢的人、零頭）。等了 3 秒還沒算完：照第③圈想一想，是程式的問題，還是需求單哪一句的問題。",
+   "missing_hint": "settle.py 是第③圈交給 AI 寫的。沒開 GitHub 帳號的話，在帳本資料夾打：cp lessons/2-8/ai_settle.py lessons/2-8/settle.py，再照影片往下做"
+  },
+  {
+   "type": "answers",
+   "id": "counter",
+   "group": "第三圈",
+   "file": "lessons/2-8/counter.txt",
+   "key": "answers/counter.json"
+  },
+  {
+   "type": "filled",
+   "id": "decision",
+   "group": "第三圈",
+   "file": "lessons/2-8/decision.md",
+   "labels": [
+    "第一次交回來的：",
+    "保留題的結果：",
+    "需求單我改了哪一句：",
+    "第二次交回來的：",
+    "收不收，為什麼："
+   ],
+   "count": 1,
+   "item": "",
+   "desc": "decision.md：兩次交回來的 settle.py 收不收（自評，內容不改對錯）",
+   "hint": "照第③圈的順序寫：第一次交回來的怎麼算、保留題哪一筆沒過、需求單改了哪一句、第二次交回來的怎麼算、最後收不收。",
+   "missing_hint": "decision.md 應該在帳本的 lessons/2-8/ 裡。還沒有的話，在課程資料夾打 uv run check.py start 2-8。"
+  },
+  {
+   "type": "filled",
+   "id": "checklist",
+   "group": "第三圈",
+   "file": "lessons/2-8/checklist.md",
+   "labels": [
+    "每一條都寫得成測試嗎：",
+    "我寫了哪些不做的事：",
+    "兩頁的需求單，問題在哪："
+   ],
+   "count": 1,
+   "item": "",
+   "desc": "checklist.md：需求單檢核表（自評，內容不改對錯）",
+   "hint": "拿你最後的需求單對一遍：哪一條還寫不成測試、限制裡寫了哪些不做的事、看完兩頁的需求單交回來的程式，你覺得問題在哪。",
+   "missing_hint": "checklist.md 應該在帳本的 lessons/2-8/ 裡。還沒有的話，在課程資料夾打 uv run check.py start 2-8。"
+  }
+ ]
+}
