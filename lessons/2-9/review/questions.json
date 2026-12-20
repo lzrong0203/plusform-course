@@ -1,0 +1,44 @@
+{
+ "note": "回顧題：學員通過這課以後，往後第 2 課和第 5 課的 check 會各帶一題。",
+ "questions": [
+  {
+   "id": "r1",
+   "q": "ledger.py 要做出 add、list、report 三個動作，argparse 用什麼？\nA. 三個 input()\nB. add_subparsers() 加三個 add_parser()\nC. 三個 if sys.argv\n（寫 A、B 或 C）",
+   "accept": [
+    "B"
+   ],
+   "explain": "子指令：parser.add_subparsers(dest=\"cmd\", required=True) 拿到一個物件，再 add_parser(\"add\")、add_parser(\"list\")、add_parser(\"report\")；每個子指令自己 add_argument。",
+   "choices": {
+    "A": "三個 input()",
+    "B": "add_subparsers() 加三個 add_parser()",
+    "C": "三個 if sys.argv"
+   }
+  },
+  {
+   "id": "r2",
+   "q": "卡住的時候，只問 AI「該去文件的哪一節找」，好處是什麼？\nA. AI 比較快回答\nB. 答案是自己在文件找到的，下次自己找得到\nC. 不用讀文件\n（寫 A、B 或 C）",
+   "accept": [
+    "B"
+   ],
+   "explain": "2-9 第②圈：只問位置、不問答案。自己在文件找到 required 那一句（by default False），下次遇到別的參數，也知道去哪裡找。",
+   "choices": {
+    "A": "AI 比較快回答",
+    "B": "答案是自己在文件找到的，下次自己找得到",
+    "C": "不用讀文件"
+   }
+  },
+  {
+   "id": "r3",
+   "q": "查 Python 官方文件，第一件事是什麼？\nA. 從第一行讀到最後一行\nB. 對版本：文件選跟自己的 Python 一樣的版本\nC. 直接複製第一個範例\n（寫 A、B 或 C）",
+   "accept": [
+    "B"
+   ],
+   "explain": "docs.python.org/3/ 打開的是最新版（2026-12-19 是 3.15）。課程用 3.13：3.14 才加的 suggest_on_error，3.13 沒有。先打 uv run python --version，文件左上角選一樣的版本，再用目錄或 ⌘F 找那一節。",
+   "choices": {
+    "A": "從第一行讀到最後一行",
+    "B": "對版本：文件選跟自己的 Python 一樣的版本",
+    "C": "直接複製第一個範例"
+   }
+  }
+ ]
+}

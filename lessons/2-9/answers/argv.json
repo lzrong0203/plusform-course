@@ -1,0 +1,50 @@
+{
+ "note": "2-9 第①圈：sys.argv 有幾樣、'120' 是文字、-h（對答，選擇題）。",
+ "normalize": "text",
+ "how": "A、B 或 C",
+ "strict_choice": true,
+ "questions": [
+  {
+   "id": "q1",
+   "title": "sys.argv 有幾樣",
+   "accept": [
+    "B"
+   ],
+   "choices": {
+    "A": "三樣",
+    "B": "四樣",
+    "C": "五樣"
+   },
+   "hint": "在帳本資料夾打 uv run lessons/2-9/argv.py add 120 餐飲，數一數方括號裡有幾樣（用逗號隔開）。",
+   "explain": "sys.argv 是 ['lessons/2-9/argv.py', 'add', '120', '餐飲']：第一樣是程式自己的路徑，後面是你打的三個字，一共四樣。"
+  },
+  {
+   "id": "q2",
+   "title": "'120' 是什麼",
+   "accept": [
+    "A"
+   ],
+   "choices": {
+    "A": "文字（外面有引號），要寫 type=int 才會變成數字",
+    "B": "整數",
+    "C": "小數"
+   },
+   "hint": "sys.argv 印出來的 '120'，外面有沒有引號？",
+   "explain": "命令列打的字，程式拿到的一律是文字（'120' 外面有引號）。add_argument 寫 type=int，argparse 才會幫你轉成整數；轉不了（例如 一百）就印出 invalid int value 擋下來。"
+  },
+  {
+   "id": "q3",
+   "title": "-h",
+   "accept": [
+    "C"
+   ],
+   "choices": {
+    "A": "程式當掉",
+    "B": "什麼都沒印",
+    "C": "印出這個子指令要打什麼（argparse 自動做的）"
+   },
+   "hint": "打 uv run lessons/2-9/ledger.py add -h 試試看。",
+   "explain": "argparse 自動幫每個子指令做好 -h（--help）：印出 usage 和每個參數的名字。add_argument 寫 help=\"金額\" 這種說明，-h 就會一起印出來。"
+  }
+ ]
+}

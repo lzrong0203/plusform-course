@@ -1,6 +1,6 @@
 {
  "_說明": "由 site/build.py sync 從製作專案產生（只收已公開的課），手改會被蓋掉。",
- "synced_at": "2026-12-11T23:34+08:00",
+ "synced_at": "2026-12-20T13:31+08:00",
  "lessons": {
   "0-0": {
    "youtube_id": "WXXZDcxTIgI",
@@ -3171,6 +3171,93 @@
     "before": "在課程資料夾打 git pull，再打 uv run check.py start 2-8，把作業複製到帳本的 lessons/2-8。第一次看這門課：課程資料夾和帳本在 0-5 到 0-7 建好（從 0-1 課程導覽開始看最完整）。",
     "windows": "指令在 Git Bash 照打（cp 也一樣；安裝見 0-W），⌘ 換成 Ctrl。需求單.md 在 VS Code 裡打開來寫，存檔時檔名維持 .md。",
     "sources": "CommonMark 0.31.2 規格（ATX headings、清單）；Verhoeff (2004) Settling Multiple Debts Efficiently, Informatics in Education 3(1)；Pătcaș & Bartha (2014) arXiv:1402.6556，2026-12-11 擷取。settle.py、pytest、保留題、check 2-8 在練習用的資料夾實際跑過（uv 0.13.8、Python 3.13.18）。"
+   }
+  },
+  "2-9": {
+   "youtube_id": "tY52eCju460",
+   "published_at": "2026-12-20T13:30:00+08:00",
+   "duration_s": 795.87,
+   "yt_title": "Python argparse 教學：沒教過的功能，只准查官方文件，十五分鐘學得會嗎？｜AI 時代的 Python 零基礎課 2-9",
+   "desc": {
+    "intro": "Python argparse 教學：沒教過的功能，只准查官方文件，十五分鐘學得會嗎？這一課把帳本做成命令列程式：打一行 uv run lessons/2-9/ledger.py add 120 餐飲 就記好一筆，list 列出來、report 算各分類合計。第①圈先看程式拿到的 sys.argv 有幾樣，再用 Python 內建的 argparse 做出 add、list、report 三個子指令。第②圈什麼子指令都不打，程式什麼都沒印；這一圈只准問 AI「這要去文件的哪一節找」，答案自己在文件裡讀到。第③圈計時十五分鐘，只查 docs.python.org，讓 report 接得到 --month；查到一半，熊照著文件寫的做，程式卻沒做到文件寫的事。最後再請 AI 摘要同一節文件，一句一句對回原文：哪一點是文件沒寫的？",
+    "chapters": [
+     [
+      0,
+      "0:00",
+      "這一課要解決的問題：一行指令的帳本"
+     ],
+     [
+      49,
+      "0:49",
+      "前情提要：子指令"
+     ],
+     [
+      101,
+      "1:41",
+      "第①圈 sys.argv"
+     ],
+     [
+      166,
+      "2:46",
+      "第①圈 argparse 三個子指令"
+     ],
+     [
+      247,
+      "4:07",
+      "第①圈 跑課程的測試"
+     ],
+     [
+      290,
+      "4:50",
+      "第②圈 只問該去文件的哪一節"
+     ],
+     [
+      354,
+      "5:54",
+      "第②圈 add_subparsers 的 required"
+     ],
+     [
+      422,
+      "7:02",
+      "第③圈 計時十五分鐘只查官方文件"
+     ],
+     [
+      518,
+      "8:38",
+      "第③圈 文件的版本"
+     ],
+     [
+      560,
+      "9:20",
+      "第③圈 --month"
+     ],
+     [
+      615,
+      "10:15",
+      "第③圈 對照 AI 的摘要"
+     ],
+     [
+      725,
+      "12:05",
+      "作業"
+     ],
+     [
+      754,
+      "12:34",
+      "技能樹與下一課"
+     ]
+    ],
+    "homework_heading": "作業（大約 50 分鐘；完整步驟在課程資料夾的 lessons/2-9/README.md）",
+    "homework": [
+     "一、第①圈：在帳本打 uv run lessons/2-9/argv.py add 120 餐飲 看 sys.argv；在 ledger.py 的 main 用 argparse 做出 add、list、report；uv run pytest lessons/2-9 三個過；argv.txt 三題。",
+     "二、第②圈：什麼子指令都不打時要被擋下來。只問 AI 該去官方文件的哪一節找（README 有那段話可以照打），自己在文件找到那一句；寫 seal.md、seal.txt 三題。",
+     "三、第③圈（計時題）：準備好了在課程資料夾打 uv run check.py timer 2-9，十五分鐘只查 docs.python.org，讓 report 接得到 --month（先打 uv run python --version 對版本）；再打開 ai_summary.md，跟文件一句一句對；寫 compare.md、passport.md、docs.txt 三題，按存檔點。",
+     "做完回到課程資料夾打 uv run check.py 2-9（計時只記錄、不扣分）。"
+    ],
+    "stations": "影片裡有六個思考站：出現「思考站」或「換你做」的時候可以按暫停，想好、做完再回來看答案。",
+    "before": "在課程資料夾打 git pull，再打 uv run check.py start 2-9，把作業複製到帳本的 lessons/2-9。第一次看這門課：課程資料夾和帳本在 0-5 到 0-7 建好（從 0-1 課程導覽開始看最完整）。",
+    "windows": "指令在 Git Bash 照打（安裝見 0-W），⌘ 換成 Ctrl，在文件頁找字是 Ctrl+F。",
+    "sources": "Python 3.13.18 與 3.15.3 官方文件 argparse 那一頁（add_subparsers 的 required、add_argument 的 name or flags、default、choices；3.15 的 suggest_on_error 與 Changed in version 3.14／3.15），2026-12-19 擷取。ledger.py、pytest、check 2-9 在練習用的資料夾實際跑過（uv 0.13.8、Python 3.13.18）。"
    }
   },
   "2-C1": {

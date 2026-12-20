@@ -1,0 +1,23 @@
+# 2-9 第③圈：先對版本，再對原句
+# 在「答：」後面寫 A、B 或 C，存檔。
+
+第 1 題：
+# 文件左上角寫 3.15，你的 Python 是 3.13，該看哪一版？
+#   A. 3.15，比較新
+#   B. 3.13，跟自己的 Python 一樣
+#   C. 哪一版都一樣
+答：
+
+第 2 題：
+# 熊寫了 type=int、choices=["1", "2", …, "12"]，打 report --month 11 被擋下來：invalid choice: '11' (choose from '1', …, '11', '12')。為什麼？
+#   A. 11 月沒有帳
+#   B. --month 要寫在 report 前面
+#   C. choices 裡放的是文字 "11"，type=int 已經把 11 轉成整數
+答：
+
+第 3 題：
+# ai_summary.md 寫「可以使用 list、tuple、range 或自訂序列」。文件 choices 那一節寫的是？
+#   A. list、tuple 和自訂的 sequence（沒寫 range）
+#   B. 只能用 list
+#   C. list、tuple、set
+答：

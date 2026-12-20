@@ -1,0 +1,16 @@
+{
+ "id": "2-9",
+ "title": "命令列程式與讀官方文件",
+ "minutes": 50,
+ "fast_minutes": 10,
+ "after_start": "接下來照 README 一步一步做（影片裡熊也是這個順序）：\n  1. 第一圈：在帳本打 uv run lessons/2-9/argv.py add 120 餐飲，看 sys.argv；在 ledger.py 的 main() 用 argparse 做出 add、list、report；argv.txt 3 題\n  2. 第二圈：什麼子指令都不打，ledger.py 什麼都沒印。只准問白海豹「該去文件的哪一節找」，自己在文件找到答案；寫 seal.md、seal.txt 3 題\n  3. 第三圈（計時，只查官方文件）：準備好了再到課程資料夾打 uv run check.py timer 2-9，讓 report 接得到 --month；再對照 ai_summary.md；寫 docs.txt 3 題、compare.md、passport.md，按存檔點\n做完回到課程資料夾打：uv run check.py 2-9",
+ "timed": {
+  "month": {
+   "label": "計時題 --month",
+   "standard": 15,
+   "from": "timer",
+   "dir": "start_timed"
+  }
+ },
+ "timer_text": "打開帳本的 lessons/2-9/month.md：report 要加一個 --month。\n十五分鐘，只准查 Python 官方文件（docs.python.org），先對版本（uv run python --version）。\n做完在帳本打 uv run pytest lessons/2-9（test_month.py 三個要過），再回到課程資料夾打：uv run check.py 2-9\n計時算到你最後一次存檔 ledger.py：只記錄、不扣分。"
+}

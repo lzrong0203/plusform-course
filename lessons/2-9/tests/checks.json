@@ -1,0 +1,173 @@
+{
+ "note": "2-9 的檢查：第一圈 argv.txt 對答 3 題、ledger.py 三個子指令（run sandbox＋probe：probe/cli_probe.py 用 subprocess 真的打 add 120 餐飲、list、report、add 一百 餐飲〔要被擋下來〕）。第二圈 ledger.py 什麼子指令都沒打要被擋下來（probe/none_probe.py：結束代碼不是 0、印出 usage、沒有 Traceback）、seal.md（filled）、seal.txt 對答 3 題。第三圈 --month（probe/month_probe.py：report --month 11 只算 11 月、不加照舊、--month 13 和 --month abc 被擋下來；計時題：從 uv run check.py timer 2-9 算到最後一次存檔 ledger.py，只記錄不扣分）、docs.txt 對答 3 題、compare.md、passport.md（filled）、改好的 ledger.py 存進存檔點（git_commits）。全部不連網。沒有新加 grader 欄位。",
+ "checks": [
+  {
+   "type": "answers",
+   "id": "argv",
+   "group": "第一圈",
+   "file": "lessons/2-9/argv.txt",
+   "key": "answers/argv.json"
+  },
+  {
+   "type": "run",
+   "id": "cli",
+   "group": "第一圈",
+   "file": "lessons/2-9/ledger.py",
+   "desc": "ledger.py 的三個子指令：add 120 餐飲 記一筆、list 列出每一筆、report 各分類合計；金額打成「一百」要被擋下來（check 用 subprocess 真的打一次指令）",
+   "timeout": 60,
+   "sandbox": {
+    "copy": [
+     "ledger.py"
+    ],
+    "probe": {
+     "cli_lib.py": "probe/cli_lib.py",
+     "cli_probe.py": "probe/cli_probe.py"
+    },
+    "steps": [
+     {
+      "run": "cli_probe.py",
+      "cwd": "lesson"
+     }
+    ]
+   },
+   "expect_contains": [
+    "三個子指令：4/4 對"
+   ],
+   "hint": "看上面哪一行沒對。add：add_parser(\"add\") 底下兩個 add_argument（amount 寫 type=int、category），呼叫 add(args.amount, args.category)。list、report：if args.cmd == ... 有沒有呼叫到 show_list()、report()。",
+   "missing_hint": "ledger.py 應該在帳本的 lessons/2-9/ 裡。還沒有的話，在課程資料夾打 uv run check.py start 2-9。"
+  },
+  {
+   "type": "run",
+   "id": "nocmd",
+   "group": "第二圈",
+   "file": "lessons/2-9/ledger.py",
+   "desc": "什麼子指令都沒打：要被擋下來（印出 usage、結束代碼不是 0），不是什麼都沒發生",
+   "timeout": 60,
+   "sandbox": {
+    "copy": [
+     "ledger.py"
+    ],
+    "probe": {
+     "cli_lib.py": "probe/cli_lib.py",
+     "none_probe.py": "probe/none_probe.py"
+    },
+    "steps": [
+     {
+      "run": "none_probe.py",
+      "cwd": "lesson"
+     }
+    ]
+   },
+   "expect_contains": [
+    "沒給子指令：對"
+   ],
+   "hint": "照第②圈：去文件 add_subparsers() 那一節，看 required 那個參數。",
+   "missing_hint": "ledger.py 應該在帳本的 lessons/2-9/ 裡。還沒有的話，在課程資料夾打 uv run check.py start 2-9。"
+  },
+  {
+   "type": "filled",
+   "id": "seal",
+   "group": "第二圈",
+   "file": "lessons/2-9/seal.md",
+   "labels": [
+    "我問白海豹的：",
+    "牠說去哪一節：",
+    "我在文件找到的那一句：",
+    "我改了哪一行："
+   ],
+   "count": 1,
+   "item": "",
+   "desc": "seal.md：問了什麼、白海豹說去哪一節、你在文件找到的那一句（自評，內容不改對錯）",
+   "hint": "照第②圈：問句只問位置；文件那一句照抄（英文原文就好）。",
+   "missing_hint": "seal.md 應該在帳本的 lessons/2-9/ 裡。還沒有的話，在課程資料夾打 uv run check.py start 2-9。"
+  },
+  {
+   "type": "answers",
+   "id": "seal_q",
+   "group": "第二圈",
+   "file": "lessons/2-9/seal.txt",
+   "key": "answers/seal.json"
+  },
+  {
+   "type": "run",
+   "id": "month",
+   "group": "第三圈",
+   "file": "lessons/2-9/ledger.py",
+   "desc": "report --month 11 只算 11 月；不加 --month 照舊算全部；--month 13、--month abc 被擋下來，印出看得懂的錯誤（計時題：只記錄、不扣分）",
+   "timeout": 60,
+   "time_it": "timer",
+   "sandbox": {
+    "copy": [
+     "ledger.py"
+    ],
+    "probe": {
+     "cli_lib.py": "probe/cli_lib.py",
+     "month_probe.py": "probe/month_probe.py"
+    },
+    "steps": [
+     {
+      "run": "month_probe.py",
+      "cwd": "lesson"
+     }
+    ]
+   },
+   "expect_contains": [
+    "--month：4/4 對"
+   ],
+   "hint": "看上面哪一行沒對。文件先選 3.13，再看 add_argument() 的 name or flags（-- 開頭）、default、type、choices 這幾節。",
+   "missing_hint": "ledger.py 應該在帳本的 lessons/2-9/ 裡。還沒有的話，在課程資料夾打 uv run check.py start 2-9。"
+  },
+  {
+   "type": "answers",
+   "id": "docs",
+   "group": "第三圈",
+   "file": "lessons/2-9/docs.txt",
+   "key": "answers/docs.json"
+  },
+  {
+   "type": "filled",
+   "id": "compare",
+   "group": "第三圈",
+   "file": "lessons/2-9/compare.md",
+   "labels": [
+    "摘要裡，文件有寫的：",
+    "摘要裡，文件沒寫的：",
+    "文件沒寫的那一句，我怎麼確認：",
+    "--month 還要用到、這份摘要沒講的："
+   ],
+   "count": 1,
+   "item": "",
+   "desc": "compare.md：AI 的摘要一句一句對回文件（自評，內容不改對錯）",
+   "hint": "ai_summary.md 和 3.13 文件 choices 那一節左右並排；文件沒寫的那一句，自己跑一次確認。",
+   "missing_hint": "compare.md 應該在帳本的 lessons/2-9/ 裡。還沒有的話，在課程資料夾打 uv run check.py start 2-9。"
+  },
+  {
+   "type": "filled",
+   "id": "passport",
+   "group": "第三圈",
+   "file": "lessons/2-9/passport.md",
+   "labels": [
+    "花了幾分鐘：",
+    "在文件的哪幾節找到的：",
+    "卡在哪：",
+    "下次怎麼找更快："
+   ],
+   "count": 1,
+   "item": "",
+   "desc": "passport.md 學習護照：查文件花了多久、卡在哪（自評，內容不改對錯）",
+   "hint": "花了幾分鐘：check 全對時會印出計時題的分鐘數；還沒看到就先寫你自己記的。",
+   "missing_hint": "passport.md 應該在帳本的 lessons/2-9/ 裡。還沒有的話，在課程資料夾打 uv run check.py start 2-9。"
+  },
+  {
+   "type": "git_commits",
+   "id": "saved",
+   "group": "第三圈",
+   "min": 2,
+   "committed": [
+    "lessons/2-9/ledger.py"
+   ],
+   "desc": "改好的 ledger.py 存進存檔點",
+   "ok_note": "改好的 ledger.py 存進存檔點了"
+  }
+ ]
+}

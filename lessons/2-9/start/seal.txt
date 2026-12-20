@@ -1,0 +1,23 @@
+# 2-9 第②圈：只問該去文件的哪一節找
+# 在「答：」後面寫 A、B 或 C，存檔。
+
+第 1 題：
+# 第②圈只准問白海豹哪一種問題？
+#   A. 幫我改好 ledger.py
+#   B. 這要去文件的哪一節找？
+#   C. required 要寫在哪一行？
+答：
+
+第 2 題：
+# add_subparsers() 的 required 沒寫的時候是什麼？
+#   A. False：不給子指令也不會被擋
+#   B. True：一定要給子指令
+#   C. 會報錯
+答：
+
+第 3 題：
+# add_subparsers(dest="cmd", required=True) 以後，什麼子指令都不打，會怎樣？
+#   A. 印出 usage 和錯誤，告訴你少了 cmd
+#   B. 還是什麼都沒印
+#   C. 跳出一大段 Traceback
+答：

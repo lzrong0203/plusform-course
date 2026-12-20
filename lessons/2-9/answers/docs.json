@@ -1,0 +1,50 @@
+{
+ "note": "2-9 第③圈：看哪一版的文件、3.13 打錯子指令、AI 摘要多講的那一句（對答，選擇題）。",
+ "normalize": "text",
+ "how": "A、B 或 C",
+ "strict_choice": true,
+ "questions": [
+  {
+   "id": "q1",
+   "title": "看哪一版",
+   "accept": [
+    "B"
+   ],
+   "choices": {
+    "A": "3.15，比較新",
+    "B": "3.13，跟自己的 Python 一樣",
+    "C": "哪一版都一樣"
+   },
+   "hint": "在帳本資料夾打 uv run python --version，再看文件左上角的版本。",
+   "explain": "文件要看跟自己的 Python 一樣的版本：docs.python.org/3/ 打開的是最新版（2026-12-19 是 3.15.3），課程用的是 3.13。新版才加的東西（例如 3.14 加的 suggest_on_error），3.13 沒有。"
+  },
+  {
+   "id": "q2",
+   "title": "11 明明在清單裡",
+   "accept": [
+    "C"
+   ],
+   "choices": {
+    "A": "11 月沒有帳",
+    "B": "--month 要寫在 report 前面",
+    "C": "choices 裡放的是文字 \"11\"，type=int 已經把 11 轉成整數"
+   },
+   "hint": "打開 3.13 文件 choices 那一節，範例下面第三段 Note 開頭的那一句。",
+   "explain": "文件原句：Note that choices are checked after any type conversions have been performed, so objects in choices should match the type specified. This can make choices appear unfamiliar in usage, help, or error messages。type=int 先把 '11' 轉成整數 11，再拿去跟 choices 比；choices 放的是文字 \"11\"，比不到。錯誤訊息把兩邊都印成 '11'，看起來像在清單裡。choices 改成整數（[1, 2, …, 12] 或 range(1, 13)）。"
+  },
+  {
+   "id": "q3",
+   "title": "摘要多講的",
+   "accept": [
+    "A"
+   ],
+   "choices": {
+    "A": "list、tuple 和自訂的 sequence（沒寫 range）",
+    "B": "只能用 list",
+    "C": "list、tuple、set"
+   },
+   "hint": "打開 3.13 文件 choices 那一節，找 Any sequence 那一句。",
+   "explain": "文件原句：Any sequence can be passed as the choices value, so list objects, tuple objects, and custom sequences are all supported。課程的 ai_summary.md 寫「可以使用 list、tuple、range 或自訂序列」，range 是它加的。range 也是 sequence，3.13 跑得動：這次多講的是對的，可是要自己跑過才算數。"
+  }
+ ]
+}

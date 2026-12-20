@@ -1,0 +1,110 @@
+{
+ "_說明": "2-9 課頁的文字（手寫），照 content/2-8.json 的範本與 DESIGN.md「課頁導流原則」寫。影片 ID、章節、作業、依據由 build.py 從 videos.json（sync 產生）與說明欄、README 帶入；影片公開前 site.json 已經列了這課也沒關係，產生網站時會先跳過，check 用製作稿的說明欄暫代。四個猜題站都收（① sys.argv 有幾樣、② 加上 required=True 什麼都不打會怎樣、③ 熊在 3.13 打 reprot 會怎樣、③ 這份摘要哪一點文件沒寫）；兩個換你做不收。思考站的字照 course/production/2-9/script.json 的站卡（選項照站卡原字；第四題不放站卡左邊的文件原句（課頁可見字數壓到目標內，題目留給影片對照））。quiz 的 t＝題目畫面第一次出現那句的開始秒數取整數減 1（c209 v9 時間軸 s019 137.17、s056 384.05、s074 495.07、s097 633.74；時間軸再改版要重對）。看得到的地方（learn、teaches、meta、作業、補充連結字）不寫版本陷阱（第三題的答案）和 range（第四題的答案），只在收起來的 key_points 寫。範例不放（2-6～2-8 同；成品示範的 argv 輸出就是第一題的答案）。2026-12-20 上架包階段準備（v9 第四輪驗收中）。",
+ "updated": "2026-12-20",
+ "seo_title": "Python argparse 教學：沒教過的功能，只准查官方文件，十五分鐘學得會嗎？",
+ "title_suffix": "｜Python 零基礎課 2-9",
+ "h1": "Python argparse 教學：沒教過的功能，只准查官方文件，十五分鐘學得會嗎？",
+ "meta_description": "免費 Python 零基礎教學 2-9：用 Python 內建的 argparse 把記帳程式做成命令列程式，add、list、report 三個子指令，type=int 擋下打錯的金額；卡住時只問 AI 該去官方文件的哪一節找；計時十五分鐘只查 docs.python.org 做出 --month，再把 AI 的摘要一句一句對回原文。附影片章節、思考站題目與作業。",
+ "teaches": [
+  "用 argparse 做出 add、list、report 三個子指令",
+  "看懂 sys.argv，用 type=int 擋下打錯的值",
+  "卡住時只問 AI 該去文件的哪一節找",
+  "十五分鐘只查官方文件，再對照 AI 的摘要"
+ ],
+ "homework_minutes": 50,
+ "watch_tip": "**先看影片、先猜再看。**影片裡出現「思考站」就按暫停，想好再看答案。",
+ "learn": [
+  "**把帳本做成命令列程式**：打一行 `uv run lessons/2-9/ledger.py add 120 餐飲` 就記好一筆；argparse 幫你拆開、轉成數字、打錯時擋下來。",
+  "沒教過的功能，自己在官方文件找到那一句；AI 的摘要，要一句一句對回原文。"
+ ],
+ "quiz_intro": "先在紙上寫下答案，再按「從影片看這一題」，一兩分鐘內揭曉。這一頁不放解答。",
+ "quiz": [
+  {
+   "t": 136,
+   "q": "sys.argv 有幾樣？",
+   "lead": "argv.py 會把 sys.argv 印出來。在帳本資料夾打：",
+   "code_label": "在終端機打",
+   "code": "uv run lessons/2-9/argv.py add 120 餐飲",
+   "options": [
+    "三樣",
+    "四樣",
+    "五樣"
+   ],
+   "spoilers": [
+    "答案是 B",
+    "程式自己的路徑"
+   ]
+  },
+  {
+   "t": 383,
+   "q": "加上 required=True，什麼都不打會怎樣？",
+   "lead": "在 add_subparsers 那一行加上 required=True，存檔，再打：",
+   "code_label": "在終端機打",
+   "code": "uv run lessons/2-9/ledger.py",
+   "options": [
+    "印出錯誤，說少了什麼",
+    "還是什麼都沒印",
+    "跳出一大段 Traceback"
+   ],
+   "spoilers": [
+    "答案是 A",
+    "the following arguments are required",
+    "少了 cmd"
+   ]
+  },
+  {
+   "t": 494,
+   "q": "熊在 3.13 打 reprot，會怎樣？",
+   "lead": "文件寫著：打錯子指令，會提示你可能要打的，預設打開。熊手一快打成：",
+   "code_label": "在終端機打",
+   "code": "uv run lessons/2-9/ledger.py reprot",
+   "options": [
+    "提示你要打 report",
+    "跳出一大段 Traceback",
+    "說打錯了，列出子指令"
+   ],
+   "spoilers": [
+    "答案是 C",
+    "3.14 才加",
+    "沒有提示"
+   ]
+  },
+  {
+   "t": 632,
+   "q": "這份摘要，哪一點文件沒寫？",
+   "lead": "課程請 AI 摘要 3.13 文件 argparse 的 choices 那一節，其中三點：",
+   "options": [
+    "可以用 list、tuple、range",
+    "先轉型別再檢查",
+    "不建議用 enum"
+   ],
+   "spoilers": [
+    "答案是 A",
+    "摘要自己加的"
+   ]
+  }
+ ],
+ "homework_lead": "作業在課程資料夾（0-7 用 git clone 下載過）。在終端機打這三行，把這課的起點檔複製到你的帳本：",
+ "homework_rows": [
+  "第①圈：看 sys.argv，用 argparse 做出三個子指令，pytest 三個過；答 argv.txt 三題。",
+  "第②圈：只問 AI 該去文件的哪一節找，讓什麼都不打時被擋下來；寫 seal.md、答 seal.txt。",
+  "第③圈（計時）：十五分鐘只查官方文件做出 --month，對照 AI 摘要；寫 compare.md 等三個檔。"
+ ],
+ "windows": "指令在 Git Bash 照打（安裝見 0-W），⌘ 換成 Ctrl；在文件頁找字是 Ctrl+F。",
+ "homework_ask": "**第③圈交件前問自己：**AI 摘要的每一句，都找到文件原句了嗎？對不到的，自己跑過了嗎？",
+ "key_points": [
+  "程式名稱後面打的字都在 sys.argv，全是文字；argparse 幫你拆開、轉型別、擋下打錯的。",
+  "add_subparsers 加 required=True，什麼子指令都不打會被擋下，印出少了什麼。",
+  "卡住時只問 AI 該去文件的哪一節找，答案自己讀，下次才找得到。",
+  "查文件先對版本：docs.python.org 預設最新版，課程是 3.13，新版才加的參數不能用。",
+  "AI 的摘要要一句一句對回原文：range 是它自己加的，對不到就自己跑一次。"
+ ],
+ "supplement": "argparse 常用的四樣、metavar（選做）、AI 摘要 18 次的實測、check 怎麼測命令列程式",
+ "reference": [
+  {
+   "text": "ledger.py 的一種正確寫法",
+   "path": "lessons/2-9/reference/ledger.py",
+   "note": "做完作業再看"
+  }
+ ]
+}

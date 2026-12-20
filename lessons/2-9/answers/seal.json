@@ -1,0 +1,50 @@
+{
+ "note": "2-9 第②圈：只問位置的問法、required 的預設、加了 required=True 會怎樣（對答，選擇題）。",
+ "normalize": "text",
+ "how": "A、B 或 C",
+ "strict_choice": true,
+ "questions": [
+  {
+   "id": "q1",
+   "title": "只准問哪一句",
+   "accept": [
+    "B"
+   ],
+   "choices": {
+    "A": "幫我改好 ledger.py",
+    "B": "這要去文件的哪一節找？",
+    "C": "required 要寫在哪一行？"
+   },
+   "hint": "第②圈的規矩：只問位置，不問答案。哪一句問的是文件的位置？",
+   "explain": "這一圈只准問「該去文件的哪一節找」：答案是你自己在文件裡找到的，下次遇到類似的事，你自己找得到。A 是要它直接改；C 已經是答案的一半。"
+  },
+  {
+   "id": "q2",
+   "title": "required 沒寫的時候",
+   "accept": [
+    "A"
+   ],
+   "choices": {
+    "A": "False：不給子指令也不會被擋",
+    "B": "True：一定要給子指令",
+    "C": "會報錯"
+   },
+   "hint": "文件 add_subparsers() 的參數說明，required 那一行最後寫 by default 什麼？",
+   "explain": "Python 3.13 文件：required - Whether or not a subcommand must be provided, by default False (added in 3.7)。沒寫就是 False，什麼子指令都不打也不會被擋，所以第①圈的 ledger.py 什麼都沒印。"
+  },
+  {
+   "id": "q3",
+   "title": "加了 required=True",
+   "accept": [
+    "A"
+   ],
+   "choices": {
+    "A": "印出 usage 和錯誤，告訴你少了 cmd",
+    "B": "還是什麼都沒印",
+    "C": "跳出一大段 Traceback"
+   },
+   "hint": "加了 required=True 以後，在帳本資料夾打 uv run lessons/2-9/ledger.py（後面什麼都不打）。",
+   "explain": "加了 required=True，什麼子指令都不打，argparse 會印出 usage 和 the following arguments are required: cmd（cmd 是 dest 取的名字），結束代碼是 2。"
+  }
+ ]
+}
