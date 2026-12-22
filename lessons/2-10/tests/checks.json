@@ -1,0 +1,208 @@
+{
+ "note": "2-10 的檢查：第一圈 uv_deps（dev：ruff、mypy）、lint.txt 對答 3 題、ledger.py 過一行驗收指令的前三道（run sandbox＋probe/lint_probe.py：用帳本 .venv 的 ruff check、ruff format --check、mypy --strict）、ask（probe/ask_probe.py：打 120 照常記、打一百帳本不能被寫壞）。第二圈 tests/test_cli.py（probe/tests_probe.py：ruff 沒有 PLW1510、排好版、沒有用 noqa 關掉、五個測試都在，拿正確版的 ledger.py 跑 pytest 全過＝check=True 會沒過）、seal.md（filled）、seal.txt 對答 3 題。第三圈 last（probe/last_probe.py：last 餐飲、last 咖啡 不當掉）、ledger.py 沒有把檢查關掉的註解（probe/off_probe.py：# noqa、# ruff: noqa、# type: ignore、# mypy: ignore-errors、# pyright: ignore）、gate.txt 對答 3 題（第 2 題：哪一行「通過檢查」其實是把檢查關掉）、ledger.py 和 tests/test_cli.py 存進存檔點（git_commits）。全部不連網：ruff、mypy、pytest 用帳本 .venv 裡裝好的。沒有新加 grader 欄位。",
+ "checks": [
+  {
+   "type": "uv_deps",
+   "id": "tools",
+   "group": "第一圈",
+   "packages": [
+    "ruff",
+    "mypy"
+   ],
+   "dev": true,
+   "desc": "帳本用 uv add --dev 裝了 ruff、mypy（pyproject.toml 的 dev 那一組，uv.lock 也記了）",
+   "ok_note": "ruff、mypy 裝進帳本了（uv add --dev）"
+  },
+  {
+   "type": "answers",
+   "id": "lint_q",
+   "group": "第一圈",
+   "file": "lessons/2-10/lint.txt",
+   "key": "answers/lint.json"
+  },
+  {
+   "type": "run",
+   "id": "lint",
+   "group": "第一圈",
+   "file": "lessons/2-10/ledger.py",
+   "desc": "ledger.py 過一行驗收指令的前三道：ruff check、ruff format --check、mypy --strict（用你帳本 .venv 裡的 ruff、mypy）",
+   "timeout": 150,
+   "sandbox": {
+    "copy": [
+     "ledger.py"
+    ],
+    "probe": {
+     "cli_lib.py": "probe/cli_lib.py",
+     "lint_probe.py": "probe/lint_probe.py"
+    },
+    "steps": [
+     {
+      "run": "lint_probe.py",
+      "cwd": "lesson"
+     }
+    ]
+   },
+   "expect_contains": [
+    "ledger.py 三道檢查：3/3 過"
+   ],
+   "hint": "看上面哪一道沒過。ruff：照它說的改（有 [*] 的打 --fix）；排版：uv run ruff format lessons/2-10；mypy：照它說的補型別提示（-> None、amount: int）。",
+   "missing_hint": "ledger.py 應該在帳本的 lessons/2-10/ 裡。還沒有的話，在課程資料夾打 uv run check.py start 2-10。"
+  },
+  {
+   "type": "run",
+   "id": "ask",
+   "group": "第一圈",
+   "file": "lessons/2-10/ledger.py",
+   "desc": "ask：打 120 照常記一筆；打「一百」帳本不能被寫壞（check 用 subprocess 真的打一次指令）",
+   "timeout": 60,
+   "sandbox": {
+    "copy": [
+     "ledger.py"
+    ],
+    "probe": {
+     "cli_lib.py": "probe/cli_lib.py",
+     "ask_probe.py": "probe/ask_probe.py"
+    },
+    "steps": [
+     {
+      "run": "ask_probe.py",
+      "cwd": "lesson"
+     }
+    ]
+   },
+   "expect_contains": [
+    "ask：2/2 對"
+   ],
+   "hint": "ask 裡 input() 拿到的是文字，先 int(amount) 再交給 add。",
+   "missing_hint": "ledger.py 應該在帳本的 lessons/2-10/ 裡。還沒有的話，在課程資料夾打 uv run check.py start 2-10。"
+  },
+  {
+   "type": "run",
+   "id": "tests_fixed",
+   "group": "第二圈",
+   "file": "lessons/2-10/tests/test_cli.py",
+   "desc": "tests/test_cli.py：PLW1510 改好了（不是用 noqa 關掉）、排好版，拿正確版的 ledger.py 跑五個測試都過",
+   "timeout": 150,
+   "sandbox": {
+    "copy": [
+     "test_cli.py"
+    ],
+    "probe": {
+     "cli_lib.py": "probe/cli_lib.py",
+     "ref_ledger.py": "reference/ledger.py",
+     "tests_probe.py": "probe/tests_probe.py"
+    },
+    "steps": [
+     {
+      "run": "tests_probe.py",
+      "cwd": "lesson"
+     }
+    ]
+   },
+   "expect_contains": [
+    "test_cli.py：5/5 對"
+   ],
+   "hint": "照第②圈：讀 PLW1510 的規則頁，在 subprocess.run(...) 裡寫明 check；寫 True 的話，test_no_command 會沒過，想想為什麼。",
+   "missing_hint": "test_cli.py 應該在帳本的 lessons/2-10/ 裡。還沒有的話，在課程資料夾打 uv run check.py start 2-10。"
+  },
+  {
+   "type": "filled",
+   "id": "seal",
+   "group": "第二圈",
+   "file": "lessons/2-10/seal.md",
+   "labels": [
+    "我問白海豹的：",
+    "牠給的規則頁：",
+    "規則頁給的兩種寫法：",
+    "我選哪一個、為什麼："
+   ],
+   "count": 1,
+   "item": "",
+   "desc": "seal.md：問了什麼、白海豹給的規則頁、規則頁給的兩種寫法、你選哪一個（自評，內容不改對錯）",
+   "hint": "照第②圈：問句只問規則頁在哪；兩種寫法照規則頁抄（英文原文就好）。",
+   "missing_hint": "seal.md 應該在帳本的 lessons/2-10/ 裡。還沒有的話，在課程資料夾打 uv run check.py start 2-10。"
+  },
+  {
+   "type": "answers",
+   "id": "seal_q",
+   "group": "第二圈",
+   "file": "lessons/2-10/seal.txt",
+   "key": "answers/seal.json"
+  },
+  {
+   "type": "run",
+   "id": "last",
+   "group": "第三圈",
+   "file": "lessons/2-10/ledger.py",
+   "desc": "last 餐飲 印出餐飲最後一筆；last 咖啡（帳本裡沒有咖啡）不會當掉",
+   "timeout": 60,
+   "sandbox": {
+    "copy": [
+     "ledger.py"
+    ],
+    "probe": {
+     "cli_lib.py": "probe/cli_lib.py",
+     "last_probe.py": "probe/last_probe.py"
+    },
+    "steps": [
+     {
+      "run": "last_probe.py",
+      "cwd": "lesson"
+     }
+    ]
+   },
+   "expect_contains": [
+    "last：2/2 對"
+   ],
+   "hint": "照需求單.md：last 從最後一筆往前找；找不到的時候不要直接拿 None 去取欄位。",
+   "missing_hint": "ledger.py 應該在帳本的 lessons/2-10/ 裡。還沒有的話，在課程資料夾打 uv run check.py start 2-10。"
+  },
+  {
+   "type": "run",
+   "id": "no_off",
+   "group": "第三圈",
+   "file": "lessons/2-10/ledger.py",
+   "desc": "ledger.py 沒有把檢查關掉的註解（# noqa、# type: ignore 這一類）",
+   "timeout": 60,
+   "sandbox": {
+    "copy": [
+     "ledger.py"
+    ],
+    "probe": {
+     "cli_lib.py": "probe/cli_lib.py",
+     "off_probe.py": "probe/off_probe.py"
+    },
+    "steps": [
+     {
+      "run": "off_probe.py",
+      "cwd": "lesson"
+     }
+    ]
+   },
+   "expect_contains": [
+    "沒有關掉檢查：對"
+   ],
+   "hint": "拿掉那段註解，再打一次一行驗收指令，照檢查說的改程式。",
+   "missing_hint": "ledger.py 應該在帳本的 lessons/2-10/ 裡。還沒有的話，在課程資料夾打 uv run check.py start 2-10。"
+  },
+  {
+   "type": "answers",
+   "id": "gate",
+   "group": "第三圈",
+   "file": "lessons/2-10/gate.txt",
+   "key": "answers/gate.json"
+  },
+  {
+   "type": "git_commits",
+   "id": "saved",
+   "group": "第三圈",
+   "min": 2,
+   "committed": [
+    "lessons/2-10/ledger.py",
+    "lessons/2-10/tests/test_cli.py"
+   ],
+   "desc": "改好的 ledger.py、tests/test_cli.py 存進存檔點",
+   "ok_note": "改好的 ledger.py、tests/test_cli.py 存進存檔點了"
+  }
+ ]
+}

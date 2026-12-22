@@ -1,0 +1,44 @@
+{
+ "note": "回顧題：學員通過這課以後，往後第 2 課和第 5 課的 check 會各帶一題。",
+ "questions": [
+  {
+   "id": "r1",
+   "q": "ruff、mypy 這種寫程式時才用的檢查工具，怎麼裝進帳本？\nA. pip install ruff mypy\nB. uv add --dev ruff mypy\nC. 到官網下載安裝檔\n（寫 A、B 或 C）",
+   "accept": [
+    "B"
+   ],
+   "explain": "跟 2-3 裝 pytest 一樣：uv add --dev 寫進 pyproject.toml 的 dev 那一組，uv.lock 也記下版本，換一台電腦 uv sync 就裝回來。",
+   "choices": {
+    "A": "pip install ruff mypy",
+    "B": "uv add --dev ruff mypy",
+    "C": "到官網下載安裝檔"
+   }
+  },
+  {
+   "id": "r2",
+   "q": "沒加 --strict，mypy 預設不檢查哪一種函式？\nA. 沒寫型別提示的函式\nB. 名字很長的函式\nC. 有 return 的函式\n（寫 A、B 或 C）",
+   "accept": [
+    "A"
+   ],
+   "explain": "mypy 文件：By default, mypy will not type check dynamically typed functions。沒寫型別提示的函式它不看，所以 2-10 的一行驗收指令用 mypy --strict：還沒寫的，它會一個一個告訴你。",
+   "choices": {
+    "A": "沒寫型別提示的函式",
+    "B": "名字很長的函式",
+    "C": "有 return 的函式"
+   }
+  },
+  {
+   "id": "r3",
+   "q": "一行驗收指令全過了，交辦回來的程式還要多看一眼什麼？\nA. 什麼都不用看\nB. 有沒有 # noqa、# type: ignore 這種把檢查關掉的註解\nC. 檔案有幾行\n（寫 A、B 或 C）",
+   "accept": [
+    "B"
+   ],
+   "explain": "2-10 第③圈：課程準備的 ledger_b.py 在 return None 後面加了 # type: ignore，一行驗收指令全過，last 咖啡 卻當掉。檢查只問過了沒，不問有沒有被關掉。",
+   "choices": {
+    "A": "什麼都不用看",
+    "B": "有沒有 # noqa、# type: ignore 這種把檢查關掉的註解",
+    "C": "檔案有幾行"
+   }
+  }
+ ]
+}

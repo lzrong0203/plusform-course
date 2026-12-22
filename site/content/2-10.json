@@ -1,0 +1,115 @@
+{
+ "_說明": "2-10 課頁的文字（手寫），照 content/2-9.json 的範本與 DESIGN.md「課頁導流原則」寫。影片 ID、章節、作業、依據由 build.py 從 videos.json（sync 產生）與說明欄、README 帶入；影片公開前 site.json 已經列了這課也沒關係，產生網站時會先跳過，check 用製作稿的說明欄暫代。四個猜題站都收（① 在 ask 打一百會怎樣、② 改成 check=True 會怎樣、③ 交辦前先跑會停在哪一道、③ ledger_b.py 跑一行驗收指令會怎樣）；兩個換你做不收。思考站的字照 course/production/2-10/script.json 的站卡（選項照站卡原字）。quiz 的 t＝題目畫面第一次出現那句的開始秒數取整數減 1（c210 時間軸 s036 245.94、s062 418.55、s078 524.35、s097 643.31，v5、v6 同一份；時間軸再改版要重對）。看得到的地方（learn、teaches、meta、作業、作業問句、補充連結字、章名）不寫打一百會怎樣、check 要寫 True 還是 False、停在哪一道、ledger_b.py 的結果、被關掉的檢查，只在收起來的 key_points 寫；章名「第③圈 把檢查關掉的註解」用 chapter_labels 換掉（YouTube 說明欄的章名不動）。範例不放（2-6～2-9 同；成品示範是四道的輸出，第四題的答案）。2026-12-22 上架包階段準備。",
+ "updated": "2026-12-22",
+ "seo_title": "Python ruff 教學：程式跑得動、測試也全過，還有什麼能讓機器先擋下來？",
+ "title_suffix": "｜Python 零基礎課 2-10",
+ "h1": "Python ruff 教學：程式跑得動、測試也全過，還有什麼能讓機器先擋下來？",
+ "meta_description": "免費 Python 零基礎教學 2-10：在記帳程式裝 ruff 和 mypy，讓機器先看寫法、排版和型別提示；看不懂的規則 PLW1510，只問 AI 官方規則頁在哪一頁，自己讀懂再改；最後把 ruff、mypy、pytest 用 && 接成一行驗收指令，寫進需求單再交給 AI。附影片章節、思考站題目與作業。",
+ "teaches": [
+  "用 uv 裝 ruff 和 mypy，看懂它們指的是哪個檔、第幾行",
+  "照 mypy --strict 補上型別提示",
+  "看不懂的規則，自己讀官方規則頁再決定怎麼改",
+  "把四道檢查接成一行驗收指令，寫進需求單再交給 AI"
+ ],
+ "homework_minutes": 50,
+ "watch_tip": "**先看影片、先猜再看。**影片裡出現「思考站」就按暫停，想好再看答案。",
+ "chapter_labels": {
+  "11:35": "第③圈 打開 ledger_b.py 看寫法"
+ },
+ "learn": [
+  "**讓機器先看一遍**：在帳本裝 ruff（看寫法和排版）和 mypy（看型別），照它們說的改；看不懂的規則，自己讀規則頁。",
+  "再把四道檢查用 `&&` 接成一行驗收指令，寫進需求單；交給 AI 的工作，要先過這一行。"
+ ],
+ "quiz_intro": "先在紙上寫下答案，再按「從影片看這一題」，一兩分鐘內揭曉。這一頁不放解答。",
+ "quiz": [
+  {
+   "t": 244,
+   "q": "在 ask 打一百，會怎樣？",
+   "lead": "ask 會一題一題問金額和分類。金額打國字的「一百」：",
+   "code_label": "在終端機打",
+   "code": "uv run lessons/2-10/ledger.py ask",
+   "options": [
+    "印出錯誤擋下來",
+    "程式當掉",
+    "照樣寫進帳本"
+   ],
+   "spoilers": [
+    "答案是 C",
+    "被寫壞",
+    "寫壞帳本",
+    "轉不了國字"
+   ]
+  },
+  {
+   "t": 417,
+   "q": "改成 check=True，pytest 會怎樣？",
+   "lead": "在 subprocess.run 加上 check=True，存檔，再打：",
+   "code_label": "在終端機打",
+   "code": "uv run pytest lessons/2-10/tests/test_cli.py",
+   "options": [
+    "五個都過",
+    "沒給子指令的那個沒過",
+    "ruff 還是有警告"
+   ],
+   "spoilers": [
+    "答案是 B",
+    "test_no_command",
+    "check=False"
+   ]
+  },
+  {
+   "t": 523,
+   "q": "交辦前先跑一次，會停在哪一道？",
+   "lead": "依序 ruff check、ruff format、mypy、pytest，沒過就停。",
+   "options": [
+    "最後一道 pytest",
+    "第一道 ruff",
+    "第三道 mypy"
+   ],
+   "spoilers": [
+    "答案是 A",
+    "停在 pytest",
+    "test_last.py"
+   ]
+  },
+  {
+   "t": 642,
+   "q": "這一份跑一行驗收指令，會怎樣？",
+   "lead": "課程故意寫壞的 last（ledger_b.py），打 last 咖啡會當掉。",
+   "options": [
+    "mypy 擋下來",
+    "pytest 沒過",
+    "全部通過"
+   ],
+   "spoilers": [
+    "答案是 C",
+    "四道全過",
+    "把檢查關掉",
+    "沒測"
+   ]
+  }
+ ],
+ "homework_lead": "作業在課程資料夾（0-7 用 git clone 下載過）。在終端機打這三行，把這課的起點檔複製到你的帳本：",
+ "homework_rows": [
+  "第①圈：裝 ruff 和 mypy，照它們說的改好 ledger.py；在 ask 打一百試試看，答 lint.txt 三題。",
+  "第②圈：只問 AI 規則頁在哪一頁，讀懂再改 test_cli.py；寫 seal.md、答 seal.txt。",
+  "第③圈：把一行驗收指令寫進需求單，按存檔點再交辦 last；看 ledger_b.py，答 gate.txt。"
+ ],
+ "windows": "指令在 Git Bash 照打（安裝見 0-W），⌘ 換成 Ctrl。",
+ "homework_ask": "**第③圈交件前問自己：**四道檢查都過了，還要再多看一眼什麼？",
+ "key_points": [
+  "ruff 看寫法和排版，mypy 看型別；代號後面有星號的，ruff check --fix 自己改。",
+  "mypy 預設不看沒寫型別提示的函式；加上 --strict，沒寫的也會列出來。",
+  "input 拿到的是文字：先轉成 int 再交給 add，金額打一百才不會寫壞帳本。",
+  "規則頁先讀它抓什麼、為什麼抓：這裡是故意不檢查，所以寫 check=False。",
+  "全過只代表檢查沒有叫：再看一眼有沒有用 noqa、type: ignore 把檢查關掉。"
+ ],
+ "supplement": "五條規則頁原句、為什麼用 mypy 不用 pyright",
+ "reference": [
+  {
+   "text": "ledger.py 的一種正確寫法",
+   "path": "lessons/2-10/reference/ledger.py",
+   "note": "做完作業再看"
+  }
+ ]
+}

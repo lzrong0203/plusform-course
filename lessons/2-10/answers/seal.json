@@ -1,0 +1,50 @@
+{
+ "note": "2-10 第②圈：只問規則頁在哪、沒寫 check 會怎樣、為什麼寫 check=False（對答，選擇題）。",
+ "normalize": "text",
+ "how": "A、B 或 C",
+ "strict_choice": true,
+ "questions": [
+  {
+   "id": "q1",
+   "title": "只准問哪一句",
+   "accept": [
+    "A"
+   ],
+   "choices": {
+    "A": "PLW1510 的官方規則頁在哪裡？",
+    "B": "幫我把 test_cli.py 改好",
+    "C": "check 要寫 True 還是 False？"
+   },
+   "hint": "第②圈的規矩：只問規則頁在哪，答案自己在規則頁讀。",
+   "explain": "這一圈只准問白海豹「這條規則的官方說明在哪一頁」：規則頁寫了它為什麼抓、有哪幾種改法，自己讀懂再選。B 是要它直接改；C 已經是在問答案。"
+  },
+  {
+   "id": "q2",
+   "title": "沒寫 check 的時候",
+   "accept": [
+    "A"
+   ],
+   "choices": {
+    "A": "程式出錯（結束代碼不是 0）也不會丟出錯誤，可能沒人發現",
+    "B": "一定會丟出錯誤",
+    "C": "subprocess.run 跑不起來"
+   },
+   "hint": "打開 PLW1510 的規則頁，看 Why is this bad? 那一段。",
+   "explain": "規則頁原句：By default, subprocess.run does not check the return code of the process it runs. This can lead to silent failures。沒寫 check，跑的程式出錯了，subprocess.run 也照樣往下走。"
+  },
+  {
+   "id": "q3",
+   "title": "test_no_command 為什麼不能用 True",
+   "accept": [
+    "B"
+   ],
+   "choices": {
+    "A": "ruff 規定一定要寫 False",
+    "B": "這個測試就是要看程式被擋下來（結束代碼不是 0），check=True 會先丟出錯誤",
+    "C": "True 跑比較慢"
+   },
+   "hint": "把 test_cli.py 改成 check=True，跑 uv run pytest lessons/2-10/tests/test_cli.py，看哪一個沒過、錯誤是什麼。",
+   "explain": "規則頁給兩種寫法：check=True（結束代碼不是 0 就丟出錯誤）或 check=False（寫明不檢查，是故意的）。test_no_command 要測「什麼子指令都不打會被擋下來」，ledger.py 本來就會用結束代碼 2 結束；寫 True，subprocess.run 先丟出 CalledProcessError，測試就沒過。這裡要的是 False：寫出來，看的人就知道是故意的。"
+  }
+ ]
+}

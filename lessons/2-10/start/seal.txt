@@ -1,0 +1,23 @@
+# 2-10 第②圈：看不懂的規則，去讀規則頁
+# 在「答：」後面寫 A、B 或 C，存檔。
+
+第 1 題：
+# 看不懂 ruff 的 PLW1510，第②圈只准問白海豹哪一種問題？
+#   A. PLW1510 的官方規則頁在哪裡？
+#   B. 幫我把 test_cli.py 改好
+#   C. check 要寫 True 還是 False？
+答：
+
+第 2 題：
+# 規則頁說，subprocess.run 沒寫 check 的時候會怎樣？
+#   A. 程式出錯（結束代碼不是 0）也不會丟出錯誤，可能沒人發現
+#   B. 一定會丟出錯誤
+#   C. subprocess.run 跑不起來
+答：
+
+第 3 題：
+# test_cli.py 的 subprocess.run 為什麼要寫 check=False，不寫 check=True？
+#   A. ruff 規定一定要寫 False
+#   B. 這個測試就是要看程式被擋下來（結束代碼不是 0），check=True 會先丟出錯誤
+#   C. True 跑比較慢
+答：

@@ -1,0 +1,50 @@
+{
+ "note": "2-10 第①圈：--fix 修哪幾條、沒加 --strict 的 mypy、str 不能給 int 怎麼改（對答，選擇題）。",
+ "normalize": "text",
+ "how": "A、B 或 C",
+ "strict_choice": true,
+ "questions": [
+  {
+   "id": "q1",
+   "title": "--fix 修掉哪幾條",
+   "accept": [
+    "B"
+   ],
+   "choices": {
+    "A": "五條全部",
+    "B": "後面有 [*] 的那兩條（import 的順序、沒用到的 import）",
+    "C": "一條都不修，只會列出來"
+   },
+   "hint": "在帳本打 uv run ruff check lessons/2-10，看每一條最後面有沒有 [*]；再打 uv run ruff check --fix lessons/2-10。",
+   "explain": "ruff check 每一條後面有 [*] 的，--fix 會自己改（ruff 文件：Ruff only applies safe fixes by default）。起點的 5 條裡，I001（import 的順序）、F401（import os 沒用到）有 [*]，--fix 印出 Found 5 errors (2 fixed, 3 remaining)。剩下 E722、F841、PLW1510 要自己看懂再改。"
+  },
+  {
+   "id": "q2",
+   "title": "沒加 --strict 的 mypy",
+   "accept": [
+    "A"
+   ],
+   "choices": {
+    "A": "Success：沒寫型別提示的函式，它預設不檢查",
+    "B": "15 個錯誤",
+    "C": "跑不起來"
+   },
+   "hint": "在帳本打 uv run mypy lessons/2-10（不加 --strict），看最後一行。",
+   "explain": "mypy 文件：By default, mypy will not type check dynamically typed functions。起點的函式都沒寫型別提示，所以沒加 --strict 是 Success: no issues found。加了 --strict，它會一個一個告訴你哪個函式還沒寫（Function is missing a type annotation），一共 15 個。"
+  },
+  {
+   "id": "q3",
+   "title": "mypy 說 str 不能給 int",
+   "accept": [
+    "B"
+   ],
+   "choices": {
+    "A": "把 add 的 amount: int 改成 amount: str",
+    "B": "在 ask 裡先 int(amount) 再交給 add",
+    "C": "在那一行後面加 # type: ignore"
+   },
+   "hint": "input() 拿到的一律是文字（str）。add 要的是 int。誰該轉？",
+   "explain": "input() 拿到的是文字，add 要的是整數。在 ask 裡寫 add(int(amount), category)：打 120 照常記，打一百會在 int() 那裡當掉，帳本不會多一行「一百」。A 讓 add 收文字，report 加總時還是會當；C 只是叫 mypy 不要講，問題還在。"
+  }
+ ]
+}

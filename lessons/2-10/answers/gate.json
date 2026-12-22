@@ -1,0 +1,50 @@
+{
+ "note": "2-10 第③圈：&& 前面沒過、哪一行是把檢查關掉、全過之後再看什麼（對答，選擇題）。",
+ "normalize": "text",
+ "how": "A、B 或 C",
+ "strict_choice": true,
+ "questions": [
+  {
+   "id": "q1",
+   "title": "&& 前面沒過",
+   "accept": [
+    "A"
+   ],
+   "choices": {
+    "A": "停在 ruff，後面三道都不跑",
+    "B": "四道都跑完，最後再一起報",
+    "C": "跳過 ruff，從下一道接著跑"
+   },
+   "hint": "&& 的意思是：前面那一道過了，才跑後面那一道。",
+   "explain": "一行驗收指令用 && 接起來：前一道的結束代碼是 0（過了）才跑下一道。ruff 有警告就停在 ruff，印出來的是 ruff 的警告；改好再打一次，才會往下跑排版、mypy、pytest。"
+  },
+  {
+   "id": "q2",
+   "title": "哪一份其實是把檢查關掉",
+   "accept": [
+    "C"
+   ],
+   "choices": {
+    "A": "def last(category: str) -> dict[str, str] | None:",
+    "B": "if row is None:（底下印一句「還沒有咖啡的帳」）",
+    "C": "return None  # type: ignore[return-value]"
+   },
+   "hint": "哪一行的註解是在叫 mypy 不要講話？",
+   "explain": "# type: ignore 是 mypy 文件寫明的正式用法：to silence the type checker on a particular line。ledger_b.py 第 53 行寫了它，一行驗收指令全過，可是 last 咖啡 一打就 TypeError。A 寫明可能回傳 None，B 真的處理了 None，這兩個是把問題修好。"
+  },
+  {
+   "id": "q3",
+   "title": "全過之後再看什麼",
+   "accept": [
+    "B"
+   ],
+   "choices": {
+    "A": "全過就好，不用再看",
+    "B": "有沒有加 # noqa、# type: ignore 這種把檢查關掉的註解",
+    "C": "程式有幾行"
+   },
+   "hint": "一行驗收指令只問檢查過了沒，不問檢查有沒有被關掉。",
+   "explain": "# noqa（ruff）和 # type: ignore（mypy）都是正式用法，誰都可以加；加了，那一行就不檢查了。所以全過以後，在改過的程式裡找一下這兩種註解；需求單的限制也寫上「不准用 # noqa、# type: ignore」。"
+  }
+ ]
+}

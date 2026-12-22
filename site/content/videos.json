@@ -1,6 +1,6 @@
 {
  "_說明": "由 site/build.py sync 從製作專案產生（只收已公開的課），手改會被蓋掉。",
- "synced_at": "2026-12-20T13:31+08:00",
+ "synced_at": "2026-12-22T15:17+08:00",
  "lessons": {
   "0-0": {
    "youtube_id": "WXXZDcxTIgI",
@@ -2583,6 +2583,103 @@
     "before": "在課程資料夾打 git pull，再打 uv run check.py start 2-1，把作業複製到帳本的 lessons/2-1。已經會 Python 基礎、想從第 2 級開始：先看 0-5 到 0-7 裝好工具、建好帳本（約 30 分鐘），再回來這一課；完全沒寫過程式就從 0-1 課程導覽開始。",
     "windows": "指令在 Git Bash 照打（安裝見 0-W），⌘ 換成 Ctrl；打開 Chat 是 Ctrl+Alt+I（Mac 是 ⌃⌘I）。",
     "sources": "GitHub Docs（Creating an account on GitHub、Configuring two-factor authentication、Setting your commit email address、Email addresses reference、Plans for GitHub Copilot）、VS Code 官方文件（Set up GitHub Copilot、Manage approvals and permissions、Review and revert agent changes、Trust and safety、Choose an agent harness），2026-11-19 擷取、12-04 再核對；git config 在練習用的資料夾實際跑過。影片裡操作 agent 的畫面（Chat 選單、第③圈交辦到按 Keep）是 VS Code 1.149（2026-12-05 錄）：Chat 下面 Agent、Copilot、Interactive、Manual permissions 都維持預設，同意鍵叫 Allow Once；登入 Copilot 的示範和其他 VS Code 畫面是 1.146（2026-11-19 錄）。之後的版本名字可能不一樣，一樣維持預設。"
+   }
+  },
+  "2-10": {
+   "youtube_id": "xcLWhhhgNDg",
+   "published_at": "2026-12-22T15:17:00+08:00",
+   "duration_s": 810.8,
+   "yt_title": "Python ruff 教學：程式跑得動、測試也全過，還有什麼能讓機器先擋下來？｜AI 時代的 Python 零基礎課 2-10",
+   "desc": {
+    "intro": "Python ruff 教學：程式跑得動、測試也全過，還有什麼能讓機器先擋下來？這一課在帳本裝兩個檢查工具：ruff 看寫法和排版，mypy 看型別。第①圈照它們說的改：ruff 抓到五條，--fix 自己修兩條，剩下的看懂再改；mypy 預設不看沒寫型別提示的函式，加上 --strict，補好型別提示，它指出 ask 把文字交給要整數的 add。在 ask 打「一百」會怎樣？第②圈 ruff 說測試檔有 PLW1510，熊看不懂；這一圈只准問 AI「這條規則的官方說明在哪一頁」，自己讀規則頁，再決定 check 要寫 True 還是 False。第③圈把四道檢查用 && 接成一行驗收指令，寫進需求單的「怎樣算做完」，交給 AI 加上 last；全過之後，再看課程準備的另一份 last，一行驗收指令會怎樣？",
+    "chapters": [
+     [
+      0,
+      "0:00",
+      "這一課要解決的問題：一行驗收指令"
+     ],
+     [
+      48,
+      "0:48",
+      "前情提要：帳本多了 ask"
+     ],
+     [
+      88,
+      "1:28",
+      "第①圈 裝 ruff 和 mypy"
+     ],
+     [
+      133,
+      "2:13",
+      "第①圈 ruff check 和 --fix"
+     ],
+     [
+      189,
+      "3:09",
+      "第①圈 mypy --strict 和型別提示"
+     ],
+     [
+      239,
+      "3:59",
+      "第①圈 在 ask 打一百"
+     ],
+     [
+      326,
+      "5:26",
+      "第②圈 只問規則頁在哪裡"
+     ],
+     [
+      383,
+      "6:23",
+      "第②圈 PLW1510 的規則頁"
+     ],
+     [
+      407,
+      "6:47",
+      "第②圈 check=True 還是 False"
+     ],
+     [
+      481,
+      "8:01",
+      "第③圈 一行驗收指令"
+     ],
+     [
+      547,
+      "9:07",
+      "第③圈 交辦 last"
+     ],
+     [
+      617,
+      "10:17",
+      "第③圈 課程準備的 ledger_b.py"
+     ],
+     [
+      695,
+      "11:35",
+      "第③圈 把檢查關掉的註解"
+     ],
+     [
+      732,
+      "12:12",
+      "作業"
+     ],
+     [
+      770,
+      "12:50",
+      "技能樹與下一課"
+     ]
+    ],
+    "homework_heading": "作業（大約 50 分鐘；完整步驟在課程資料夾的 lessons/2-10/README.md）",
+    "homework": [
+     "一、第①圈：在帳本打 uv add --dev ruff mypy；uv run ruff check lessons/2-10 修到只剩測試檔的 PLW1510，那一條先留著、第②圈再處理（--fix 先修有星號的）、uv run ruff format lessons/2-10 排版、uv run mypy --strict lessons/2-10 補型別提示到 Success；ask 打國字的一百要被擋下來；lint.txt 三題。",
+     "二、第②圈：ruff 說 tests/test_cli.py 有 PLW1510。只問 AI 這條規則的官方說明在哪一頁（README 有那段話可以照打），自己讀規則頁，決定 check 寫 True 還是 False；寫 seal.md、seal.txt 三題。",
+     "三、第③圈：把四道檢查用 && 接成一行，寫進需求單.md 的「怎樣算做完」，按存檔點再交辦 last；全過之後，換上課程準備的 ledger_b.py（範例示意，不是 AI 交的），跑同一行會怎樣、為什麼；需求單的限制加一條「不准用 # noqa、# type: ignore 把檢查關掉」；gate.txt 三題，按存檔點。",
+     "做完回到課程資料夾打 uv run check.py 2-10。"
+    ],
+    "stations": "影片裡有六個思考站：出現「思考站」或「換你做」的時候可以按暫停，想好、做完再回來看答案。",
+    "before": "在課程資料夾打 git pull，再打 uv run check.py start 2-10，把作業複製到帳本的 lessons/2-10。第一次看這門課：課程資料夾和帳本在 0-5 到 0-7 建好（從 0-1 課程導覽開始看最完整）。",
+    "windows": "指令在 Git Bash 照打（安裝見 0-W），⌘ 換成 Ctrl；一行驗收指令的 && 在 Git Bash 一模一樣（舊的 Windows PowerShell 5 不認得）。",
+    "sources": "ruff 官方文件（Linter 的 Error suppression 與 Exit codes、Formatter、規則頁 subprocess-run-without-check (PLW1510)）、mypy 2.5.0 官方文件（Getting started、Common issues 的 # type: ignore），2026-12-20 擷取。ruff 0.17.8、mypy 2.5.0、pytest 與 check 2-10 在練習用的資料夾實際跑過（uv 0.13.8、Python 3.13.18）。型別檢查選 mypy：uv add --dev 就能裝、不用另外裝 Node.js（pyright 也是常見的選擇，比較寫在 lessons/2-10/補充.md）。"
    }
   },
   "2-2": {

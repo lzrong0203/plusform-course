@@ -1,0 +1,11 @@
+{
+ "id": "2-10",
+ "title": "讓機器先把關：ruff、型別提示、一行驗收指令",
+ "minutes": 50,
+ "fast_minutes": 10,
+ "validate_packages": [
+  "ruff",
+  "mypy"
+ ],
+ "after_start": "接下來照 README 一步一步做（影片裡熊也是這個順序）：\n  1. 第一圈：在帳本打 uv add --dev ruff mypy；ruff check 修警告、ruff format 排版、mypy --strict 補型別提示，ask 打一百帳本不能被寫壞；lint.txt 3 題\n  2. 第二圈：ruff 說 tests/test_cli.py 有 PLW1510，看不懂。只准問白海豹「規則頁在哪裡」，自己讀懂再改；寫 seal.md、seal.txt 3 題\n  3. 第三圈：需求單最後一欄改成一行驗收指令，交辦 last；全過以後，看課程準備的 ledger_b.py 怎麼「全過」；gate.txt 3 題，按存檔點\n做完回到課程資料夾打：uv run check.py 2-10"
+}

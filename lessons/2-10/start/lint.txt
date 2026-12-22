@@ -1,0 +1,23 @@
+# 2-10 第①圈：ruff、mypy 說了什麼
+# 在「答：」後面寫 A、B 或 C，存檔。
+
+第 1 題：
+# uv run ruff check --fix lessons/2-10 會修掉起點的哪幾條？
+#   A. 五條全部
+#   B. 後面有 [*] 的那兩條（import 的順序、沒用到的 import）
+#   C. 一條都不修，只會列出來
+答：
+
+第 2 題：
+# 起點的 ledger.py 一個型別提示都沒寫，打 uv run mypy lessons/2-10（不加 --strict）會怎樣？
+#   A. Success：沒寫型別提示的函式，它預設不檢查
+#   B. 15 個錯誤
+#   C. 跑不起來
+答：
+
+第 3 題：
+# mypy --strict 說：Argument 1 to "add" has incompatible type "str"; expected "int"（在 ask 那一行）。怎麼改才對？
+#   A. 把 add 的 amount: int 改成 amount: str
+#   B. 在 ask 裡先 int(amount) 再交給 add
+#   C. 在那一行後面加 # type: ignore
+答：

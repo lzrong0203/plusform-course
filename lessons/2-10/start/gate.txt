@@ -1,0 +1,23 @@
+# 2-10 第③圈：一行驗收指令全過才算做完
+# 在「答：」後面寫 A、B 或 C，存檔。
+
+第 1 題：
+# 一行驗收指令 uv run ruff check lessons/2-10 && uv run ruff format --check lessons/2-10 && …，第一道 ruff 沒過，會怎樣？
+#   A. 停在 ruff，後面三道都不跑
+#   B. 四道都跑完，最後再一起報
+#   C. 跳過 ruff，從下一道接著跑
+答：
+
+第 2 題：
+# 下面哪一行，「通過檢查」其實是把檢查關掉？
+#   A. def last(category: str) -> dict[str, str] | None:
+#   B. if row is None:（底下印一句「還沒有咖啡的帳」）
+#   C. return None  # type: ignore[return-value]
+答：
+
+第 3 題：
+# 交辦回來，一行驗收指令全過。還要多看一眼什麼？
+#   A. 全過就好，不用再看
+#   B. 有沒有加 # noqa、# type: ignore 這種把檢查關掉的註解
+#   C. 程式有幾行
+答：
