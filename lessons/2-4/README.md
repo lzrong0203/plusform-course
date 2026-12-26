@@ -110,7 +110,7 @@ def test_totals():
 - **csv 會幫你加雙引號：** 一格裡有逗號、雙引號或換行，csv 模組存的時候會用雙引號包起來，讀的時候再拿掉。自己用逗號接字串、用 split(",") 切，就會像 1-23 一樣壞掉。
 - **讀回來的都是文字：** DictReader 給你的每一格都是字串，`"120"` 要 `int(...)` 才能加。
 - **ensure_ascii：** 預設是 True，中文會存成 `\u9910` 這種代碼（讀回來還是對的，只是人看不懂）。設定檔要給人看，就寫 `ensure_ascii=False`，open 也要寫 `encoding="utf-8"`。
-- **BOM：** 檔案最前面三個看不見的位元組，用來表示「這是 UTF-8」。用 `encoding="utf-8-sig"` 打開：有 BOM 就讀掉，沒有也照常讀。
+- **BOM：** 檔案最前面三個看不見的位元組，用來表示「這是 UTF-8」。用 `encoding="utf-8-sig"` 打開：有 BOM 就讀掉，沒有也照常讀。你用 `save_csv.py` 存的 `ledger.csv` 沒有 BOM，點兩下用 Excel 開，中文可能是亂碼，不是你寫錯；用 VS Code 開就正常。
 - **千分位與負號：** `"1,250".replace(",", "")` 是 `"1250"`。不要用 `re.sub(r"\D", "", …)` 拿掉「不是數字的字」：負號也不是數字，退款會變成支出。
 - **對不到的日期：** `re.fullmatch` 對不到交回 None，`roc_date` 會丟出 `ValueError: 看不懂的日期`。看到它，先看那一列的日期長什麼樣子。
 - **為什麼不用 pandas：** pandas 很好用，但它是一個很大的套件：uv add pandas 會連 numpy、python-dateutil、tzdata 一起裝，.venv 多了大約 70 MB（2026-11 沙盒實測），我們也還沒學。這一課的檔案只有幾十行，Python 內建的 csv 就做得到。

@@ -77,7 +77,7 @@ def test_429():
 
 2. 到原始碼控制面板按存檔點，說明寫「交辦前」。
 
-3. 在 Copilot Chat 輸入框下面點 Agent 那個按鈕，在跳出來的選單裡再點一次 Agent，其他選單維持預設（影片是 2026-12 的 VS Code 1.149：再下面一排寫著 Copilot，旁邊只有圖示的按鈕是模式和權限，預設 Interactive、Manual permissions），貼上這四欄（沒開 GitHub 帳號：用聊天版 AI 寫好再貼上，或在帳本資料夾打 `cp lessons/2-6/ai_rate_cache.py lessons/2-6/rate_cache.py`，Windows 在 Git Bash 照打同一行）：
+3. （看不到 Chat：2-C1 把 AI 功能關掉了，設定搜尋 `disable ai`，把那一格的勾拿掉就回來。）在 Copilot Chat 輸入框下面點 Agent 那個按鈕，在跳出來的選單裡再點一次 Agent，其他選單維持預設（影片是 2026-12 的 VS Code 1.149：再下面一排寫著 Copilot，旁邊只有圖示的按鈕是模式和權限，預設 Interactive、Manual permissions），貼上這四欄（沒開 GitHub 帳號：用聊天版 AI 寫好再貼上，或在帳本資料夾打 `cp lessons/2-6/ai_rate_cache.py lessons/2-6/rate_cache.py`，Windows 在 Git Bash 照打同一行）：
 
 ```
 目標：寫 lessons/2-6/rate_cache.py 的 cached_rate(client, base, now, cache_file)，交回 (匯率, 提示)。
