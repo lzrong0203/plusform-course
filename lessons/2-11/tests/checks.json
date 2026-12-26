@@ -1,0 +1,166 @@
+{
+ "note": "2-11 的檢查：第一圈 test_biggest.py（pytest_chaff：正確版全過、抓得到比文字和別的月份）、biggest.py（run sandbox＋probe/biggest_probe.py，六筆小帳，含同額留先記的）、plain.txt 對答 3 題。第二圈 test_biggest.py 的同額測試（pytest_chaff m2）、explain.md（filled）、pick.txt 對答 3 題（問理由站不站得住腳，不問哪一版比較好）。第三圈 bench.py（run＋probe/bench_probe.py：用 timeit、兩份都量到、跑得完，不看快慢）、numbers.txt 對答 3 題、取捨卡.md（filled 自評：選哪一份、三個理由、什麼情況下會改選）、存檔點（git_commits）。全部不連網、沒有新加 grader 欄位。",
+ "checks": [
+  {
+   "type": "pytest_chaff",
+   "id": "two_digits",
+   "group": "第一圈",
+   "file": "lessons/2-11/tests/test_biggest.py",
+   "module": "biggest",
+   "reference": "reference/biggest.py",
+   "mutants": "mutants/two_digits.json",
+   "teacher_file": "answers/test_biggest.py",
+   "extra_files": {
+    "conftest.py": "start/conftest.py"
+   },
+   "mutant_desc": "你的測試抓到第 {i} 個壞版本",
+   "missing_hint": "tests/test_biggest.py 應該在帳本的 lessons/2-11/ 裡。還沒有的話，在課程資料夾打 uv run check.py start 2-11。",
+   "wheat_desc": "test_biggest.py 在正確版上全部通過（第一行 import 要是 from biggest import biggest）"
+  },
+  {
+   "type": "run",
+   "id": "biggest",
+   "group": "第一圈",
+   "file": "lessons/2-11/biggest.py",
+   "desc": "biggest.py：六筆小帳都對（每個分類最大的一筆、別的月份不算、同額留先記的）",
+   "timeout": 60,
+   "sandbox": {
+    "copy": [
+     "biggest.py"
+    ],
+    "probe": {
+     "biggest_probe.py": "probe/biggest_probe.py"
+    },
+    "steps": [
+     {
+      "run": "biggest_probe.py",
+      "cwd": "lesson"
+     }
+    ]
+   },
+   "expect_contains": [
+    "biggest：6/6 筆對"
+   ],
+   "hint": "看上面哪一筆沒對。85 和 180 選錯：兩邊都先 int(...) 再比。兩筆 500 選錯：用 > 才會留先記的，用 >= 會換成後記的。",
+   "missing_hint": "biggest.py 應該在帳本的 lessons/2-11/ 裡。還沒有的話，在課程資料夾打 uv run check.py start 2-11。"
+  },
+  {
+   "type": "answers",
+   "id": "plain_q",
+   "group": "第一圈",
+   "file": "lessons/2-11/plain.txt",
+   "key": "answers/plain.json"
+  },
+  {
+   "type": "pytest_chaff",
+   "id": "same_amount",
+   "group": "第二圈",
+   "file": "lessons/2-11/tests/test_biggest.py",
+   "module": "biggest",
+   "reference": "reference/biggest.py",
+   "mutants": "mutants/same_amount.json",
+   "teacher_file": "answers/test_biggest.py",
+   "extra_files": {
+    "conftest.py": "start/conftest.py"
+   },
+   "mutant_desc": "你的測試抓到「同額留後記的」那一版",
+   "missing_hint": "tests/test_biggest.py 應該在帳本的 lessons/2-11/ 裡。還沒有的話，在課程資料夾打 uv run check.py start 2-11。",
+   "wheat": false
+  },
+  {
+   "type": "filled",
+   "id": "explain",
+   "group": "第二圈",
+   "file": "lessons/2-11/explain.md",
+   "labels": [
+    "挑出這個月的那一段：",
+    "sorted 那一段：",
+    "大括號那一段：",
+    "同一個分類有好幾筆，最後留下哪一筆、為什麼：",
+    "AI 說我哪裡講錯（沒有就寫沒有）："
+   ],
+   "count": 1,
+   "item": "",
+   "desc": "explain.md：一行版的三段，用自己的話講一遍（自評，內容不改對錯）",
+   "hint": "照第②圈：先自己講，再請 AI 只指出哪裡講錯。",
+   "missing_hint": "explain.md 應該在帳本的 lessons/2-11/ 裡。還沒有的話，在課程資料夾打 uv run check.py start 2-11。"
+  },
+  {
+   "type": "answers",
+   "id": "pick_q",
+   "group": "第二圈",
+   "file": "lessons/2-11/pick.txt",
+   "key": "answers/pick.json"
+  },
+  {
+   "type": "run",
+   "id": "bench",
+   "group": "第三圈",
+   "file": "lessons/2-11/bench.py",
+   "desc": "bench.py：用 timeit 量兩份 settle，跑得完、印得出時間（不看快慢，每台電腦不一樣）",
+   "timeout": 120,
+   "sandbox": {
+    "copy": [
+     "bench.py"
+    ],
+    "probe": {
+     "split.py": "start/split.py",
+     "settle_max.py": "start/settle_max.py",
+     "settle_order.py": "start/settle_order.py",
+     "bench_probe.py": "probe/bench_probe.py"
+    },
+    "steps": [
+     {
+      "run": "bench_probe.py",
+      "cwd": "lesson"
+     }
+    ]
+   },
+   "expect_contains": [
+    "bench.py 量得到兩份：對"
+   ],
+   "hint": "看上面寫的原因。跑太久：把 number 或人數調小。",
+   "missing_hint": "bench.py 是第③圈交給 AI 寫的。沒開 GitHub 帳號的話，在帳本資料夾打：cp lessons/2-11/ai_bench.py lessons/2-11/bench.py，再照影片往下做"
+  },
+  {
+   "type": "answers",
+   "id": "numbers_q",
+   "group": "第三圈",
+   "file": "lessons/2-11/numbers.txt",
+   "key": "answers/numbers.json"
+  },
+  {
+   "type": "filled",
+   "id": "card",
+   "group": "第三圈",
+   "file": "lessons/2-11/取捨卡.md",
+   "labels": [
+    "我在選什麼（哪兩份）：",
+    "我選哪一份：",
+    "理由一：",
+    "理由二：",
+    "理由三：",
+    "什麼情況下會改選："
+   ],
+   "count": 1,
+   "item": "",
+   "desc": "取捨卡.md：選哪一份、三個理由、什麼情況下會改選（自評，內容不改對錯）",
+   "hint": "照第③圈：沒有標準答案。三個理由都要講得出你是看到什麼才這樣說；「什麼情況下會改選」寫一個量得到的情況，例如人數到幾人。",
+   "missing_hint": "取捨卡.md 應該在帳本的 lessons/2-11/ 裡。還沒有的話，在課程資料夾打 uv run check.py start 2-11。"
+  },
+  {
+   "type": "git_commits",
+   "id": "saved",
+   "group": "第三圈",
+   "min": 2,
+   "committed": [
+    "lessons/2-11/biggest.py",
+    "lessons/2-11/tests/test_biggest.py",
+    "lessons/2-11/bench.py",
+    "lessons/2-11/取捨卡.md"
+   ],
+   "desc": "biggest.py、test_biggest.py、bench.py、取捨卡.md 存進存檔點",
+   "ok_note": "biggest.py、test_biggest.py、bench.py、取捨卡.md 存進存檔點了"
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+{
+ "id": "2-11",
+ "title": "兩種做法選哪個：取捨的語言",
+ "minutes": 50,
+ "fast_minutes": 10,
+ "after_start": "接下來照 README 一步一步做（影片裡熊也是這個順序）：\n  1. 第一圈：在 biggest.py 用最直白的 for 迴圈，找出這個月每個分類最大的一筆；補一個測試；plain.txt 3 題\n  2. 第二圈：同一份測試跑 AI 給的一行版和迴圈版，一行版用自己的話講一遍，再決定要哪一版；explain.md、pick.txt 3 題\n  3. 第三圈：請 AI 寫 bench.py 量兩份分帳寫法，再跑 bench_more.py、try_order.py；numbers.txt 3 題、取捨卡.md，按存檔點\n做完回到課程資料夾打：uv run check.py 2-11"
+}
