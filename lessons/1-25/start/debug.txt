@@ -1,6 +1,6 @@
 # 1-25 第①圈：用 debugger 和編輯器導覽找答案。每一題都在 VS Code 裡自己做一次再寫。
 # 在「答：」後面寫 A、B 或 C，存檔。
-# 按鍵（Mac 和 Windows 一樣；Mac 筆電按了沒反應，先按住 fn 再按）：
+# 按鍵（Mac 筆電按了沒反應，先按住 fn 再按；Mac 的 F11 預設是「顯示桌面」，改點上方小工具列往下的箭頭）：
 #   F9 設中斷點（或在行號左邊點一下）　F5 開始 debug　F10 Step Over　F11 Step Into　F12 Go to Definition（移至定義）
 #   Find All References（尋找所有參考）：Mac ⇧⌥F12｜Windows Shift+Alt+F12（也可以按右鍵選）
 # 按 F5 的時候，編輯區要是 report.py（它會跑「現在開著的那個檔」）。

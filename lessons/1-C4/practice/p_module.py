@@ -3,6 +3,7 @@
 #   1. 在帳本資料夾打 uv run lessons/1-C4/practice/p_module.py，印出哪幾行？
 #   2. 先打 cd lessons/1-C4/practice 走進這個資料夾，再打 uv run python -c "import p_module"，印出哪幾行？
 # 寫好照著打這兩個指令，對答案。
+# 做完打 cd ~/code/ledger 回到帳本資料夾，再做下一個練習。
 
 
 def double(n: int) -> int:

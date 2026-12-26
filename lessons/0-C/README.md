@@ -126,4 +126,4 @@ $ uv run check.py lv0
 
 不用交給任何人。作答都在帳本裡：`lessons/0-C/` 的 `rebuild/`、`pwd.txt`、`ai_explain.txt`、`make_v0.sh`、`checks.txt`，還有帳本最上層的 `main.py` 和存檔點。
 
-三關都過、練習滿 3 天，`uv run check.py status` 會顯示「已升級」。練習天數＝跑課號檢查或答回顧題的不同日子，同一天做再多也只算一天。
+三關都過、練習滿 3 天那天，再打一次 `uv run check.py lv0` 才會升級；之後 `uv run check.py status` 會顯示「已升級」。練習天數＝跑課號檢查或答回顧題的不同日子，同一天做再多也只算一天。

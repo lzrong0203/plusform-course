@@ -43,7 +43,8 @@ AI 照這張需求卡寫了記帳程式（課程凍結的版本：正確版在 `
 - `int()` 收的字串要長得像整數：前後的空白它會自己拿掉（`int(" 85 ")` 是 85），可是有逗號、小數點、「元」都會當掉（ValueError）。小數用 `float()`。
 - 字串的方法可以直接接在 `input()` 後面：`input("品項：").strip()`、`input("金額：").replace(",", "")`。
 - 從檔案餵輸入：`uv run lessons/1-6/add.py < lessons/1-6/inputs.txt`。`<` 叫**重新導向**：程式要輸入的時候，從檔案一行一行讀。這時提示字後面不換行、檔案裡的字也不會出現在畫面上，所以提示字會一個接一個黏在結果前面，這是正常的。
-- Windows：`<` 在 Git Bash 可以用；PowerShell 不行（它會說 The '<' operator is reserved for future use.）。check.py 不靠 `<`，PowerShell 也跑得動。
+- add.py 是熊自己寫的，起點檔沒有。想跟著打，在帳本的 `lessons/1-6` 新增 `add.py`，把影片裡的程式打進去。
+- Windows：`<` 在 Git Bash 可以用，檔案裡有中文的話前面加 `PYTHONUTF8=1`：`PYTHONUTF8=1 uv run lessons/1-6/add.py < lessons/1-6/inputs.txt`，不然可能跳 UnicodeDecodeError；PowerShell 不行（它會說 The '<' operator is reserved for future use.）。check.py 不靠 `<`，PowerShell 也跑得動。
 
 ## 3. 開始前要打的指令
 

@@ -2,7 +2,7 @@
 
 > 影片：https://youtu.be/iKELkWX2DtE｜網頁版：https://lzrong0203.github.io/plusform-course/1-25/
 
-這課大約 45 分鐘。三圈比例 60／25／15。Windows 同學：指令在 Git Bash 照打；這課的 F 鍵（F5、F9、F10、F11、F12）Mac 和 Windows 一樣，只有「尋找所有參考」兩邊按法不同（第 2 節的表）。
+這課大約 45 分鐘。三圈比例 60／25／15。Windows 同學：指令在 Git Bash 照打；這課的 F 鍵多半 Mac 和 Windows 一樣，兩個地方不同：Mac 的 F11 預設是「顯示桌面」，「尋找所有參考」的按法也不一樣（第 2 節的表）。
 要會的：模組與 import（1-21）、讀 Traceback（1-22）、`date(年, 月, 日)` 和 `d.year`、`d.month` 這種屬性（1-21、1-24）、assert（1-8）。
 
 ## 1. 題目
@@ -22,7 +22,7 @@ A. 在 `report.py` 第 7 行的行號左邊點一下（或按 F9），出現紅�
 
 B. 程式停在第 7 行：亮起來的那一行是「下一個要跑的」。看左邊的 VARIABLES（變數面板），再按 F10（Step Over）跑完這一行，看多出了什麼。
 
-C. 停在第 9 行時按 F11（Step Into），走進 `dates.py` 的 `next_month`。看 CALL STACK（呼叫堆疊）：最上面是現在在哪裡，下面是誰呼叫它的。再按 F10，看它在哪一行、為什麼停下來。
+C. 停在第 9 行時按 F11（Step Into；Mac 按了視窗會全部移開，再按一次就回來，改點上方小工具列往下的箭頭），走進 `dates.py` 的 `next_month`。看 CALL STACK（呼叫堆疊）：最上面是現在在哪裡，下面是誰呼叫它的。再按 F10，看它在哪一行、為什麼停下來。
 
 D. `settings.py` 寫的是 15，d 為什麼是 31 號？在 `report.py` 第 7 行的 `PAY_DAY` 上按 F12（Go to Definition，移至定義），再按右鍵選 Find All References（尋找所有參考），找出哪一個檔的哪一行把它改掉了。
 
@@ -58,7 +58,7 @@ assert next_month(date(2026, 1, 31)) == date(2026, 2, 28)
 | 設／取消中斷點 | F9（或在行號左邊點一下） | F9（或在行號左邊點一下） |
 | 開始 debug／繼續跑到下一個中斷點（Continue） | F5 | F5 |
 | Step Over：跑完這一行 | F10 | F10 |
-| Step Into：走進這一行呼叫的函式 | F11 | F11 |
+| Step Into：走進這一行呼叫的函式 | 點上方小工具列往下的箭頭（F11 預設是 macOS 的「顯示桌面」） | F11 |
 | Go to Definition（移至定義） | F12 | F12 |
 | Find All References（尋找所有參考） | ⇧⌥F12 | Shift+Alt+F12 |
 | Markdown 預覽開在旁邊 | ⌘K 放開再按 V | Ctrl+K 放開再按 V |
