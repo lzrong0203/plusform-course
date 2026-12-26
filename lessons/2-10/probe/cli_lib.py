@@ -13,7 +13,7 @@ ROWS = ("日期,分類,金額\n2026-10-05,餐飲,120\n2026-10-18,交通,500\n202
         "2026-11-02,交通,500\n2026-11-09,娛樂,320\n2026-11-15,餐飲,240\n2026-11-28,餐飲,150\n"
         "2026-12-03,交通,500\n2026-12-12,餐飲,180\n")
 # 把檢查關掉的寫法：ruff 的 noqa、mypy／pyright 的 ignore（大小寫、空白都算）
-OFF = re.compile(r"#\s*(noqa|ruff\s*:\s*(noqa|file-ignore|ignore)|type\s*:\s*ignore|mypy\s*:\s*ignore|pyright\s*:\s*ignore)", re.IGNORECASE)
+OFF = re.compile(r"#\s*(noqa|ruff\s*:\s*(noqa|file-ignore|ignore|disable)|type\s*:\s*ignore|mypy\s*:\s*ignore|pyright\s*:\s*ignore)", re.IGNORECASE)
 
 
 def run(*args, stdin=""):

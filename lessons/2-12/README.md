@@ -36,7 +36,7 @@
    打 `uv run lessons/2-12/v2/ledger.py report`，看得到各分類的合計就對了。
    2-10 還沒做完的，改用課程的版本：第一行換成 `cp ~/code/plusform-course/lessons/2-10/reference/ledger.py ~/code/plusform-course/lessons/2-10/start/entries.csv lessons/2-12/v2/`，第二行的 `lessons/2-10/tests/test_cli.py` 換成 `~/code/plusform-course/lessons/2-10/reference/test_cli.py`、`lessons/2-10/tests/test_last.py` 換成 `~/code/plusform-course/lessons/2-10/start/tests/test_last.py`。
 2. 到原始碼控制面板按存檔點，說明寫「v2 審查前」。
-3. 在 Copilot Chat 按 New Chat，貼上這一句（沒開 GitHub 帳號的，把 `ledger.py` 的內容一起貼到你的家教聊天室）：
+3. （看不到 Chat：考卷那一段把 AI 關掉了，設定搜尋 `disable ai`，把那一格的勾拿掉就回來。）在 Copilot Chat 按 New Chat，貼上這一句（沒開 GitHub 帳號的，把 `ledger.py` 的內容一起貼到你的家教聊天室）：
 
    ```
    請審查 lessons/2-12/v2/ledger.py，這是我自己記帳用的命令列程式。只看不改。列出你覺得有問題的地方，最多五個。每一個寫三件事：第幾行、我打什麼指令會看到、你建議怎麼改。

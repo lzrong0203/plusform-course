@@ -40,7 +40,7 @@ D. 打 `uv run mypy lessons/2-10`：`Success`。可是起點的函式一個型�
 uv run mypy --strict lessons/2-10
 ```
 
-15 個錯誤，多半是 `Function is missing a type annotation`。照它說的補（1-20 教過的寫法）：
+15 個錯誤：6 個說函式沒寫型別提示（`Function is missing a type annotation` 這一類）、8 個說你呼叫了這種函式，補好就一起消失。照它說的補（1-20 教過的寫法）：
 
 ```python
 def load() -> list[dict[str, str]]:
@@ -54,7 +54,7 @@ def main() -> None:
 
 再打一次 `uv run mypy --strict lessons/2-10`：剩一個，在 `ask` 那一行：`Argument 1 to "add" has incompatible type "str"; expected "int"`。
 先別改。在帳本打 `uv run lessons/2-10/ledger.py ask`，金額打**一百**、分類打餐飲，再打 `uv run lessons/2-10/ledger.py report`，看會怎樣（答 `lint.txt` 第 3 題前先試）。
-看完，打開 `entries.csv` 把最後那一行（`…,餐飲,一百`）刪掉，存檔。
+看完，打開 `entries.csv` 把最後那一行（`…,餐飲,一百`）刪掉（最後留一個空行，不然下一筆會黏在同一行），存檔。
 
 E. 照 mypy 說的改：`ask` 裡 `add(amount, category)` 改成 `add(int(amount), category)`。`uv run mypy --strict lessons/2-10` 要 `Success`；
 再打 ask、金額打一百：這次在 `int()` 那裡就停下來，帳本不會多一行。
@@ -93,7 +93,7 @@ ruff 說我的 tests/test_cli.py 有 PLW1510。我看不懂它在講什麼。
    Windows：在 Git Bash 打，一模一樣（舊的 Windows PowerShell 5 不認得 `&&`）。停在最後一道：`test_last.py` 沒過，因為還沒有 `last`。
 2. 打開 `需求單.md`：要做的是 `last`（這個分類最後一筆）。把最後一段「怎樣算做完」改成：**在帳本資料夾打這一行，全部通過（附上輸出）**，下面貼上那一行。
 3. 到原始碼控制面板按存檔點，說明寫「交辦前」。
-4. 在 Copilot Chat 按 New Chat，下面那一格維持 **Copilot**、模式與權限維持預設（標著 Recommended 的那個先不要選），貼上這一句：
+4. 在 Copilot Chat 按 New Chat，看狀態這類唯讀的指令，它可能不問就直接跑（影片裡它先跑了一個 git 指令，才跳卡片問驗收那一行）。下面那一格維持 **Copilot**、模式與權限維持預設（標著 Recommended 的那個先不要選），貼上這一句：
 
    ```
    照 lessons/2-10/需求單.md，在 lessons/2-10/ledger.py 加上 last 子指令。做完附上一行驗收指令的輸出。它要執行的指令先給我看。
@@ -121,7 +121,7 @@ ruff 說我的 tests/test_cli.py 有 PLW1510。我看不懂它在講什麼。
 - **input() 拿到的是文字**：要整數就 `int(...)`；mypy 看得到「文字交給要整數的函式」。
 - **規則看不懂，讀規則頁**：What it does、Why is this bad? 兩段；給兩種寫法時，選哪個看你的用意。
 - **一行驗收指令**：ruff check → ruff format --check → mypy --strict → pytest，用 `&&` 接，停在哪一道就先修那一道。
-- **全過以後，再看一眼有沒有把檢查關掉**：`# noqa`（ruff）、`# type: ignore`（mypy）是正式用法，誰都可以加；加了，那一行就不檢查。
+- **全過以後，再看一眼有沒有把檢查關掉**：`# noqa`、`# ruff: ignore`、`# ruff: disable`（ruff）、`# type: ignore`（mypy）是正式用法，誰都可以加；加了，那一行（或那一段）就不檢查。
 - **last 的寫法**（沒開 GitHub 帳號的同學用；課程把同一份需求單交給 AI 四次，三次用 Codex、一次用 Copilot，四次寫的都是這幾行，只有 Copilot 把函式取名叫 `show_last`）：
 
   ```python

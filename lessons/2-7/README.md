@@ -31,7 +31,7 @@ RATE_KEY=pypy-fake-key-0207 uv run lessons/2-7/fx.py
 
 印出「1 美元 = 31.5 台幣」。可是每次都要打一遍，而且打過的指令會留在終端機的紀錄裡。
 
-D. 把金鑰放進 **.env**，用 **python-dotenv** 讀：
+D. 把金鑰放進 **.env**，用 **python-dotenv** 讀（新增 .env、還有下面的 .gitignore 之前，先在左邊檔案總管點一下 `pyproject.toml`，再按新增檔案，才會建在帳本最上層）：
 
 1. 在帳本資料夾打 `uv add python-dotenv`。
 2. 在帳本**最上層**（跟 pyproject.toml 同一層）新增一個檔，檔名 `.env`，寫一行（等號兩邊不要空格、不用引號）：

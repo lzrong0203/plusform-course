@@ -30,7 +30,7 @@
     "C": "跑不起來"
    },
    "hint": "在帳本打 uv run mypy lessons/2-10（不加 --strict），看最後一行。",
-   "explain": "mypy 文件：By default, mypy will not type check dynamically typed functions。起點的函式都沒寫型別提示，所以沒加 --strict 是 Success: no issues found。加了 --strict，它會一個一個告訴你哪個函式還沒寫（Function is missing a type annotation），一共 15 個。"
+   "explain": "mypy 文件：By default, mypy will not type check dynamically typed functions。起點的函式都沒寫型別提示，所以沒加 --strict 是 Success: no issues found。加了 --strict，它會一個一個告訴你哪個函式還沒寫（Function is missing a type annotation）、哪裡呼叫了這種函式，一共 15 個；補好就一起消失。"
   },
   {
    "id": "q3",
