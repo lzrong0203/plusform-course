@@ -1,0 +1,139 @@
+{
+ "note": "2-12 Lv2 關卡（卷 B，只換第一部分）的檢查。第一部分是考卷（關掉 AI，參考 60 分鐘，只記錄），17 題、第一次交卷過 14 題以上算過（lesson.json pass_at）：讀程式 10 題（read.txt：answers，五段真的跑出來的報告與改動各兩題）、修程式 4 題（fix.py：run＋sandbox probe，四個 bug 互相獨立：BOM、負號、空白列、最大的一筆）、寫測試 3 題（pytest_chaff：正確版全過 1 題、抓到 2 個壞版本各 1 題）。讀和修 14 題、手寫 3 題，是 82 比 18，照總企劃「讀測試輸出＋修讀 CSV 程式 70%、手寫測試 15%」的比例。題目 id 跟卷 A 一樣。沒有新加 grader 欄位。",
+ "checks": [
+  {
+   "type": "answers",
+   "id": "read",
+   "file": "lessons/2-12B/read.txt",
+   "key": "answers/read.json",
+   "group": "讀程式",
+   "stage": "讀程式"
+  },
+  {
+   "type": "run",
+   "id": "fix-bom",
+   "file": "lessons/2-12B/fix.py",
+   "group": "修程式",
+   "stage": "修程式",
+   "timeout": 10,
+   "desc": "fix.py：開頭有 BOM 的檔，讀得到第一欄（乘車日）",
+   "sandbox": {
+    "copy": [
+     "fix.py"
+    ],
+    "probe": {
+     "probe_bom.py": "probe/probe_bom.py"
+    },
+    "steps": [
+     {
+      "run": "probe_bom.py",
+      "cwd": "lesson"
+     }
+    ]
+   },
+   "expect_exact": [
+    "[('公車', 45), ('捷運', 60)]"
+   ],
+   "hint": "KeyError: '乘車日'：欄位明明有，名字前面卻多了一個看不見的字。打開檔案時 encoding 要寫哪一種（2-4）？",
+   "missing_hint": "fix.py 應該在帳本的 lessons/2-12B/ 裡。還沒有的話，卷 A 交卷的隔天以後，在課程資料夾打 uv run check.py start 2-12B。"
+  },
+  {
+   "type": "run",
+   "id": "fix-minus",
+   "file": "lessons/2-12B/fix.py",
+   "group": "修程式",
+   "stage": "修程式",
+   "timeout": 10,
+   "desc": "fix.py：to_int 拿掉千分位，負號留著（退款是負的）",
+   "sandbox": {
+    "copy": [
+     "fix.py"
+    ],
+    "probe": {
+     "probe_minus.py": "probe/probe_minus.py"
+    },
+    "steps": [
+     {
+      "run": "probe_minus.py",
+      "cwd": "lesson"
+     }
+    ]
+   },
+   "expect_exact": [
+    "[120, 2480, -90, -1300]"
+   ],
+   "hint": "to_int(\"-90\") 要交回 -90。只要拿掉逗號就好，其他的字不要動。",
+   "missing_hint": "fix.py 應該在帳本的 lessons/2-12B/ 裡。還沒有的話，卷 A 交卷的隔天以後，在課程資料夾打 uv run check.py start 2-12B。"
+  },
+  {
+   "type": "run",
+   "id": "fix-blank",
+   "file": "lessons/2-12B/fix.py",
+   "group": "修程式",
+   "stage": "修程式",
+   "timeout": 10,
+   "desc": "fix.py：中間的空白列跳過，後面的還要繼續讀",
+   "sandbox": {
+    "copy": [
+     "fix.py"
+    ],
+    "probe": {
+     "probe_blank.py": "probe/probe_blank.py"
+    },
+    "steps": [
+     {
+      "run": "probe_blank.py",
+      "cwd": "lesson"
+     }
+    ]
+   },
+   "expect_exact": [
+    "[('公車', 45), ('捷運', 60), ('書店', 250)]"
+   ],
+   "hint": "碰到空白列是「跳過這一列」，不是「不讀了」：想想 break、return 和 continue 差在哪（1-10、2-4）。",
+   "missing_hint": "fix.py 應該在帳本的 lessons/2-12B/ 裡。還沒有的話，卷 A 交卷的隔天以後，在課程資料夾打 uv run check.py start 2-12B。"
+  },
+  {
+   "type": "run",
+   "id": "fix-big",
+   "file": "lessons/2-12B/fix.py",
+   "group": "修程式",
+   "stage": "修程式",
+   "timeout": 10,
+   "desc": "fix.py：dearest 交回金額最大的那一筆",
+   "sandbox": {
+    "copy": [
+     "fix.py"
+    ],
+    "probe": {
+     "probe_big.py": "probe/probe_big.py"
+    },
+    "steps": [
+     {
+      "run": "probe_big.py",
+      "cwd": "lesson"
+     }
+    ]
+   },
+   "expect_exact": [
+    "('乙', 980)"
+   ],
+   "hint": "sorted 沒寫 reverse 是小的在前。拿第一個還是最後一個？",
+   "missing_hint": "fix.py 應該在帳本的 lessons/2-12B/ 裡。還沒有的話，卷 A 交卷的隔天以後，在課程資料夾打 uv run check.py start 2-12B。"
+  },
+  {
+   "type": "pytest_chaff",
+   "id": "mine",
+   "file": "lessons/2-12B/test_seats.py",
+   "module": "seats",
+   "reference": "reference/seats.py",
+   "mutants": "mutants/seats.json",
+   "teacher_file": "answers/test_seats.py",
+   "group": "寫測試",
+   "stage": "寫測試",
+   "wheat_desc": "test_seats.py 在對的版本上全部通過",
+   "mutant_desc": "你的測試抓到第 {i} 個寫錯的版本",
+   "missing_hint": "test_seats.py 應該在帳本的 lessons/2-12B/ 裡。還沒有的話，卷 A 交卷的隔天以後，在課程資料夾打 uv run check.py start 2-12B。"
+  }
+ ]
+}

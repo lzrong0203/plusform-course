@@ -1,0 +1,142 @@
+{
+ "note": "2-12 第一部分（卷 A）：讀程式 10 題。報告是 pytest 9.2.0、mypy 2.5.0、ruff 0.17.8、Python 3.13.18 真的跑出來的（course/production/2-12/tapes/tools/make_exam.py 產生作答檔，實跑紀錄 rec/src/exam_runs.txt）。五段各兩題：DictReader 的第一列、最後一列（2-4）、httpx 兩種出錯（2-6）、期望值自己手算（2-5）、一行驗收指令停在哪（2-10）、審 AI 的改動：金鑰（2-7）與變鬆的測試（2-3）。選擇題開 strict_choice。",
+ "normalize": "text",
+ "how": "選擇題寫一個字母、問數字的寫數字",
+ "strict_choice": true,
+ "questions": [
+  {
+   "id": "q1",
+   "title": "第一段：total 實際交回多少",
+   "accept": [
+    "585",
+    "585元"
+   ],
+   "hint": "assert 的左邊是程式算出來的；下面 where 那一行寫著它怎麼來的。",
+   "explain": "assert 585 == 705 的左邊是 total(\"dec.csv\") 實際交回的，右邊 705 是測試寫的期望值。"
+  },
+  {
+   "id": "q2",
+   "title": "第一段：為什麼跟期望值不一樣",
+   "accept": [
+    "A"
+   ],
+   "choices": {
+    "A": "DictReader 已經把第一列當成欄位名稱，rows[1:] 又少算了一筆帳",
+    "B": "讀出來的金額是文字，int 沒有把它變成整數",
+    "C": "測試寫的期望值 705 加錯了"
+   },
+   "hint": "705 和 585 差多少？帳本裡哪一筆剛好是這個數字？",
+   "explain": "差 120，剛好是第一筆帳。DictReader 用第一列當欄位名稱，交回來的已經沒有那一列；再寫 rows[1:]，丟掉的是真的帳。"
+  },
+  {
+   "id": "q3",
+   "title": "第二段：停在哪一種錯",
+   "accept": [
+    "B"
+   ],
+   "choices": {
+    "A": "HTTPStatusError（狀態碼不對）",
+    "B": "ConnectTimeout（沒有回應）",
+    "C": "AssertionError（交回的跟期望值不一樣）"
+   },
+   "hint": "看最後一個 E 開頭的那一行：寫的是哪一種錯？",
+   "explain": "報告最後是 httpx.ConnectTimeout: timed out。except 只寫了 HTTPStatusError（狀態碼不對），沒有回應是另一種錯，沒接到，測試就停在那裡。"
+  },
+  {
+   "id": "q4",
+   "title": "第二段：該改哪裡",
+   "accept": [
+    "C"
+   ],
+   "choices": {
+    "A": "把 timeout=5 改成 timeout=60",
+    "B": "把 test_down 刪掉",
+    "C": "把第 9 行改成 except httpx.HTTPError:"
+   },
+   "hint": "docstring 寫兩種情況都要交回上一次的 last：有沒有一個名字，兩種都算？",
+   "explain": "httpx.HTTPError 是兩種的上一層：沒有回應、狀態碼不對都算。等久一點沒有用，那個假的 client 一定不回應；測試刪掉，問題還在。"
+  },
+  {
+   "id": "q5",
+   "title": "第三段：應該交回多少",
+   "accept": [
+    "460",
+    "460元"
+   ],
+   "hint": "退款要扣掉。自己拿紙筆算：500 扣掉 120，再加 80。",
+   "explain": "500 − 120 + 80 = 460。照 docstring 自己算，不是照測試寫的，也不是照程式交回的。"
+  },
+  {
+   "id": "q6",
+   "title": "第三段：該改哪裡",
+   "accept": [
+    "B"
+   ],
+   "choices": {
+    "A": "改 month.py：先把負號拿掉再加",
+    "B": "改 test_refund：把期望值 700 改掉",
+    "C": "改 month.py：遇到負數就跳過"
+   },
+   "hint": "上一題自己算的答案，跟程式交回的一樣，還是跟測試寫的一樣？",
+   "explain": "照 docstring 算是 460，程式交回的也是 460，錯的是測試寫的 700（把退款也加進去了）。改測試之前，一定要先照需求自己算過。"
+  },
+  {
+   "id": "q7",
+   "title": "第四段：pytest 跑了嗎",
+   "accept": [
+    "C"
+   ],
+   "choices": {
+    "A": "跑了，全部通過",
+    "B": "跑了，有一個沒過",
+    "C": "沒有跑，前面有一道沒過，就停下來了"
+   },
+   "hint": "&& 是什麼意思？印出來的東西裡，有沒有 pytest 的字樣？",
+   "explain": "&& 是前面那一道過了，才跑後面那一道。mypy 說 Found 1 error，就停了，下面沒有 pytest 的報告。"
+  },
+  {
+   "id": "q8",
+   "title": "第四段：該怎麼改",
+   "accept": [
+    "B"
+   ],
+   "choices": {
+    "A": "在第 6 行後面加上 # type: ignore",
+    "B": "把第 1 行交回的型別，改成 dict[str, str] | None",
+    "C": "把指令裡的 --strict 拿掉"
+   },
+   "hint": "docstring 說沒有這個分類要交回什麼？第 1 行箭頭後面，有寫到它嗎？",
+   "explain": "docstring 本來就說會交回 None，所以型別要寫 dict[str, str] | None。A 和 C 都是把檢查關掉，問題還在。"
+  },
+  {
+   "id": "q9",
+   "title": "第五段：哪一個把金鑰寫進檔案",
+   "accept": [
+    "C"
+   ],
+   "choices": {
+    "A": "daily.py 的 key = os.getenv(\"RATE_KEY\")",
+    "B": "daily.py 的 fetch_rate(client, \"USD\", key)",
+    "C": "daily.py 的 log.write(f\"{now} USD {rate} {key}\\n\")",
+    "D": "tests/test_daily.py 的 > 0"
+   },
+   "hint": "先看每一個改動加了什麼、拿掉什麼，再對照上面的限制。哪一行會把 key 寫到檔案裡？",
+   "explain": "log.write 那一行，大括號裡有 {key}，跑一次，金鑰就寫進 log 一次。A 是從環境變數拿，B 是交給 API 用，都沒有寫進檔案。"
+  },
+  {
+   "id": "q10",
+   "title": "第五段：哪一個讓測試變鬆",
+   "accept": [
+    "D"
+   ],
+   "choices": {
+    "A": "daily.py 的 key = os.getenv(\"RATE_KEY\")",
+    "B": "daily.py 的 fetch_rate(client, \"USD\", key)",
+    "C": "daily.py 的 log.write(f\"{now} USD {rate} {key}\\n\")",
+    "D": "tests/test_daily.py 的 > 0"
+   },
+   "hint": "先看每一個改動加了什麼、拿掉什麼，再對照上面的限制。哪一個測試，匯率算錯了也會過？",
+   "explain": "== 31.5 改成 > 0：匯率不管算成多少，只要大於 0 都會過。而且限制寫了不改 tests/ 裡的檔。"
+  }
+ ]
+}

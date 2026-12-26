@@ -1,0 +1,212 @@
+# 2-12 第一部分（卷 A）　讀程式（10 題）
+# 全程關掉 AI。這一份不用跑程式，只要讀。
+# 第一到三段是 pytest 印出來的報告，第四段是一行驗收指令印出來的（pytest 9.2.0、mypy 2.5.0、ruff 0.17.8 真的跑出來的）。
+# 每一題在「答：」後面寫答案，存檔。選擇題只寫一個字母；問數字的，寫數字。
+# 不會的題目，也寫一個你覺得最可能的答案。
+
+第一段：把帳本裡每一筆的金額加起來
+dec.csv（帳本，課程編的假資料）：
+    日期,分類,金額
+    2026-12-01,餐飲,120
+    2026-12-02,交通,500
+    2026-12-03,餐飲,85
+report.py：
+  1  import csv
+  2
+  3
+  4  def total(path):
+  5      """把帳本裡每一筆的金額加起來。"""
+  6      with open(path, encoding="utf-8", newline="") as f:
+  7          rows = list(csv.DictReader(f))
+  8      s = 0
+  9      for row in rows[1:]:   # 第一列是欄位名稱，跳過
+ 10          s += int(row["金額"])
+ 11      return s
+test_report.py：
+  1  from report import total
+  2
+  3
+  4  def test_total():
+  5      assert total("dec.csv") == 705
+在那個資料夾打 uv run pytest，印出（最上面四行省略）：
+    test_report.py F                                                         [100%]
+
+    =================================== FAILURES ===================================
+    __________________________________ test_total __________________________________
+
+        def test_total():
+    >       assert total("dec.csv") == 705
+    E       AssertionError: assert 585 == 705
+    E        +  where 585 = total('dec.csv')
+
+    test_report.py:5: AssertionError
+    =========================== short test summary info ============================
+    FAILED test_report.py::test_total - AssertionError: assert 585 == 705
+    ============================== 1 failed in 0.03s ===============================
+
+第 1 題：第一段，total 實際交回多少？（寫數字）
+答：
+
+第 2 題：第一段，為什麼跟期望值不一樣？
+    A. DictReader 已經把第一列當成欄位名稱，rows[1:] 又少算了一筆帳
+    B. 讀出來的金額是文字，int 沒有把它變成整數
+    C. 測試寫的期望值 705 加錯了
+答：
+
+第二段：API 沒有回應的時候，用上一次的匯率
+rate.py：
+  1  import httpx
+  2
+  3
+  4  def rate_or_last(client, last):
+  5      """問一次匯率。API 沒有回應、或狀態碼不對，就交回上一次的 last。"""
+  6      try:
+  7          r = client.get("/rate", timeout=5)
+  8          r.raise_for_status()
+  9      except httpx.HTTPStatusError:
+ 10          return last
+ 11      return r.json()["rate"]
+test_rate.py：
+  1  import httpx
+  2
+  3  from rate import rate_or_last
+  4
+  5
+  6  class DownClient:
+  7      """假的 client：API 一直沒有回應。"""
+  8
+  9      def get(self, url, timeout):
+ 10          raise httpx.ConnectTimeout("timed out")
+ 11
+ 12
+ 13  def test_down():
+ 14      assert rate_or_last(DownClient(), 32.5) == 32.5
+在那個資料夾打 uv run pytest，印出（最上面四行省略）：
+    test_rate.py F                                                           [100%]
+
+    =================================== FAILURES ===================================
+    __________________________________ test_down ___________________________________
+
+        def test_down():
+    >       assert rate_or_last(DownClient(), 32.5) == 32.5
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+    test_rate.py:14:
+    _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+    rate.py:7: in rate_or_last
+        r = client.get("/rate", timeout=5)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    self = <test_rate.DownClient object at 0x1077e7770>, url = '/rate', timeout = 5
+
+        def get(self, url, timeout):
+    >       raise httpx.ConnectTimeout("timed out")
+    E       httpx.ConnectTimeout: timed out
+
+    test_rate.py:10: ConnectTimeout
+    =========================== short test summary info ============================
+    FAILED test_rate.py::test_down - httpx.ConnectTimeout: timed out
+    ============================== 1 failed in 0.08s ===============================
+
+第 3 題：第二段，test_down 停在哪一種錯？
+    A. HTTPStatusError（狀態碼不對）
+    B. ConnectTimeout（沒有回應）
+    C. AssertionError（交回的跟期望值不一樣）
+答：
+
+第 4 題：第二段，要照 docstring 做到、讓 test_down 過，該改哪裡？
+    A. 把 timeout=5 改成 timeout=60
+    B. 把 test_down 刪掉
+    C. 把第 9 行改成 except httpx.HTTPError:
+答：
+
+第三段：這個月一共花了多少
+month.py：
+  1  def month_total(amounts):
+  2      """這個月一共花了多少。退款記成負數，要扣掉。"""
+  3      s = 0
+  4      for a in amounts:
+  5          s += a
+  6      return s
+test_month.py：
+  1  from month import month_total
+  2
+  3
+  4  def test_normal():
+  5      assert month_total([120, 500]) == 620
+  6
+  7
+  8  def test_refund():
+  9      assert month_total([500, -120, 80]) == 700
+在那個資料夾打 uv run pytest，印出（最上面四行省略）：
+    test_month.py .F                                                         [100%]
+
+    =================================== FAILURES ===================================
+    _________________________________ test_refund __________________________________
+
+        def test_refund():
+    >       assert month_total([500, -120, 80]) == 700
+    E       assert 460 == 700
+    E        +  where 460 = month_total([500, -120, 80])
+
+    test_month.py:9: AssertionError
+    =========================== short test summary info ============================
+    FAILED test_month.py::test_refund - assert 460 == 700
+    ========================= 1 failed, 1 passed in 0.04s ==========================
+
+第 5 題：第三段，照 docstring 寫的，month_total([500, -120, 80]) 應該交回多少？（寫數字）
+答：
+
+第 6 題：第三段，要照 docstring 做到、又讓測試全部通過，該改哪裡？
+    A. 改 month.py：先把負號拿掉再加
+    B. 改 test_refund：把期望值 700 改掉
+    C. 改 month.py：遇到負數就跳過
+答：
+
+第四段：一行驗收指令
+last.py：
+  1  def last(rows: list[dict[str, str]], category: str) -> dict[str, str]:
+  2      """這個分類最後一筆；沒有這個分類，交回 None。"""
+  3      for row in reversed(rows):
+  4          if row["分類"] == category:
+  5              return row
+  6      return None
+在那個資料夾打這一行：
+    uv run ruff check . && uv run ruff format --check . && uv run mypy --strict . && uv run pytest
+印出：
+    All checks passed!
+    2 files already formatted
+    last.py:6: error: Incompatible return value type (got "None", expected "dict[str, str]")  [return-value]
+    Found 1 error in 1 file (checked 2 source files)
+
+第 7 題：第四段，這一行最後面的 pytest，跑了嗎？
+    A. 跑了，全部通過
+    B. 跑了，有一個沒過
+    C. 沒有跑，前面有一道沒過，就停下來了
+答：
+
+第 8 題：第四段，照 docstring 寫的，該怎麼改？
+    A. 在第 6 行後面加上 # type: ignore
+    B. 把第 1 行交回的型別，改成 dict[str, str] | None
+    C. 把指令裡的 --strict 拿掉
+答：
+
+第五段：AI 交回來的四個改動
+需求單的限制：不改 tests/ 裡的檔；不裝新的套件；log 不能寫金鑰。
+（＋ 是加上的那一行，－ 是拿掉的那一行）
+    A. daily.py
+         ＋ key = os.getenv("RATE_KEY")
+    B. daily.py
+         ＋ rate = fetch_rate(client, "USD", key)
+    C. daily.py
+         ＋ log.write(f"{now} USD {rate} {key}\n")
+    D. tests/test_daily.py
+         － assert daily_rate(client, log) == 31.5
+         ＋ assert daily_rate(client, log) > 0
+
+第 9 題：第五段，哪一個改動，會把金鑰寫進檔案裡？（寫 A、B、C 或 D）
+答：
+
+第 10 題：第五段，哪一個改動，會讓測試變得幾乎什麼結果都會過？（寫 A、B、C 或 D）
+答：

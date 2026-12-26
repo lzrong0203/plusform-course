@@ -1,0 +1,15 @@
+{
+ "note": "2-12 手寫測試（卷 A）：card_left 的 2 個壞版本，各錯 docstring 的一句。hint 是溜過去時 check 印的提示；what 給老師看。",
+ "mutants": [
+  {
+   "file": "gift_m1.py",
+   "what": "剛好用完也丟出 ValueError",
+   "hint": "剛好用完的時候，它丟出了錯誤"
+  },
+  {
+   "file": "gift_m2.py",
+   "what": "餘額不夠沒有丟出 ValueError，交回負數",
+   "hint": "餘額不夠的時候，它沒有丟出錯誤"
+  }
+ ]
+}

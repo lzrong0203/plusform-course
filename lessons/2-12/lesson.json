@@ -1,0 +1,50 @@
+{
+ "id": "2-12",
+ "title": "Lv2 關卡：帳本 v2",
+ "minutes": 60,
+ "fast_minutes": 14,
+ "checkpoint": true,
+ "noun": "關卡",
+ "pass_at": 14,
+ "stages": [
+  "讀程式",
+  "修程式",
+  "寫測試"
+ ],
+ "answer_files": [
+  "read.txt",
+  "fix.py",
+  "test_gift.py"
+ ],
+ "papers": [
+  "B"
+ ],
+ "remedial": "remedial.json",
+ "remedial_show": 2,
+ "practice": "practice",
+ "gate": true,
+ "gate_days": 14,
+ "level_name": "Lv2 做得出小工具",
+ "gate_parts": [
+  {
+   "part": "第一部分",
+   "title": "考卷（關掉 AI）"
+  },
+  {
+   "part": "第二部分",
+   "title": "交帳本 v2",
+   "self_check": true,
+   "optional": true
+  },
+  {
+   "part": "第三部分",
+   "title": "匯出月報"
+  }
+ ],
+ "later_dir": "start_later",
+ "validate_packages": [
+  "ruff",
+  "mypy"
+ ],
+ "after_start": "關卡開始了。第一部分是考卷：全程關掉 AI，參考 60 分鐘（只記錄）。\n  作答檔：lessons/2-12/（read.txt、fix.py、test_gift.py）\n寫完回到課程資料夾打：uv run check.py 2-12（交卷）"
+}

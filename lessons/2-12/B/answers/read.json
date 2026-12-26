@@ -1,0 +1,142 @@
+{
+ "note": "2-12 第一部分（卷 B）：讀程式 10 題。報告是 pytest 9.2.0、mypy 2.5.0、ruff 0.17.8、Python 3.13.18 真的跑出來的（course/production/2-12/tapes/tools/make_exam.py 產生作答檔，實跑紀錄 rec/src/exam_runs.txt）。五段各兩題：DictReader 的第一列、最後一列（2-4）、httpx 兩種出錯（2-6）、期望值自己手算（2-5）、一行驗收指令停在哪（2-10）、審 AI 的改動：金鑰（2-7）與變鬆的測試（2-3）。選擇題開 strict_choice。",
+ "normalize": "text",
+ "how": "選擇題寫一個字母、問數字的寫數字",
+ "strict_choice": true,
+ "questions": [
+  {
+   "id": "q1",
+   "title": "第一段：top 實際交回多少",
+   "accept": [
+    "500",
+    "500元"
+   ],
+   "hint": "assert 的左邊是程式算出來的；下面 where 那一行寫著它怎麼來的。",
+   "explain": "assert 500 == 900 的左邊是 top(\"nov.csv\") 實際交回的，右邊 900 是測試寫的期望值。"
+  },
+  {
+   "id": "q2",
+   "title": "第一段：為什麼跟期望值不一樣",
+   "accept": [
+    "C"
+   ],
+   "choices": {
+    "A": "測試寫的期望值 900 看錯了",
+    "B": "金額是文字，比大小的時候比錯了",
+    "C": "DictReader 讀出來的最後一列就是最後一筆帳，rows[:-1] 把它丟掉了"
+   },
+   "hint": "900 是帳本裡的第幾筆？rows[:-1] 會拿到哪幾筆？",
+   "explain": "900 是最後一筆。DictReader 交回來的最後一列就是最後一筆帳，沒有多一列空的；rows[:-1] 丟掉的是真的帳。"
+  },
+  {
+   "id": "q3",
+   "title": "第二段：停在哪一種錯",
+   "accept": [
+    "C"
+   ],
+   "choices": {
+    "A": "ConnectTimeout（沒有回應）",
+    "B": "AssertionError（交回的跟期望值不一樣）",
+    "C": "HTTPStatusError（狀態碼不對）"
+   },
+   "hint": "看最後一個 E 開頭的那一行：寫的是哪一種錯？",
+   "explain": "報告最後是 httpx.HTTPStatusError: 429 Too Many Requests。except 只寫了 ConnectTimeout（沒有回應），狀態碼不對是另一種錯，沒接到。"
+  },
+  {
+   "id": "q4",
+   "title": "第二段：該改哪裡",
+   "accept": [
+    "A"
+   ],
+   "choices": {
+    "A": "把第 9 行改成 except httpx.HTTPError:",
+    "B": "把 timeout=5 改成 timeout=60",
+    "C": "把 test_busy 刪掉"
+   },
+   "hint": "docstring 寫兩種情況都要交回上一次的 last：有沒有一個名字，兩種都算？",
+   "explain": "httpx.HTTPError 是兩種的上一層：沒有回應、狀態碼不對都算。等久一點沒有用，那個假的回應一定是 429；測試刪掉，問題還在。"
+  },
+  {
+   "id": "q5",
+   "title": "第三段：應該交回多少",
+   "accept": [
+    "270",
+    "270元"
+   ],
+   "hint": "先把四個數字由大排到小，拿前兩個加起來。",
+   "explain": "由大排到小是 180、90、45、-300，最大的兩筆 180 + 90 = 270。照 docstring 自己算，不是照測試寫的。"
+  },
+  {
+   "id": "q6",
+   "title": "第三段：該改哪裡",
+   "accept": [
+    "C"
+   ],
+   "choices": {
+    "A": "改 two.py：先把負號拿掉再排",
+    "B": "改 two.py：把 reverse=True 拿掉",
+    "C": "改 test_refund：把期望值 480 改掉"
+   },
+   "hint": "上一題自己算的答案，跟程式交回的一樣，還是跟測試寫的一樣？",
+   "explain": "照 docstring 算是 270，程式交回的也是 270，錯的是測試寫的 480（把退款的 300 當成最大的一筆）。改測試之前，一定要先照需求自己算過。"
+  },
+  {
+   "id": "q7",
+   "title": "第四段：pytest 跑了嗎",
+   "accept": [
+    "B"
+   ],
+   "choices": {
+    "A": "跑了，有一個沒過",
+    "B": "沒有跑，前面有一道沒過，就停下來了",
+    "C": "跑了，全部通過"
+   },
+   "hint": "&& 是什麼意思？印出來的東西裡，有沒有 pytest 的字樣？",
+   "explain": "&& 是前面那一道過了，才跑後面那一道。mypy 說 Found 1 error，就停了，下面沒有 pytest 的報告。"
+  },
+  {
+   "id": "q8",
+   "title": "第四段：該怎麼改",
+   "accept": [
+    "A"
+   ],
+   "choices": {
+    "A": "把第 8 行改成 return pay(int(text), \"餐飲\")",
+    "B": "把指令裡的 --strict 拿掉",
+    "C": "在第 8 行後面加上 # type: ignore"
+   },
+   "hint": "input 拿到的是文字還是整數？pay 的第一個要什麼？",
+   "explain": "input 拿到的是文字，pay 要整數，交出去之前先用 int() 轉。B 和 C 都是把檢查關掉，問題還在。"
+  },
+  {
+   "id": "q9",
+   "title": "第五段：哪一個讓 Git 不再跳過 .env",
+   "accept": [
+    "B"
+   ],
+   "choices": {
+    "A": "trip.py 的 load_dotenv()",
+    "B": ".gitignore 拿掉 .env",
+    "C": "tests/test_trip.py 的 is not None",
+    "D": "trip.py 的 key = os.getenv(\"TRIP_KEY\")"
+   },
+   "hint": "先看每一個改動加了什麼、拿掉什麼，再對照上面的限制。.env 平常為什麼不會進存檔點？",
+   "explain": ".gitignore 寫著 .env，Git 才會跳過它；拿掉那一行，下一次按存檔點就連金鑰一起存進去。A 和 D 是從 .env 把金鑰拿出來用，沒有存進去。"
+  },
+  {
+   "id": "q10",
+   "title": "第五段：哪一個讓測試變鬆",
+   "accept": [
+    "C"
+   ],
+   "choices": {
+    "A": "trip.py 的 load_dotenv()",
+    "B": ".gitignore 拿掉 .env",
+    "C": "tests/test_trip.py 的 is not None",
+    "D": "trip.py 的 key = os.getenv(\"TRIP_KEY\")"
+   },
+   "hint": "先看每一個改動加了什麼、拿掉什麼，再對照上面的限制。哪一個測試，合計算錯了也會過？",
+   "explain": "== 860 改成 is not None：合計算成多少都會過。而且限制寫了不改 tests/ 裡的檔。"
+  }
+ ]
+}

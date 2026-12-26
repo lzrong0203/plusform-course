@@ -1,6 +1,6 @@
 {
  "_說明": "由 site/build.py sync 從製作專案產生（只收已公開的課），手改會被蓋掉。",
- "synced_at": "2026-12-26T10:03+08:00",
+ "synced_at": "2026-12-26T15:07+08:00",
  "lessons": {
   "0-0": {
    "youtube_id": "WXXZDcxTIgI",
@@ -706,8 +706,8 @@
     ],
     "stations": "影片裡有七個思考站：出現「思考站」或「換你做」的時候可以按暫停，想好、做完再回來看答案。",
     "before": "在課程資料夾打 git pull，再打 uv run check.py start 1-10，把作業複製到帳本的 lessons/1-10。第一次看這門課：課程資料夾和帳本在 0-5 到 0-7 建好（從 0-1 課程導覽開始看最完整）。",
-    "cheatsheet": "while 條件: 下一行往右縮四格，條件成立就一直做；算跑幾次，把每一圈開始時的數字寫下來，看哪一次條件不成立。像這種靠條件停下來的 while，寫完先找一找，哪一行會讓條件變成不成立；自己跑到停不下來，按 Control C（Windows 是 Ctrl+C）。while True: 靠 break 停；break 整個迴圈結束，continue 只跳過這一圈、回到 while。帶我寫：每一步自己先說要做什麼，家教才給這一步的寫法；說不出來的那一步，就是還不會的地方。迴圈跑幾次、果凍兔的版本打 120 會怎樣、count 加 1 放哪裡、第一筆就打 q 印出什麼、空白的一行放哪裡才測得到，影片裡都先猜再看。",
-    "windows": "指令在 Git Bash 照打（安裝見 0-W），⌘ 換成 Ctrl；停下程式一樣按 Ctrl+C（2026-11-15 在 Windows 11 虛擬機的 Git Bash 實測過，細節在補充）。",
+    "cheatsheet": "while 條件: 下一行往右縮四格，條件成立就一直做；算跑幾次，把每一圈開始時的數字寫下來，看哪一次條件不成立。像這種靠條件停下來的 while，寫完先找一找，哪一行會讓條件變成不成立；自己跑到停不下來，按 Control C（Windows 是 Ctrl+C）。while True: 靠 break 停；break 整個迴圈結束，continue 只跳過這一圈、回到 while。帶我寫：每一步自己先說要做什麼，家教才給這一步的寫法；說不出來的那一步，就是還不會的地方。測「空白」是直接按 Enter，不要按空白鍵；q 要打小寫。",
+    "windows": "指令在 Git Bash 照打（安裝見 0-W），⌘ 換成 Ctrl；停下程式一樣按 Ctrl+C；VS Code 裡沒停就再按一次（剛才選到字，變成複製）。",
     "sources": "Python 3.13 官方文件（Language Reference 8.2 while 陳述式、官方教學 4.4 break 和 continue、KeyboardInterrupt）。影片裡的輸出都是用 Python 3.13 實際跑出來的。"
    }
   },
@@ -770,7 +770,8 @@
      "一、第①圈：range.txt 先不要跑，用眼睛追 4 題；week.py 算一週一共多少、超過預算 150 元的天數、最多的一天（自己寫，不要用 max；check 會把 week 換成別的七個數字再跑一次）；number.py 用 enumerate 從第 1 天開始編號；table.py 印 7 天 × 3 餐的預算表；parsons.py 是拼圖：五行被打亂了，只能搬動和縮排，排回去要印出第 1 餐到第 9 餐。",
      "二、第②圈：請家教出三題「這個迴圈印幾行」、先不要給答案，在紙上追完再貼回去，記在 tutor.md（自評）；trace_quiz.txt 三題。",
      "三、第③圈：facts.txt 先別跑程式，寫下預算表應該有幾列、第 3 天晚餐那格是多少，三個壞版本都要抓到。",
-     "做完回到課程資料夾打 uv run check.py 1-11。"
+     "做完回到課程資料夾打 uv run check.py 1-11。",
+     "找最大值從 0 開始，是因為花費都大於 0；有負數就要從第一個數字開始。一天預算 150 和後面三餐 330 是兩個分開的例子。"
     ],
     "stations": "影片裡有七個思考站：出現「思考站」或「換你做」的時候可以按暫停，想好、做完再回來看答案。",
     "before": "在課程資料夾打 git pull，再打 uv run check.py start 1-11，把作業複製到帳本的 lessons/1-11。第一次看這門課：課程資料夾和帳本在 0-5 到 0-7 建好（從 0-1 課程導覽開始看最完整）。",
@@ -964,7 +965,9 @@
      "一、第①圈：predict.txt 先不要跑，預測 4 題；record.py 用一行拆包把一筆帳拆成三個名字；swap.py 用一行把 a 和 b 交換；kinds.py 用 set 算 11 月有幾種分類，再用交集、差集找兩個月都有的、只有 11 月有的，用 sorted 排好（三支都會被 check 換成別的資料再跑一次）。",
      "二、第②圈：請家教考你一筆帳該用 tuple 還是 list、一次一題、先不要給答案，記在 tutor.md（自評）；set_quiz.txt 四題，都是 set 的順序。",
      "三、第③圈：checks_months.py 用註解寫下要求、用 assert 寫下一定要成立的事，呼叫課程寫好的 both_months()，三個壞版本都要抓到。",
-     "做完回到課程資料夾打 uv run check.py 1-14。"
+     "做完回到課程資料夾打 uv run check.py 1-14。",
+     "自己跑 dates.py，有時兩次剛好一樣，或剛好照日期排好，不是你做錯：多跑幾次，就會看到順序在變。",
+     "打字時 VS Code 跳出一個小清單，按 Enter 會選到清單裡的字：先按 Esc 關掉，再按 Enter 換行。"
     ],
     "stations": "影片裡有七個思考站：出現「思考站」或「換你做」的時候可以按暫停，想好、做完再回來看答案。",
     "before": "在課程資料夾打 git pull，再打 uv run check.py start 1-14，把作業複製到帳本的 lessons/1-14。第一次看這門課：課程資料夾和帳本在 0-5 到 0-7 建好（從 0-1 課程導覽開始看最完整）。",
@@ -1032,7 +1035,9 @@
      "一、第①圈：predict.txt 先不要跑，預測 5 題；totals.py 用 get(kind, 0) 算各分類的小計和筆數；light.py 把預算燈號改成 dict 對照表（check 會在 limits 裡多加一燈再跑）。",
      "二、第②圈：請家教帶你寫各分類占了幾 %，每一步你先說、先寫，程式放 percent.py、過程記在 lead.md（自評）；dict_quiz.txt 三題。",
      "三、第③圈：checks_share.py 用註解和 assert 寫下需求，呼叫課程寫好的 shares()，三個壞版本都要抓到；需求卡第 4 條那一行在正確版上不成立時，判斷問題出在哪裡、照 check 的提示處理，再寫 req_fix.txt。",
-     "做完回到課程資料夾打 uv run check.py 1-15。"
+     "做完回到課程資料夾打 uv run check.py 1-15。",
+     "標好「# 需求有問題」以後，自己跑 checks_share.py 還是會跳 AssertionError，這是正常的：那個標記只給 check 看。不用改數字，直接打 uv run check.py 1-15。",
+     "15 分 12 秒 的 53.4 + 33.3 + 13.3，用 Python 直接加會印 99.99999999999999，是 1-3 學過的浮點誤差，不是算錯。"
     ],
     "stations": "影片裡有七個思考站：出現「思考站」或「換你做」的時候可以按暫停，想好、做完再回來看答案。",
     "before": "在課程資料夾打 git pull，再打 uv run check.py start 1-15，把作業複製到帳本的 lessons/1-15。第一次看這門課：課程資料夾和帳本在 0-5 到 0-7 建好（從 0-1 課程導覽開始看最完整）。",
@@ -1100,7 +1105,8 @@
      "一、第①圈：predict.txt 先不要跑，預測 3 題；ids.py 用 is 和兩個等號印出三行；ledgers.py 把果凍兔的兩本帳本分開（兩支都會被 check 換掉一行再跑一次）。",
      "二、第②圈：請家教考你「最後 a 是什麼」、每一題先用文字畫圖，記在 tutor.md（自評）；final_a.txt 四題。",
      "三、第③圈：先在 checks_budget.py 寫一條 assert，證明 budget.py 算錯了；再修好 budget.py，讓同一條 assert 成立。",
-     "做完回到課程資料夾打 uv run check.py 1-16。"
+     "做完回到課程資料夾打 uv run check.py 1-16。",
+     "12 分 42 秒 錯誤訊息裡的 line 21，是錄影那份檔的行號；你照畫面把 assert 寫在第 4 行，看到的會是 line 4。"
     ],
     "stations": "影片裡有七個思考站：出現「思考站」或「換你做」的時候可以按暫停，想好、做完再回來看答案。",
     "before": "在課程資料夾打 git pull，再打 uv run check.py start 1-16，把作業複製到帳本的 lessons/1-16。第一次看這門課：課程資料夾和帳本在 0-5 到 0-7 建好（從 0-1 課程導覽開始看最完整）。",
@@ -1115,7 +1121,7 @@
    "duration_s": 865.53,
    "yt_title": "Python 推導式教學：AI 最愛的一行寫法怎麼看懂？list comprehension、zip、改回迴圈｜AI 時代的 Python 零基礎課 1-17",
    "desc": {
-    "intro": "Python 推導式教學：AI 寫的程式裡可能會出現 [a - 20 for a in amounts] 這種一行的寫法，看不懂怎麼辦？這一課學 Python 的推導式和 zip：推導式就是「先做一個空的 list，再用迴圈一筆一筆 append」折成一行。讀的時候先看中間的 for，再看後面的 if，最後看最前面放進去的是什麼；改回迴圈時 for、if 各寫一行、行尾補上冒號，最前面那一段變成 append 的括號裡，再用同一條 assert 確認兩種寫法結果一樣。zip 把兩串資料一格一格配成一對一對（日期和金額）；兩串不一樣長的時候會怎樣，影片裡先猜再跑。enumerate 也是一對一對：編號和值。第②圈請 AI 家教把你的迴圈改精簡，每一行都要用自己的話解釋，解釋不出來的就不收：熊說 d 是第幾天的編號，家教卻說他解釋錯了，它說得對嗎？第③圈反過來，用白話描述一支報表程式，交給聊天版 AI 照著寫，再用測試驗收：三段白話描述，哪一段對得上它？",
+    "intro": "Python 推導式教學：AI 寫的程式裡可能會出現 [a - 20 for a in amounts] 這種一行的寫法，看不懂怎麼辦？這一課學 Python 的推導式和 zip：推導式就是「先做一個空的 list，再用迴圈一筆一筆 append」折成一行。看不懂就改回迴圈，再用同一條 assert 確認兩種寫法結果一樣。zip 把兩串資料一格一格配成一對一對（日期和金額）；兩串不一樣長的時候會怎樣，影片裡先猜再跑。enumerate 也是一對一對：編號和值。第②圈請 AI 家教把你的迴圈改精簡，每一行都要用自己的話解釋，解釋不出來的就不收：熊說 d 是第幾天的編號，家教卻說他解釋錯了，它說得對嗎？第③圈反過來，用白話描述一支報表程式，交給聊天版 AI 照著寫，再用測試驗收：三段白話描述，哪一段對得上它？",
     "chapters": [
      [
       0,
@@ -1168,11 +1174,13 @@
      "一、第①圈：predict.txt 先不要跑，預測 3 題；convert.py 三段迴圈改成推導式、一段推導式改回迴圈，用 assert 確認一樣；pairs.py 用 zip 把日期和金額配對、一天印一行（兩支都會被 check 換掉資料再跑一次）。",
      "二、第②圈：請家教把你的迴圈改精簡，每一行用自己的話解釋，記在 tutor.md（自評）；short_quiz.txt 四題。",
      "三、第③圈（兩條選一條）：有 AI 帳號的，讀懂 report.py、在 describe.md 用白話描述它，貼給免費的聊天版 AI 寫程式，把程式貼進 answer.py，check 只跑測試（換三組資料，印出來要跟 report.py 一樣）；沒有帳號的，做 describe_quiz.txt 三題。",
-     "做完回到課程資料夾打 uv run check.py 1-17。"
+     "做完回到課程資料夾打 uv run check.py 1-17。",
+     "更正：1 分 24 秒說「空的 list 加迴圈 append」在 1-13 學過，不對。1-13 只教 append，迴圈是 1-11 教的，合起來用是這一課才開始。沒印象很正常，從 cut.py 看就會。",
+     "11 分 34 秒的四筆沒有剛好 100 元的，照 A 或 B 寫，印出來會一樣。把一筆改成 100 再跑，就看得出差別。"
     ],
     "stations": "影片裡有六個思考站：出現「思考站」或「換你做」的時候可以按暫停，想好、做完再回來看答案。",
     "before": "在課程資料夾打 git pull，再打 uv run check.py start 1-17，把作業複製到帳本的 lessons/1-17。第一次看這門課：課程資料夾和帳本在 0-5 到 0-7 建好（從 0-1 課程導覽開始看最完整）。",
-    "cheatsheet": "[放進去的東西 for 名字 in 一串 if 條件]＝先做空的 list、for、if、append。看不懂就翻成白話、改回迴圈，用同一條 assert 確認一樣。for d, a in zip(dates, amounts) 把兩串一格一格配成一對一對、拆成兩個名字；enumerate(…, start=1) 編號從 1 開始。AI 改寫的程式，每一行都要能用自己的話解釋，不確定的東西印出來看最準。描述程式要寫到別人照做就一模一樣（100 算不算、一行印什麼）。折價券印出什麼、zip 印幾行、家教說得對不對、哪一段描述對得上，影片裡都先猜再看。",
+    "cheatsheet": "[放進去的東西 for 名字 in 一串 if 條件]＝先做空的 list、for、if、append。看不懂就翻成白話、改回迴圈，用同一條 assert 確認一樣。for d, a in zip(dates, amounts) 把兩串一格一格配成一對一對、拆成兩個名字；enumerate(…, start=1) 編號從 1 開始。AI 改寫的程式，每一行都要能用自己的話解釋。",
     "windows": "指令在 Git Bash 照打（安裝見 0-W），⌘ 換成 Ctrl。",
     "sources": "Python 3.13 官方文件（官方教學 5.1.3 List Comprehensions、5.6 Looping Techniques、內建函式 zip()、enumerate()）。影片裡的輸出都是用 Python 3.13 實際跑出來的。"
    }
@@ -1231,11 +1239,13 @@
      "一、第①圈：predict.txt 先不要跑，預測 3 題；total.py 把重複的加總包成函式 total，用 return 交回（check 會直接呼叫你的 total）；add.py 寫 add_entry，把一筆記進帳本。",
      "二、第②圈：請家教審你的函式名稱和拆法，記在 tutor.md（自評）；names_quiz.txt 四題。",
      "三、第③圈：在 by_category.py 的 docstring 寫輸入、輸出、例子，在 checks_by_category.py 寫至少 3 條 assert；函式內容貼給 AI 寫，沒有 AI 帳號的抄課程資料夾的 lessons/1-18/frozen/by_category.py（影片裡 AI 寫的那一份）。你的 assert 要抓到課程藏的 3 個 AI 寫錯的版本。",
-     "做完回到課程資料夾打 uv run check.py 1-18。"
+     "做完回到課程資料夾打 uv run check.py 1-18。",
+     "貼 AI 的函式：只貼 docstring 下面那幾行（縮排照留），不要整個再貼一次；有兩個 def，check 會說沒有 return。",
+     "months.py 是熊的示範檔，作業資料夾沒有；想跟著打，自己新增一個。"
     ],
     "stations": "影片裡有六個思考站：出現「思考站」或「換你做」的時候可以按暫停，想好、做完再回來看答案。",
     "before": "在課程資料夾打 git pull，再打 uv run check.py start 1-18，把作業複製到帳本的 lessons/1-18。第一次看這門課：課程資料夾和帳本在 0-5 到 0-7 建好（從 0-1 課程導覽開始看最完整）。",
-    "cheatsheet": "def 名字(參數): 下面縮排的是函式內容，叫到名字才會跑。呼叫的時候開一個小框，參數接住交進來的東西；return 值＝把值交回呼叫的地方，跑完小框就收起來。docstring 寫在 def 下面第一行、三個引號：一句話說做什麼，再寫輸入、輸出、例子；help(函式) 會印出來。交給 AI 寫的函式，先寫好名字、docstring 和 assert，對不對交給測試。果凍兔的 total 印出什麼、add_entry 之後 nov 是什麼、家教說得對不對、哪一條 assert 抓得到 AI 寫錯的版本，影片裡都先猜再看。",
+    "cheatsheet": "def 名字(參數): 下面縮排的是函式內容，叫到名字才會跑。呼叫的時候開一個小框，參數接住交進來的東西；return 值＝把值交回呼叫的地方，跑完小框就收起來。docstring 寫在 def 下面第一行、三個引號：一句話說做什麼，再寫輸入、輸出、例子；help(函式) 會印出來（停住就按 q 離開）。交給 AI 寫的函式，先寫好名字、docstring 和 assert，對不對交給測試。果凍兔的 total 印出什麼、add_entry 之後 nov 是什麼、家教說得對不對、哪一條 assert 抓得到 AI 寫錯的版本，影片裡都先猜再看。",
     "windows": "指令在 Git Bash 照打（安裝見 0-W），⌘ 換成 Ctrl。",
     "sources": "Python 3.13 官方文件（官方教學 4.8 Defining Functions、4.9.7 Documentation Strings、內建函式 help()）、PEP 257（docstring 慣例）。影片裡的輸出都是用 Python 3.13 實際跑出來的。"
    }
@@ -1299,7 +1309,9 @@
      "一、第①圈：scope.txt 範圍題 5 題，先不要跑；add_entry.py 照影片裡官方教學的寫法改好；split.py 照寫好的五個函式名字和說明，把 report_long.py 六十多行的月報表拆開，跑出來要一模一樣。",
      "二、第②圈：請家教解釋你踩到的範圍錯誤，再出一題同類型的考它，記在 tutor.md。",
      "三、第③圈：在 over_limit.py 的 docstring 寫輸入、輸出、例子，在 checks_over_limit.py 寫至少 3 條 assert；函式內容貼給 AI 寫，沒有 AI 帳號的抄課程資料夾的 lessons/1-19/frozen/over_limit.py（影片裡 AI 寫的那一份）。你的 assert 要抓到課程藏的 3 個 AI 寫錯的版本。",
-     "做完回到課程資料夾打 uv run check.py 1-19。"
+     "做完回到課程資料夾打 uv run check.py 1-19。",
+     "函式裡有「名字 = …」，那個名字整個函式都算框裡的；只讀的才到外面找。result.append(…) 不是給值，是改外面那個 list 的內容，所以外面會變。",
+     "只複製 result 到 return 那幾行時，第一行前面的四個空格也要選到；沒選到會出現 IndentationError，在第一行前面補四個空格就好。"
     ],
     "stations": "影片裡有六個思考站：出現「思考站」或「換你做」的時候可以按暫停，想好、做完再回來看答案。",
     "before": "在課程資料夾打 git pull，再打 uv run check.py start 1-19，把作業複製到帳本的 lessons/1-19。第一次看這門課：課程資料夾和帳本在 0-5 到 0-7 建好（從 0-1 課程導覽開始看最完整）。",
@@ -1357,7 +1369,8 @@
      "一、trace.txt 追蹤表 6 題（先在紙上畫追蹤表），total.py 寫果凍兔三筆花費的合計（印出：今天花了 205 元）。",
      "二、ai_review.txt 判斷 4 則 AI 意見（採用、不採用、要查證）；record.md 寫你的第一張判讀紀錄（自評，不對答案）。",
      "三、expected.txt 照需求卡寫果凍兔收據的預期輸出（六行，一個空格都要一樣），抓出 AI 交的三個壞版本。",
-     "寫好存檔，回到課程資料夾打 uv run check.py 1-2 對答案。"
+     "寫好存檔，回到課程資料夾打 uv run check.py 1-2 對答案。",
+     "9 分 4 秒 熊打進 expected.txt 的六行是熊的收據，看就好。你的 expected.txt 要寫果凍兔的那一份：錢包本來有 300 元，果汁 50 元、晚餐 130 元、捷運 25 元。"
     ],
     "stations": "影片裡有五個思考站：出現「思考站」或「換你做」的卡片時可以按暫停，想好、做完再回來看答案。",
     "windows": "指令在 Git Bash 照打；VS Code 裡 ⌘ 換成 Ctrl。"
@@ -1481,7 +1494,9 @@
      "一、第①圈：把 main.py 裡的 total、fmt 搬到 money.py（剪下、不是複製），main.py 改成 from money import fmt, total；money.py 最下面的三行檢查放進 if __name__ == \"__main__\": 下面；main.py 填好兩個格式碼，印出合計、本月（你跑的那一天）、11 3。兩個檔要在同一個資料夾。",
      "二、第②圈：問家教 %Y-%m-%d 的意思、寫成大寫 %M 會怎樣，再自己對照官方文件，記在 tutor.md；docs.txt 查官方文件 3 題（每題附網址）。",
      "三、第③圈：imports.txt 3 題：三個 import 哪一個是編的、ModuleNotFoundError 代表什麼、查不到怎麼辦。",
-     "做完回到課程資料夾打 uv run check.py 1-21。"
+     "做完回到課程資料夾打 uv run check.py 1-21。",
+     "更正：13 分 43 秒說 4-8 才講，其實 2-2 就教怎麼查套件：https://youtu.be/F-ohKkfwc3A",
+     "12 分 9 秒的 money 是熊自己寫的檔；PyPI 上同名的 money 是別人的，不要裝。"
     ],
     "stations": "影片裡有六個思考站：出現「思考站」或「換你做」的時候可以按暫停，想好、做完再回來看答案。",
     "before": "在課程資料夾打 git pull，再打 uv run check.py start 1-21，把作業複製到帳本的 lessons/1-21。第一次看這門課：課程資料夾和帳本在 0-5 到 0-7 建好（從 0-1 課程導覽開始看最完整）。",
@@ -1543,7 +1558,9 @@
      "一、第①圈：predict.txt 3 題，先不要跑；先跑一次 money.py 讀 Traceback，再在 to_yuan 加上「負數就 raise ValueError，訊息裡放進那個值」；add.py 用 try、except ValueError、else 改寫，打一百、-35、120 都不會當掉。",
      "二、第②圈：拿 AI「一個 except: 全部接住」的建議（起點檔 ai_bare.py）問家教，記在 tutor.md；bare.txt 3 題。",
      "三、第③圈：在 checks_money.py 用 try 寫至少 3 條檢查（一般的金額、看不懂的要丟 ValueError、負數要丟 ValueError 而且訊息裡有那個值），抓到課程藏的 3 個 AI 寫錯的版本。",
-     "做完回到課程資料夾打 uv run check.py 1-22。"
+     "做完回到課程資料夾打 uv run check.py 1-22。",
+     "想跟影片一樣試 -35：把 money.py 最後一行的 \"一百\" 換成 \"-35\" 再跑。",
+     "Windows 按 Ctrl+C 不一定會印出 ^C，又問一次金額就對了。"
     ],
     "stations": "影片裡有六個思考站：出現「思考站」或「換你做」的時候可以按暫停，想好、做完再回來看答案。",
     "before": "在課程資料夾打 git pull，再打 uv run check.py start 1-22，把作業複製到帳本的 lessons/1-22。第一次看這門課：課程資料夾和帳本在 0-5 到 0-7 建好（從 0-1 課程導覽開始看最完整）。",
@@ -1616,7 +1633,9 @@
      "一、第①圈：predict.txt 先猜 3 題（w 和 a 差在哪、檔案會跑到哪裡）；save.py 用 with open 把三筆帳寫進 ledger.txt，read.py 讀回來印出三筆和合計 315 元；兩個檔的 p 照第①圈最後的寫法改好，從帳本資料夾和 lessons/1-23 各跑一次。",
      "二、第②圈：請家教問你 with 和關檔的問題，它要你試的自己跑跑看，記在 tutor.md；close.txt 3 題。",
      "三、第③圈：checks_store.py 寫來回測試（存了再讀回來要一模一樣），抓出課程藏的 3 個 AI 寫錯的版本；備註有逗號那一條，照影片的做法在行尾加註解記下來（寫法在 README）。",
-     "做完回到課程資料夾打 uv run check.py 1-23。check 在暫存資料夾跑你的程式，不會動你帳本裡真的 ledger.txt。"
+     "做完回到課程資料夾打 uv run check.py 1-23。",
+     "在 lessons/1-23 跑完，打 cd ../.. 回到帳本資料夾，再打後面的指令。",
+     "帳本最上層如果還留著舊的 ledger.txt，可以刪掉，只看 lessons/1-23 裡那個。check 在暫存資料夾跑你的程式，不會動你帳本裡真的 ledger.txt。"
     ],
     "stations": "影片裡有六個思考站：出現「思考站」或「換你做」的時候可以按暫停，想好、做完再回來看答案。",
     "before": "在課程資料夾打 git pull，再打 uv run check.py start 1-23，把作業複製到帳本的 lessons/1-23。第一次看這門課：課程資料夾和帳本在 0-5 到 0-7 建好（從 0-1 課程導覽開始看最完整）。",
@@ -1683,6 +1702,8 @@
      "一、第①圈：predict.txt 先猜 3 題（少給欄位、沒有 @dataclass 的 ==、兩個物件各有各的屬性）；entry.py 在註解下面寫 @dataclass 的 class Entry，三個欄位照順序，跑起來印出三行。",
      "二、第②圈：照 tutor.md 跟家教用帶我寫一起寫 ledger.py 的 Ledger（entries、add、total），每一步你先說、先寫，記在 tutor.md。",
      "三、第③圈：checks_ledger.py 用 assert 驗收 biggest，抓出課程藏的 3 個 AI 寫錯的版本；再讀 AI 交回的 ledger_ai.py，在 review.txt 判斷收不收（3 題）。",
+     "檢查「空的帳本」要用一本還沒加帳的：寫在 book = Ledger() 的下一行；寫在檔案最下面，會跳 AssertionError。",
+     "影片的 try.py 先用文字 \"午餐\" 代替一筆帳、只印筆數；換成真的 Entry 跑，b 一樣會多一筆。",
      "做完回到課程資料夾打 uv run check.py 1-24。"
     ],
     "stations": "影片裡有六個思考站：出現「思考站」或「換你做」的時候可以按暫停，想好、做完再回來看答案。",
@@ -1745,6 +1766,7 @@
      "一、第①圈：在 report.py 設中斷點，用 F5、F10、F11 走到 dates.py，看變數面板和呼叫堆疊；用 F12 和尋找所有參考找出 PAY_DAY 在哪裡被改；debug.txt 4 題。",
      "二、第②圈：只指著一行問家教「這一行在做什麼」，再用 debugger 對照，記在 tutor.md；ask.txt 3 題。",
      "三、第③圈：用 Markdown 寫 bug_report.md（重現步驟、預期、實際，最下面有自評表）；report.py 第 4 行改用課程的修正版 dates_fixed.py，照你的重現步驟跑一次；把重現步驟寫成 checks_dates.py，抓出課程藏的 3 個 AI 修錯的版本。",
+     "思考站真的按了 F10，回不到第九行：按 Shift+F5 結束，點回 report.py，重按 F5，再按兩次 F10。",
      "做完回到課程資料夾打 uv run check.py 1-25。"
     ],
     "stations": "影片裡有六個思考站：出現「思考站」或「換你做」的時候可以按暫停，想好、做完再回來看答案。",
@@ -1811,7 +1833,9 @@
      "一、第①圈：關掉 AI 讀 old_ledger.py，在紙上畫呼叫圖，read.txt 答 10 題；再照 add 的樣子加上 delete 指令（delete 2 刪掉 show 印的第 2 筆，存回檔案）。",
      "二、第②圈：請家教挑最難懂的三段，各出一題「這段在做什麼」考你，先自己答、答錯的回 VS Code 對照，記在 tutor.md。",
      "三、第③圈：checks_delete.py 用 assert 驗收 AI 交回的 delete_entry（刪除前要先確認、編號不在範圍要丟 ValueError），抓出課程藏的 3 個寫錯的版本。",
-     "做完回到課程資料夾打 uv run check.py 1-26。"
+     "做完回到課程資料夾打 uv run check.py 1-26。",
+     "delete 2 會真的改到 old_ledger.txt，再跑一次只剩兩筆，不是壞掉。想重來，用 VS Code 打開它，改回 11/03 午餐 120、11/04 公車 15、11/05 晚餐 180 三行，存檔再跑。",
+     "編號打太大（例如 delete 9）會跳 IndexError、程式停掉：是這一版還沒檢查編號，不是你寫錯。"
     ],
     "stations": "影片裡有七個思考站：出現「思考站」或「換你做」的時候可以按暫停，想好、做完再回來看答案。",
     "before": "在課程資料夾打 git pull，再打 uv run check.py start 1-26，把作業複製到帳本的 lessons/1-26。第一次看這門課：課程資料夾和帳本在 0-5 到 0-7 建好（從 0-1 課程導覽開始看最完整）。",
@@ -1936,7 +1960,8 @@
      "一、第①圈：types.txt 猜 4 題型別；entry.py 寫帳本的一筆帳（金額用整數 int、備註用文字 str、還沒填的發票號碼用 None），寫完跑 uv run lessons/1-3/entry.py。",
      "二、第②圈（自評）：請你的 AI 家教用記帳的例子解釋 0.1 + 0.2，讀完用自己的話寫三句貼回去，請它挑錯；它挑的，先對照需求和官方文件再決定改不改（步驟在 my_words.md）。",
      "三、第③圈：cases.txt 替轉換機寫 5 組案例，一行一組：左邊是丟進去的文字（加引號），右邊是應該變成的整數，例如 \"120\" → 120（箭頭在檔案裡打成減號加大於）。其中一組找一個連正確版都轉不了的金額，在行尾加 # 已知會當掉（1-22 學錯誤處理時再回來修）。",
-     "做完回到課程資料夾打 uv run check.py 1-3。"
+     "做完回到課程資料夾打 uv run check.py 1-3。",
+     "13 分 3 秒 說的 172 行，是記帳程式扣掉空行的行數；用 VS Code 打開會看到 221 行，是同一支。"
     ],
     "stations": "影片裡有六個思考站：出現「思考站」或「換你做」的時候可以按暫停，想好、做完再回來看答案。",
     "before": "上一課的帳本和課程資料夾。在課程資料夾打 git pull，再打 uv run check.py start 1-3，把作業複製到帳本的 lessons/1-3。",
@@ -1999,7 +2024,8 @@
      "一、第①圈：guess.txt 先猜 7 題（//、%、**、負數、先算哪一個）；split.py 算果凍兔四個人唱歌 1450 元，每人付多少、零頭幾元，最後一行驗算，寫完在帳本資料夾跑 uv run lessons/1-4/split.py。",
      "二、第②圈：ai_list.txt 判斷家教列的 4 種情況（要寫進需求卡／帳本不會發生／這一課先不做）；my_list.md 請你自己的家教列情況，這一件是自評。",
      "三、第③圈：cases.txt 替分帳機寫至少 4 組案例，一行一組：左邊是總金額，右邊照順序寫三個人各付多少，例如 1000 → 334, 333, 333（箭頭在檔案裡打成減號加大於）。三個壞版本都要抓到。",
-     "做完回到課程資料夾打 uv run check.py 1-4。"
+     "做完回到課程資料夾打 uv run check.py 1-4。",
+     "退款照同一套算，總額一定對，但每個人拿回的不一定等於當初付的。像 7 元付 3、2、2，退 7 元是拿回 2、2、3。這是這張需求卡定的規則；真的整筆退，照每個人當初付的退就好。"
     ],
     "stations": "影片裡有六個思考站：出現「思考站」或「換你做」的時候可以按暫停，想好、做完再回來看答案。",
     "cheatsheet": "/ 除出來是小數；// 除完只留整數，% 拿餘數，// 乘回去加上 % 一定等於原來的數；碰到負數怎麼取，影片裡先猜再跑。不確定先算哪一個，就加括號。分帳：每人先付 總額 // 3，零頭 總額 % 3 從第一個人開始一人多付 1 元，加起來剛好。round() 取最接近的整數，剛好一半時取偶數（round(2.5) 是 2）。",
@@ -2061,7 +2087,8 @@
      "一、第①圈：guess.txt 先猜 8 題（索引、負索引、切片、[::-1]、replace、startswith）；receipt.py 把「 2026-12-25 聖誕大餐 1280 」排成 12月25日 聖誕大餐 1,280元，寫完在帳本資料夾跑 uv run lessons/1-5/receipt.py。",
      "二、第②圈：ai_quiz.txt 判斷家教出的 5 題切片（3 題）；my_quiz.md 請你自己的家教出題、用 Python 對照，這一件是自評。",
      "三、第③圈：cases.txt 替拆帳機寫至少 6 組案例，一行一組：左邊是丟進去的一行（加引號），右邊是品項和金額，例如 \"午餐 120元\" → \"午餐\", 120（箭頭在檔案裡打成減號加大於）。三個壞版本都要抓到。",
-     "做完回到課程資料夾打 uv run check.py 1-5。"
+     "做完回到課程資料夾打 uv run check.py 1-5。",
+     "5 分 26 秒 的 int() 前面還沒細教，照打就好，1-6 細講。"
     ],
     "stations": "影片裡有六個思考站：出現「思考站」或「換你做」的時候可以按暫停，想好、做完再回來看答案。",
     "before": "在課程資料夾打 git pull，再打 uv run check.py start 1-5，把作業複製到帳本的 lessons/1-5。第一次看這門課：課程資料夾和帳本在 0-5 到 0-7 建好（從 0-1 課程導覽開始看最完整）。",
@@ -2124,7 +2151,9 @@
      "一、第①圈：guess.txt 先猜 8 題（len、int、float、input 交回什麼、int(\"12.5\") 會怎樣）；bill.py 用 input 問總金額和人數，印出每人付多少、零頭多少（總金額打 1450、4 個人 → 每人 362 元，零頭 2 元；打 1,450 也要收得下），寫完在帳本資料夾跑 uv run lessons/1-6/bill.py。",
      "二、第②圈：ai_ask.txt 判斷家教對 ValueError 的解釋（3 題）；my_ask.md 拿你自己的錯誤訊息，只問家教「是什麼意思」、自己修，這一件是自評。",
      "三、第③圈：inputs.txt 一行寫一個要打的字（照程式問的順序：品項、金額），expected.txt 寫它應該印出來的三行，三個壞版本都要抓到。",
-     "做完回到課程資料夾打 uv run check.py 1-6。"
+     "做完回到課程資料夾打 uv run check.py 1-6。",
+     "add.py 是熊自己寫的，起點檔沒有；想跟著打，在帳本的 lessons/1-6 新增 add.py，照 5 分 20 秒 那五行。",
+     "Windows 用 < 餵中文，前面要加 PYTHONUTF8=1：PYTHONUTF8=1 uv run add.py < inputs.txt，不然可能跳 UnicodeDecodeError（check.py 不用加）。"
     ],
     "stations": "影片裡有六個思考站：出現「思考站」或「換你做」的時候可以按暫停，想好、做完再回來看答案。",
     "before": "在課程資料夾打 git pull，再打 uv run check.py start 1-6，把作業複製到帳本的 lessons/1-6。第一次看這門課：課程資料夾和帳本在 0-5 到 0-7 建好（從 0-1 課程導覽開始看最完整）。",
@@ -2187,7 +2216,8 @@
      "一、第①圈：p1.py～p8.py 每支先猜、再跑（uv run lessons/1-7/p1.py）、再照錯誤訊息修好，印出註解寫的東西；match.txt 把 6 行錯誤訊息配上原因。",
      "二、第②圈：ai_help.txt 對照兩種求救（3 題）；my_help.md 拿你自己的錯誤訊息，照四樣東西問家教，這一件是自評。",
      "三、第③圈（計時，關掉 AI）：準備好了再到課程資料夾打 uv run check.py timer 1-7，它把 20 行的 shop.py 複製到帳本、開始計時；只靠錯誤訊息修好它。計時算到你最後一次存檔：只記錄、不扣分。",
-     "做完回到課程資料夾打 uv run check.py 1-7。"
+     "做完回到課程資料夾打 uv run check.py 1-7。",
+     "p4.py 在帳本的 lessons/1-7，不在課程資料夾。"
     ],
     "stations": "影片裡有六個思考站：出現「思考站」或「換你做」的時候可以按暫停，想好、做完再回來看答案。",
     "before": "在課程資料夾打 git pull，再打 uv run check.py start 1-7，影片裡的 p1.py～p8.py 和第③圈的 trip.py 會複製到帳本的 lessons/1-7，可以跟著跑。第一次看這門課：課程資料夾和帳本在 0-5 到 0-7 建好（從 0-1 課程導覽開始看最完整）。",
@@ -2259,7 +2289,7 @@
     ],
     "stations": "影片裡有六個思考站：出現「思考站」或「換你做」的時候可以按暫停，想好、做完再回來看答案。",
     "before": "在課程資料夾打 git pull，再打 uv run check.py start 1-8，把作業複製到帳本的 lessons/1-8。第一次看這門課：課程資料夾和帳本在 0-5 到 0-7 建好（從 0-1 課程導覽開始看最完整）。",
-    "cheatsheet": "比較的結果一定是 True 或 False。一個等號 = 是把右邊放進左邊，兩個等號 == 是問兩邊一樣嗎；input 交回的是字串，要跟數字比，先用 int 轉成整數。and 兩邊都成立才成立、or 有一邊成立就成立、not 反過來，not 先算再算 and。0、空字串、None 會被當成假；判斷是不是週末這種寫法，or 的兩邊都要寫完整的比較（day == \"六\" or day == \"日\"）。短路求值：and 的左邊已經是 False、or 的左邊已經是 True，右邊就不算，所以「budget 大於 0」要寫在 spent / budget 前面。assert 這件事＝這件事一定要成立：成立什麼都不印，不成立跳出 AssertionError，往上看是哪一行。熊的五條 assert 為什麼讓一個壞版本溜過去、要補哪一條，影片裡先猜再看。",
+    "cheatsheet": "比較的結果一定是 True 或 False。一個等號 = 是把右邊放進左邊，兩個等號 == 是問兩邊一樣嗎；input 交回的是字串，要跟數字比，先用 int 轉成整數。and 兩邊都成立才成立、or 有一邊成立就成立、not 反過來，not 先算再算 and。0、空字串、None 會被當成假；判斷是不是週末這種寫法，or 的兩邊都要寫完整的比較（day == \"六\" or day == \"日\"）。短路求值：and 的左邊已經是 False、or 的左邊已經是 True，右邊就不算，所以「budget 大於 0」要寫在 spent / budget 前面。assert 這件事＝這件事一定要成立：成立什麼都不印，不成立跳出 AssertionError，往上看是哪一行。2 分 28 秒 的 spend.py、6 分 37 秒 的 try_assert.py 是熊的練習檔，起點檔沒有，看示範就好。",
     "windows": "指令在 Git Bash 照打（安裝見 0-W），⌘ 換成 Ctrl，畫面一樣。",
     "sources": "Python 3.13 官方文件（Built-in Types 的 Truth Value Testing、Boolean Operations、Comparisons；Language Reference 的 Boolean operations 與 assert 陳述式；官方教學 5.7 深入了解條件）。影片裡的輸出都是用 Python 3.13 實際跑出來的。"
    }
@@ -2327,7 +2357,7 @@
     ],
     "stations": "影片裡有六個思考站：出現「思考站」或「換你做」的時候可以按暫停，想好、做完再回來看答案。",
     "before": "在課程資料夾打 git pull，再打 uv run check.py start 1-9，把作業複製到帳本的 lessons/1-9。第一次看這門課：課程資料夾和帳本在 0-5 到 0-7 建好（從 0-1 課程導覽開始看最完整）。",
-    "cheatsheet": "if 比較: 下一行往右縮四格，成立才做；else: 不成立才做；沒有縮排的那一行一定會做。elif 只有前面都不成立才會看，跟另外再寫一個 if 不一樣。寫完要拿剛好在邊界上、和超過邊界的數字各跑一次，看每一組印出來的燈號跟需求一不一樣。ratio 是小數：花 800、預算 1000，ratio 是 0.8，不是 80。AI 的建議先問「這條我學過嗎？證據是什麼？」：說得對、現在就能做的採用；要自己跑一次才知道的先查證；用到還沒學的先不採用、記下來。熊漏了哪一條 assert，影片裡先猜再看。",
+    "cheatsheet": "if 比較: 下一行往右縮四格，成立才做；else: 不成立才做；沒有縮排的那一行一定會做。elif 只有前面都不成立才會看，跟另外再寫一個 if 不一樣。寫完要拿剛好在邊界上、和超過邊界的數字各跑一次，看每一組印出來的燈號跟需求一不一樣。ratio 是小數：花 800、預算 1000，ratio 是 0.8，不是 80。AI 的建議先問「這條我學過嗎？證據是什麼？」：說得對、現在就能做的採用；要自己跑一次才知道的先查證；用到還沒學的先不採用、記下來。8 分 5 秒 家教說 1000 沒有名字，其實它已經叫 budget；要取名字的是 0.8。預算請打大於 0 的數字，打 0 會當掉。",
     "windows": "指令在 Git Bash 照打（安裝見 0-W），⌘ 換成 Ctrl，畫面一樣。",
     "sources": "Python 3.13 官方文件（Language Reference 8.1 if 陳述式、官方教學 4.1 if 陳述式與 3.2 縮排）。影片裡的輸出都是用 Python 3.13 實際跑出來的。"
    }
@@ -2780,6 +2810,108 @@
     "sources": "Python 3.13 官方文件（timeit、Dictionary displays、Value comparisons、sorted、max），2026-12-22 擷取。程式與測試在練習用的資料夾實際跑過（uv 0.13.8、Python 3.13.18、ruff 0.17.8、mypy 2.5.0、pytest 9.2.0）。影片裡的時間是課程的電腦量的，你跑出來的秒數會不一樣，看大概幾倍就好。兩種分帳寫法用十萬多組隨機帳比過，都結得清、都不超過人數減一筆；都不保證筆數真的最少（原因見 2-8）。"
    }
   },
+  "2-12": {
+   "youtube_id": "QItf9UMuRc4",
+   "published_at": "2026-12-26T15:00:00+08:00",
+   "duration_s": 712.8,
+   "yt_title": "Python 新手練習題：關掉 AI 60 分鐘，你修得好這支程式嗎？（第二級最後一關）｜AI 時代的 Python 零基礎課 2-12",
+   "desc": {
+    "intro": "Python 新手練習題（第二級最後一關）：關掉 AI 60 分鐘，pytest 的報告讀得懂嗎？寫錯的程式修得好嗎？第二級的總驗收分三部分。第一部分是考卷，關掉 AI，17 題過 14 題，影片裡先帶你練三題不在考卷裡的：讀報告、改程式、寫測試。第二部分交出帳本第二版，請 AI 審查，它說的每一個問題都自己先試過，再決定收不收。第三部分把「匯出十一月月報」交給 AI：十二個測試全過，合計卻多了 1,190 元，錢是從哪裡多出來的？需求單怎麼寫、做完怎麼驗收，才敢傳給家人？",
+    "chapters": [
+     [
+      0,
+      "0:00",
+      "這一課要解決的問題：AI 做的月報合計多了"
+     ],
+     [
+      46,
+      "0:46",
+      "這一課怎麼走：三部分"
+     ],
+     [
+      81,
+      "1:21",
+      "第一部分 考卷：關掉 AI 60 分鐘"
+     ],
+     [
+      118,
+      "1:58",
+      "第一部分 練讀 pytest 的報告"
+     ],
+     [
+      173,
+      "2:53",
+      "第一部分 練改程式"
+     ],
+     [
+      217,
+      "3:37",
+      "第一部分 練寫測試"
+     ],
+     [
+      261,
+      "4:21",
+      "第一部分 對答案、矯正包、卷 B"
+     ],
+     [
+      291,
+      "4:51",
+      "第二部分 帳本第二版"
+     ],
+     [
+      313,
+      "5:13",
+      "第二部分 AI 說的問題，自己先試一次"
+     ],
+     [
+      373,
+      "6:13",
+      "第二部分 收不收，寫進 REVIEW.md"
+     ],
+     [
+      416,
+      "6:56",
+      "第三部分 只講一句話交給 AI"
+     ],
+     [
+      441,
+      "7:21",
+      "第三部分 再匯出一次十一月"
+     ],
+     [
+      494,
+      "8:14",
+      "第三部分 需求單和三個測試"
+     ],
+     [
+      551,
+      "9:11",
+      "第三部分 保留題驗收"
+     ],
+     [
+      625,
+      "10:25",
+      "升級與作業"
+     ],
+     [
+      667,
+      "11:07",
+      "技能樹與下一級"
+     ]
+    ],
+    "homework_heading": "作業（完整步驟在課程資料夾的 lessons/2-12/README.md，三部分可以分幾天做）",
+    "homework": [
+     "第一部分 考卷（關掉 AI，參考 60 分鐘，只記錄）：read.txt 讀報告 10 題、fix.py 修程式 4 題、test_gift.py 寫測試 3 題。寫好回到課程資料夾打 uv run check.py 2-12，就是交卷；成績照第一次交卷算，14 題以上算過，之後再打是訂正。",
+     "第二部分 帳本第二版（自評，不擋升級）：交卷以後，把 2-10 的帳本複製到 lessons/2-12/v2，請 AI 只看不改、列出問題；挑兩個自己試過，寫進 REVIEW.md（收不收、為什麼），再挑一個函式講 3 分鐘。",
+     "第三部分 匯出月報：寫需求單.md 和三個測試，交給 AI 加上 export，再用課程準備的七份帳驗收。沒開 GitHub 帳號的，用課程放好的 ledger_ai.py 照樣驗收。",
+     "每一部分做完，都打 uv run check.py 2-12。第一、三部分都過，再加上練習滿 14 天，就升級。"
+    ],
+    "stations": "影片裡有六個思考站：出現「思考站」或「換你做」的時候可以按暫停，想好、做完再回來看答案。片中的練習題都不在作答檔裡。",
+    "before": "要有做到 2-11 的帳本（~/code/ledger，已經裝好 pytest、ruff、mypy）和用 git clone 下載的課程資料夾。在課程資料夾打 git pull，再打 uv run check.py start 2-12，把作答檔複製到帳本的 lessons/2-12。第一次看這門課：課程資料夾和帳本在 0-5 到 0-7 建好（從 0-1 課程導覽開始看最完整）。",
+    "windows": "指令在 Git Bash 照打（安裝見 0-W），⌘ 換成 Ctrl。",
+    "sources": "Python 3.13 官方文件（csv、codecs 的 utf-8-sig）與微軟的說明（Opening CSV UTF-8 files correctly in Excel），2026-12-22 擷取；檔案開頭的記號課程用程式檢查過，沒有真的用 Excel 打開。考卷的比例參考 UCSD 團隊一門入門課（CS1-LLM）的期末考配分（Vadaparty 等人，2024；https://arxiv.org/abs/2406.15379）。程式與測試在練習用的資料夾實際跑過（uv 0.13.8、Python 3.13.18、ruff 0.17.8、mypy 2.5.0、pytest 9.2.0）。"
+   }
+  },
   "2-2": {
    "youtube_id": "F-ohKkfwc3A",
    "published_at": "2026-12-09T01:06:00+08:00",
@@ -3059,13 +3191,13 @@
     "homework": [
      "一、第①圈：import_csv.py 先寫 CREATE TABLE，再把 f-string 拼的 INSERT 改成用問號交值；q1.sql 用 WHERE 挑出餐飲、q2.sql 用 GROUP BY 查本月各分類合計（要跟 csv_totals.py 一樣）；sql.txt 三題。",
      "二、第②圈：請家教解釋一條 SQL（先自己猜），先把 tiny.sql 的資料補到五筆（其中一筆金額寫 NULL），自己跑一次驗證；null.txt 三題、寫 verify.md。",
-     "三、第③圈：先在 tests/test_db.py 手算 11 月各分類的合計，按存檔點，再請 Copilot 的 agent 寫 db_report.py（沒有 GitHub 帳號：在帳本打 cp lessons/2-5/ai_db_report.py lessons/2-5/db_report.py，用課程固定的 AI 版本）；uv run pytest lessons/2-5 驗收，改到全過，寫 decision.md，收了再按一個存檔點。",
+     "三、第③圈：先在 tests/test_db.py 手算 11 月各分類的合計，按存檔點，再請 Copilot 的 agent 寫 db_report.py（沒有 GitHub 帳號：在帳本打 cp lessons/2-5/ai_db_report.py lessons/2-5/db_report.py，用課程固定的 AI 版本。已經用 Copilot 寫好的，15 分 38 秒 那行 cp 不用打，會蓋掉你寫的）；uv run pytest lessons/2-5 驗收，改到全過，寫 decision.md，收了再按一個存檔點。",
      "做完回到課程資料夾打 uv run check.py 2-5（它還會拿一份你沒看過的帳試你的 db_report.py）。"
     ],
     "stations": "影片裡有七個思考站：出現「思考站」或「換你做」的時候可以按暫停，想好、做完再回來看答案。",
     "before": "在課程資料夾打 git pull，再打 uv run check.py start 2-5，把作業複製到帳本的 lessons/2-5。第一次看這門課：課程資料夾和帳本在 0-5 到 0-7 建好（從 0-1 課程導覽開始看最完整）。",
     "windows": "指令在 Git Bash 照打（安裝見 0-W），⌘ 換成 Ctrl。",
-    "sources": "Python 3.13 官方文件（docs.python.org：sqlite3）、SQLite 官方文件（sqlite.org：About SQLite、Built-in Aggregate Functions），2026-11-20 擷取、2026-12-05 再核對；import_csv.py、run_sql.py、uv run pytest、check 2-5 在練習用的資料夾實際跑過（uv 0.13.8、Python 3.13.18，12-05 再跑一次輸出一樣）。"
+    "sources": "Python 3.13 官方文件（docs.python.org：sqlite3）、SQLite 官方文件（sqlite.org：About SQLite、Built-in Aggregate Functions），2026-11-20 擷取、12-05 再核對；import_csv.py、run_sql.py、uv run pytest、check 2-5 在練習用的資料夾實際跑過（uv 0.13.8、Python 3.13.18，12-05 再跑一次輸出一樣）。"
    }
   },
   "2-6": {
@@ -3074,7 +3206,7 @@
    "duration_s": 1076.17,
    "yt_title": "Python 呼叫 API 教學：httpx 拿匯率，網址打錯、對方不回，程式會怎樣？｜AI 時代的 Python 零基礎課 2-6",
    "desc": {
-    "intro": "Python 呼叫 API 教學：這一課用 Python 的 httpx 呼叫匯率 API，學會看狀態碼、設逾時，再用假回應寫測試。熊先跟 Frankfurter（不用金鑰的匯率服務）要一次美元換台幣，第一行印出狀態碼 200，第二行是 Python 讀好的清單（服務傳回 JSON）。接著故意把網址少打一個 s，伺服器回 404，程式會停在哪一行？再把 timeout 改成千分之一秒，又會怎樣？429（查太多次）、對方沒回應這些狀況，不能為了測試去狂查人家的服務，所以用 httpx 的 MockTransport 做假回應。第②圈熊憑印象把參數寫成 symbols，跑下去會拿到什麼？家教不直接給答案，先反問哪個參數可疑，再要他去查 Frankfurter 的官方說明。第③圈先寫驗收測試（匯率存一小時、API 掛掉時用上一次的值並提示），再交給 Copilot 的 agent；課程放的 AI 範例自己跑印得出匯率，熊的兩個驗收測試會過幾個？",
+    "intro": "Python 呼叫 API 教學：這一課用 Python 的 httpx 呼叫匯率 API，學會看狀態碼、設逾時，再用假回應寫測試。熊先跟 Frankfurter（不用金鑰的匯率服務）要一次美元換台幣，第一行印出狀態碼 200，第二行是 Python 讀好的清單（服務傳回 JSON）。接著故意把網址少打一個 s，伺服器回 404，程式會停在哪一行？429（查太多次）、對方沒回應這些狀況，用 httpx 的 MockTransport 做假回應來測。第②圈熊憑印象把參數寫成 symbols，跑下去會拿到什麼？家教先反問哪個參數可疑，再要他查官方說明。第③圈先寫驗收測試（匯率存一小時、API 掛掉時用上一次的值並提示），再交給 Copilot 的 agent；課程放的 AI 範例自己跑印得出匯率，熊的兩個驗收測試會過幾個？",
     "chapters": [
      [
       0,
@@ -3142,12 +3274,14 @@
      "一、第①圈：rate.py 印出匯率；網址故意少打一個 s，看程式停在哪一行，再加上 r.raise_for_status()；timeout 改成 0.001 看會怎樣（看完改回 5）；tests/test_rates.py 補上 test_429（假回應）；api.txt 三題。",
      "二、第②圈：jpy.py 的參數名字是憑印象寫的，跑跑看，再請家教帶你查官方文件、改好；codes.txt 三題、寫 docs.md。",
      "三、第③圈：先在 tests/test_cache.py 補上 API 掛掉時的兩行 assert，按存檔點，再請 Copilot 的 agent 寫 rate_cache.py；uv run pytest lessons/2-6 驗收，改到全過，寫 decision.md，收了再按一個存檔點。",
-     "做完回到課程資料夾打 uv run check.py 2-6（它還會拿另一組你沒看過的情況試你的 rate_cache.py：503、429、連不上）。"
+     "做完回到課程資料夾打 uv run check.py 2-6（它還會拿另一組你沒看過的情況試你的 rate_cache.py：503、429、連不上）。",
+     "5 分 58 秒說「連不上也算這一種」，是說同樣沒拿到回應：把網路關掉試，看到的名字會是 httpx.ConnectError，不是 TimeoutException；都可以用 httpx.HTTPError 接住。",
+     "課程的 conftest.py 只擋 httpx。AI 要是改用別的套件上網，它擋不到：同意之前，先看檔案最上面 import 了什麼。"
     ],
     "stations": "影片裡有七個思考站：出現「思考站」或「換你做」的時候可以按暫停，想好、做完再回來看答案。",
     "before": "在課程資料夾打 git pull，再打 uv run check.py start 2-6，把作業複製到帳本的 lessons/2-6；再在帳本資料夾打 uv add httpx。第一次看這門課：課程資料夾和帳本在 0-5 到 0-7 建好（從 0-1 課程導覽開始看最完整）。",
     "windows": "指令在 Git Bash 照打（安裝見 0-W），⌘ 換成 Ctrl。",
-    "sources": "HTTPX 0.28 官方文件（python-httpx.org：QuickStart 的 Response Status Codes 與 Exceptions、Timeouts、Transports 的 Mock transports）、Frankfurter 官方說明與常見問題（frankfurter.dev：不用金鑰、quotes 參數、錯誤狀態碼、限流與快取、預設的混合匯率（blended rates）可免費使用；程式碼 MIT 授權），2026-11-21 擷取；rate.py、jpy.py、uv run pytest、check 2-6 在練習用的資料夾實際跑過（uv 0.13.8、Python 3.13.18、httpx 0.28.1）。12-05 再核對：Frankfurter 的說明改了措辭，這一課用到的說法都還在；httpx 新版 0.29.0（11-26）把最低 Python 版本改成 3.10，這一課的寫法一樣（影片裡是 0.28.1）。"
+    "sources": "HTTPX 0.28 官方文件（python-httpx.org：QuickStart 的 Response Status Codes 與 Exceptions、Timeouts、Transports 的 Mock transports）、Frankfurter 官方說明與常見問題（frankfurter.dev：不用金鑰、quotes 參數、錯誤狀態碼、限流與快取、預設的混合匯率（blended rates）可免費使用；程式碼 MIT 授權），2026-11-21 擷取；rate.py、jpy.py、uv run pytest、check 2-6 在練習用的資料夾實際跑過（uv 0.13.8、Python 3.13.18、httpx 0.28.1）。12-05 再核對：httpx 新版 0.29.0，這一課的寫法一樣。"
    }
   },
   "2-7": {
@@ -3360,7 +3494,8 @@
      "一、第①圈：用 Markdown 寫好 需求單.md 的四段，「怎樣算做完」寫一個指令和範例一到三；把範例二、三寫進 tests/test_settle.py；done.txt 三題。",
      "二、第②圈：請 AI 反過來訪談你（README 有那段話可以照打），問出來的情況補進需求單和測試；interview.md 記兩題、ask.txt 三題。",
      "三、第③圈：按存檔點，再把需求單交給 Copilot 的 agent；接著打 cp lessons/2-8/ai_settle.py lessons/2-8/settle.py 換成課程的 AI 範例，用 uv run pytest lessons/2-8 和 uv run check.py 2-8 驗收；照保留題的結果改需求單和測試，再換成第二份 ai_settle2.py 驗收一次；counter.txt 三題、寫 decision.md、checklist.md，收了再按一個存檔點。",
-     "做完回到課程資料夾打 uv run check.py 2-8（保留題放在課程資料夾，不在帳本裡）。"
+     "做完回到課程資料夾打 uv run check.py 2-8（保留題放在課程資料夾，不在帳本裡）。",
+     "11 分 6 秒 說二十個人試不完，是指「一種一種試」的寫法。換個算法（記住算過的結果），我們用 Python 試，同一筆帳大約兩秒就算出最少 17 筆；可是每多一個人，時間大約多一倍，人再多還是會卡住。所以有兩條路：請 AI 換算法，或像影片這樣放寬需求。"
     ],
     "stations": "影片裡有六個思考站：出現「思考站」或「換你做」的時候可以按暫停，想好、做完再回來看答案。",
     "before": "在課程資料夾打 git pull，再打 uv run check.py start 2-8，把作業複製到帳本的 lessons/2-8。第一次看這門課：課程資料夾和帳本在 0-5 到 0-7 建好（從 0-1 課程導覽開始看最完整）。",

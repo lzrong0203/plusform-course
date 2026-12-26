@@ -1,0 +1,265 @@
+{
+ "note": "2-12 矯正包的對照表（course/production/2-12/tapes/tools/make_remedial.py 產生，不手改）：錯的題目（items）→ 主題（topics）→ 原課章節的時間碼與練習檔。時間碼取自各課說明欄的章節（影片從那個時間開始看那一章；讀 git HEAD 已經 commit 的版本）；練習檔在 practice/，交卷沒過時 check.py 把用得到的複製到帳本的 lessons/2-12/practice/。卷 A、卷 B 共用（每一題考的概念一樣，題目 id 也一樣）。",
+ "topics": {
+  "actual": {
+   "name": "assert 沒過：左邊是程式實際交回的，右邊是測試寫的期望值",
+   "where": [
+    {
+     "lesson": "2-3",
+     "title": "測試先行：pytest",
+     "time": "1:25",
+     "chapter": "第①圈 裝 pytest、先紅後綠"
+    }
+   ],
+   "practice": "p_assert.py",
+   "how": "先在紙上寫下 pytest 會怎麼說，再跑"
+  },
+  "header": {
+   "name": "DictReader 用第一列當欄位名稱：交回來的每一列都是真的帳",
+   "where": [
+    {
+     "lesson": "2-4",
+     "title": "CSV 與 JSON：匯入銀行對帳單（範例示意）",
+     "time": "1:19",
+     "chapter": "第①圈 csv 存帳、讀帳"
+    }
+   ],
+   "practice": "p_header.py",
+   "how": "先在紙上寫下印出什麼，再跑"
+  },
+  "httperr": {
+   "name": "沒有回應、狀態碼不對是兩種錯；httpx.HTTPError 兩種都算",
+   "where": [
+    {
+     "lesson": "2-6",
+     "title": "呼叫網路 API：狀態碼、逾時、假回應",
+     "time": "4:58",
+     "chapter": "第①圈 逾時 timeout"
+    }
+   ],
+   "practice": "p_httperror.py",
+   "how": "先在紙上寫下印出什麼，再跑"
+  },
+  "handcalc": {
+   "name": "期望值照需求自己手算：程式沒錯、是期望值算錯，就改測試",
+   "where": [
+    {
+     "lesson": "2-5",
+     "title": "SQLite 與 SQL 基礎",
+     "time": "11:44",
+     "chapter": "第③圈 先手算合計，寫驗收測試"
+    }
+   ],
+   "practice": "p_handcalc.py",
+   "how": "先用紙筆算三個期望值，再跑、改算錯的那一個"
+  },
+  "gate": {
+   "name": "一行驗收指令：前一道沒過，後面的不會跑；mypy 說型別不合，照 docstring 改型別",
+   "where": [
+    {
+     "lesson": "2-10",
+     "title": "讓機器先把關：ruff、型別提示、一行驗收指令",
+     "time": "8:01",
+     "chapter": "第③圈 一行驗收指令"
+    }
+   ],
+   "practice": "p_gate.py",
+   "how": "先在紙上寫下停在哪一道，再跑"
+  },
+  "keylog": {
+   "name": "看 AI 的改動：找誰把金鑰寫出去、誰讓金鑰存進存檔點",
+   "where": [
+    {
+     "lesson": "2-7 第二支（2／3）",
+     "title": "金鑰與環境變數：.env、.gitignore、python-dotenv",
+     "time": "1:57",
+     "chapter": "第②圈 金鑰寫在程式裡，會被誰看到"
+    }
+   ],
+   "practice": "p_log.py",
+   "how": "先圈出哪一個函式會漏，再跑"
+  },
+  "loose": {
+   "name": "看 AI 的改動：測試改鬆了，算錯也會過",
+   "where": [
+    {
+     "lesson": "2-3",
+     "title": "測試先行：pytest",
+     "time": "10:47",
+     "chapter": "第③圈 AI 寫的測試，你來審"
+    }
+   ],
+   "practice": "p_loose.py",
+   "how": "先寫下哪幾個會過，再跑"
+  },
+  "bom": {
+   "name": "檔案開頭看不見的 BOM：第一欄的名字變了，用 utf-8-sig 打開",
+   "where": [
+    {
+     "lesson": "2-4",
+     "title": "CSV 與 JSON：匯入銀行對帳單（範例示意）",
+     "time": "5:12",
+     "chapter": "第①圈 對帳單：BOM、民國年、千分位、空白列"
+    }
+   ],
+   "practice": "p_bom.py",
+   "how": "先在紙上寫下印出什麼，再跑"
+  },
+  "clean": {
+   "name": "千分位拿掉、負號留著；空白列跳過，後面的還要讀",
+   "where": [
+    {
+     "lesson": "2-4",
+     "title": "CSV 與 JSON：匯入銀行對帳單（範例示意）",
+     "time": "5:12",
+     "chapter": "第①圈 對帳單：BOM、民國年、千分位、空白列"
+    }
+   ],
+   "practice": "p_clean.py",
+   "how": "先寫下現在會印出什麼，再跑"
+  },
+  "sorted": {
+   "name": "sorted 沒寫 reverse，小的在前，大的在最後一個",
+   "where": [
+    {
+     "lesson": "2-11",
+     "title": "兩種做法選哪個：取捨的語言",
+     "time": "4:40",
+     "chapter": "第②圈 一行版怎麼讀"
+    }
+   ],
+   "practice": "p_sorted.py",
+   "how": "先在紙上寫下印出什麼，再跑"
+  },
+  "border": {
+   "name": "邊界也要測：剛好的那一個數字",
+   "where": [
+    {
+     "lesson": "2-3",
+     "title": "測試先行：pytest",
+     "time": "6:55",
+     "chapter": "第②圈 家教：漏了哪些邊界情況"
+    }
+   ],
+   "practice": "p_border.py",
+   "how": "照檔案最上面的兩步做"
+  },
+  "raises": {
+   "name": "要丟出錯的情況，用 pytest.raises 測",
+   "where": [
+    {
+     "lesson": "2-3",
+     "title": "測試先行：pytest",
+     "time": "6:55",
+     "chapter": "第②圈 家教：漏了哪些邊界情況"
+    }
+   ],
+   "practice": "p_raises.py",
+   "how": "照檔案最上面的兩步做"
+  }
+ },
+ "items": {
+  "read-q1": {
+   "label": "讀程式第 1 題",
+   "topics": [
+    "actual"
+   ]
+  },
+  "read-q2": {
+   "label": "讀程式第 2 題",
+   "topics": [
+    "header"
+   ]
+  },
+  "read-q3": {
+   "label": "讀程式第 3 題",
+   "topics": [
+    "httperr"
+   ]
+  },
+  "read-q4": {
+   "label": "讀程式第 4 題",
+   "topics": [
+    "httperr"
+   ]
+  },
+  "read-q5": {
+   "label": "讀程式第 5 題",
+   "topics": [
+    "handcalc"
+   ]
+  },
+  "read-q6": {
+   "label": "讀程式第 6 題",
+   "topics": [
+    "handcalc"
+   ]
+  },
+  "read-q7": {
+   "label": "讀程式第 7 題",
+   "topics": [
+    "gate"
+   ]
+  },
+  "read-q8": {
+   "label": "讀程式第 8 題",
+   "topics": [
+    "gate"
+   ]
+  },
+  "read-q9": {
+   "label": "讀程式第 9 題",
+   "topics": [
+    "keylog"
+   ]
+  },
+  "read-q10": {
+   "label": "讀程式第 10 題",
+   "topics": [
+    "loose"
+   ]
+  },
+  "fix-bom": {
+   "label": "修程式：開頭有 BOM",
+   "topics": [
+    "bom"
+   ]
+  },
+  "fix-minus": {
+   "label": "修程式：負號留著",
+   "topics": [
+    "clean"
+   ]
+  },
+  "fix-blank": {
+   "label": "修程式：空白列",
+   "topics": [
+    "clean"
+   ]
+  },
+  "fix-big": {
+   "label": "修程式：最大的一筆",
+   "topics": [
+    "sorted"
+   ]
+  },
+  "mine-wheat": {
+   "label": "寫測試：對的版本全部通過",
+   "topics": [
+    "handcalc"
+   ]
+  },
+  "mine-m1": {
+   "label": "寫測試：剛好的情況",
+   "topics": [
+    "border"
+   ]
+  },
+  "mine-m2": {
+   "label": "寫測試：不夠的情況",
+   "topics": [
+    "raises"
+   ]
+  }
+ }
+}

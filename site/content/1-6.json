@@ -94,7 +94,7 @@
     "第②圈：ai_ask.txt 判斷家教對 ValueError 的解釋；my_ask.md 拿自己的錯誤訊息問家教，自己修。",
     "第③圈：inputs.txt 寫要打的字，expected.txt 寫應該印出來的三行，三個壞版本都要抓到。"
   ],
-  "windows": "指令在 Git Bash 照打（安裝見 0-W）；< 只能在 Git Bash 用，check.py 不靠它，PowerShell 也能跑。",
+  "windows": "指令在 Git Bash 照打（安裝見 0-W）；< 只能在 Git Bash 用，檔案裡有中文的話前面加 PYTHONUTF8=1；check.py 不靠它，PowerShell 也能跑。",
   "homework_ask": "**第③圈交件前問自己：**你準備的輸入，能抓到哪一個錯誤版本？",
   "key_points": [
     "函式是別人寫好的一段程式：寫名字加括號是呼叫，括號裡放引數，交回來的是回傳值。",

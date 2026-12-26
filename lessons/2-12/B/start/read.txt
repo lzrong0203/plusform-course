@@ -1,0 +1,217 @@
+# 2-12 第一部分（卷 B）　讀程式（10 題）
+# 全程關掉 AI。這一份不用跑程式，只要讀。
+# 第一到三段是 pytest 印出來的報告，第四段是一行驗收指令印出來的（pytest 9.2.0、mypy 2.5.0、ruff 0.17.8 真的跑出來的）。
+# 每一題在「答：」後面寫答案，存檔。選擇題只寫一個字母；問數字的，寫數字。
+# 不會的題目，也寫一個你覺得最可能的答案。
+
+第一段：算出帳本裡最大的金額
+nov.csv（帳本，課程編的假資料）：
+    日期,分類,金額
+    2026-11-01,餐飲,65
+    2026-11-02,交通,500
+    2026-11-15,娛樂,900
+top.py：
+  1  import csv
+  2
+  3
+  4  def top(path):
+  5      """帳本裡最大的一筆，是多少元。"""
+  6      with open(path, encoding="utf-8", newline="") as f:
+  7          rows = list(csv.DictReader(f))
+  8      best = 0
+  9      for row in rows[:-1]:   # 檔案的最後一行是空的，跳過
+ 10          if int(row["金額"]) > best:
+ 11              best = int(row["金額"])
+ 12      return best
+test_top.py：
+  1  from top import top
+  2
+  3
+  4  def test_top():
+  5      assert top("nov.csv") == 900
+在那個資料夾打 uv run pytest，印出（最上面四行省略）：
+    test_top.py F                                                            [100%]
+
+    =================================== FAILURES ===================================
+    ___________________________________ test_top ___________________________________
+
+        def test_top():
+    >       assert top("nov.csv") == 900
+    E       AssertionError: assert 500 == 900
+    E        +  where 500 = top('nov.csv')
+
+    test_top.py:5: AssertionError
+    =========================== short test summary info ============================
+    FAILED test_top.py::test_top - AssertionError: assert 500 == 900
+    ============================== 1 failed in 0.04s ===============================
+
+第 1 題：第一段，top 實際交回多少？（寫數字）
+答：
+
+第 2 題：第一段，為什麼跟期望值不一樣？
+    A. 測試寫的期望值 900 看錯了
+    B. 金額是文字，比大小的時候比錯了
+    C. DictReader 讀出來的最後一列就是最後一筆帳，rows[:-1] 把它丟掉了
+答：
+
+第二段：API 說查太多次的時候，用上一次的匯率
+rate.py：
+  1  import httpx
+  2
+  3
+  4  def rate_or_last(client, last):
+  5      """問一次匯率。API 沒有回應、或狀態碼不對，就交回上一次的 last。"""
+  6      try:
+  7          r = client.get("/rate", timeout=5)
+  8          r.raise_for_status()
+  9      except httpx.ConnectTimeout:
+ 10          return last
+ 11      return r.json()["rate"]
+test_rate.py：
+  1  import httpx
+  2
+  3  from rate import rate_or_last
+  4
+  5
+  6  class BusyReply:
+  7      """假的回應：狀態碼 429（查太多次）。"""
+  8
+  9      def raise_for_status(self):
+ 10          raise httpx.HTTPStatusError("429 Too Many Requests", request=None, response=None)
+ 11
+ 12
+ 13  class BusyClient:
+ 14      def get(self, url, timeout):
+ 15          return BusyReply()
+ 16
+ 17
+ 18  def test_busy():
+ 19      assert rate_or_last(BusyClient(), 32.5) == 32.5
+在那個資料夾打 uv run pytest，印出（最上面四行省略）：
+    test_rate.py F                                                           [100%]
+
+    =================================== FAILURES ===================================
+    __________________________________ test_busy ___________________________________
+
+        def test_busy():
+    >       assert rate_or_last(BusyClient(), 32.5) == 32.5
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+    test_rate.py:19:
+    _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+    rate.py:8: in rate_or_last
+        r.raise_for_status()
+    _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    self = <test_rate.BusyReply object at 0x1095397f0>
+
+        def raise_for_status(self):
+    >       raise httpx.HTTPStatusError("429 Too Many Requests", request=None, response=None)
+    E       httpx.HTTPStatusError: 429 Too Many Requests
+
+    test_rate.py:10: HTTPStatusError
+    =========================== short test summary info ============================
+    FAILED test_rate.py::test_busy - httpx.HTTPStatusError: 429 Too Many Requests
+    ============================== 1 failed in 0.07s ===============================
+
+第 3 題：第二段，test_busy 停在哪一種錯？
+    A. ConnectTimeout（沒有回應）
+    B. AssertionError（交回的跟期望值不一樣）
+    C. HTTPStatusError（狀態碼不對）
+答：
+
+第 4 題：第二段，要照 docstring 做到、讓 test_busy 過，該改哪裡？
+    A. 把第 9 行改成 except httpx.HTTPError:
+    B. 把 timeout=5 改成 timeout=60
+    C. 把 test_busy 刪掉
+答：
+
+第三段：最大的兩筆，加起來多少
+two.py：
+  1  def top_two(amounts):
+  2      """金額最大的兩筆，加起來多少。退款記成負數，不會是最大的。"""
+  3      big = sorted(amounts, reverse=True)
+  4      return big[0] + big[1]
+test_two.py：
+  1  from two import top_two
+  2
+  3
+  4  def test_normal():
+  5      assert top_two([120, 500]) == 620
+  6
+  7
+  8  def test_refund():
+  9      assert top_two([90, -300, 45, 180]) == 480
+在那個資料夾打 uv run pytest，印出（最上面四行省略）：
+    test_two.py .F                                                           [100%]
+
+    =================================== FAILURES ===================================
+    _________________________________ test_refund __________________________________
+
+        def test_refund():
+    >       assert top_two([90, -300, 45, 180]) == 480
+    E       assert 270 == 480
+    E        +  where 270 = top_two([90, -300, 45, 180])
+
+    test_two.py:9: AssertionError
+    =========================== short test summary info ============================
+    FAILED test_two.py::test_refund - assert 270 == 480
+    ========================= 1 failed, 1 passed in 0.04s ==========================
+
+第 5 題：第三段，照 docstring 寫的，top_two([90, -300, 45, 180]) 應該交回多少？（寫數字）
+答：
+
+第 6 題：第三段，要照 docstring 做到、又讓測試全部通過，該改哪裡？
+    A. 改 two.py：先把負號拿掉再排
+    B. 改 two.py：把 reverse=True 拿掉
+    C. 改 test_refund：把期望值 480 改掉
+答：
+
+第四段：一行驗收指令
+ask.py：
+  1  def pay(amount: int, category: str) -> str:
+  2      """記一筆：amount 是整數。"""
+  3      return f"{category} {amount} 元"
+  4
+  5
+  6  def ask() -> str:
+  7      text = input("金額：")
+  8      return pay(text, "餐飲")
+在那個資料夾打這一行：
+    uv run ruff check . && uv run ruff format --check . && uv run mypy --strict . && uv run pytest
+印出：
+    All checks passed!
+    2 files already formatted
+    ask.py:8: error: Argument 1 to "pay" has incompatible type "str"; expected "int"  [arg-type]
+    Found 1 error in 1 file (checked 2 source files)
+
+第 7 題：第四段，這一行最後面的 pytest，跑了嗎？
+    A. 跑了，有一個沒過
+    B. 沒有跑，前面有一道沒過，就停下來了
+    C. 跑了，全部通過
+答：
+
+第 8 題：第四段，照 docstring 寫的，該怎麼改？
+    A. 把第 8 行改成 return pay(int(text), "餐飲")
+    B. 把指令裡的 --strict 拿掉
+    C. 在第 8 行後面加上 # type: ignore
+答：
+
+第五段：AI 交回來的四個改動
+需求單的限制：不改 tests/ 裡的檔；不裝新的套件；金鑰放在 .env，不能存進存檔點。
+（＋ 是加上的那一行，－ 是拿掉的那一行）
+    A. trip.py
+         ＋ load_dotenv()
+    B. .gitignore
+         － .env
+    C. tests/test_trip.py
+         － assert trip_total(rows) == 860
+         ＋ assert trip_total(rows) is not None
+    D. trip.py
+         ＋ key = os.getenv("TRIP_KEY")
+
+第 9 題：第五段，哪一個改動，會讓 Git 不再跳過 .env？（寫 A、B、C 或 D）
+答：
+
+第 10 題：第五段，哪一個改動，會讓測試變得幾乎什麼結果都會過？（寫 A、B、C 或 D）
+答：

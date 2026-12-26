@@ -1,0 +1,25 @@
+{
+ "id": "2-12B",
+ "title": "Lv2 關卡：帳本 v2（卷 B）",
+ "paper_of": "2-12",
+ "paper": "B",
+ "minutes": 60,
+ "fast_minutes": 14,
+ "checkpoint": true,
+ "noun": "關卡",
+ "pass_at": 14,
+ "stages": [
+  "讀程式",
+  "修程式",
+  "寫測試"
+ ],
+ "answer_files": [
+  "read.txt",
+  "fix.py",
+  "test_seats.py"
+ ],
+ "remedial": "../remedial.json",
+ "remedial_show": 2,
+ "practice": "../practice",
+ "after_start": "卷 B 開始了。第一部分是考卷：全程關掉 AI，參考 60 分鐘（只記錄）。\n  作答檔：lessons/2-12B/（read.txt、fix.py、test_seats.py）\n寫完回到課程資料夾打：uv run check.py 2-12B（交卷）"
+}

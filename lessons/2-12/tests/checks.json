@@ -1,0 +1,271 @@
+{
+ "note": "2-12 Lv2 關卡（卷 A）的檢查。第一部分是考卷（關掉 AI，參考 60 分鐘，只記錄），17 題、第一次交卷過 14 題以上算過（lesson.json pass_at）：讀程式 10 題（read.txt：answers，五段真的跑出來的報告與改動各兩題）、修程式 4 題（fix.py：run＋sandbox probe，四個 bug 互相獨立：BOM、負號、空白列、最大的一筆）、寫測試 3 題（pytest_chaff：正確版全過 1 題、抓到 2 個壞版本各 1 題）。讀和修 14 題、手寫 3 題，是 82 比 18，照總企劃「讀測試輸出＋修讀 CSV 程式 70%、手寫測試 15%」的比例。gate_part 的不算考卷：第二部分 REVIEW.md（filled 兩個 spec，自評，optional）；第三部分 匯出月報（需求單四段 filled、test_export.py pytest_chaff 3 個壞版本、ledger.py 三道檢查＋舊功能、保留題 7 份）。起點檔在 start_later/，第一次交卷以後才放進帳本。題目 id 卷 A、卷 B 一樣，矯正包對照表共用。全部不連網，工具用帳本 .venv 裡的。沒有新加 grader 欄位。",
+ "checks": [
+  {
+   "type": "answers",
+   "id": "read",
+   "file": "lessons/2-12/read.txt",
+   "key": "answers/read.json",
+   "group": "讀程式",
+   "stage": "讀程式"
+  },
+  {
+   "type": "run",
+   "id": "fix-bom",
+   "file": "lessons/2-12/fix.py",
+   "group": "修程式",
+   "stage": "修程式",
+   "timeout": 10,
+   "desc": "fix.py：開頭有 BOM 的檔，讀得到第一欄（消費日）",
+   "sandbox": {
+    "copy": [
+     "fix.py"
+    ],
+    "probe": {
+     "probe_bom.py": "probe/probe_bom.py"
+    },
+    "steps": [
+     {
+      "run": "probe_bom.py",
+      "cwd": "lesson"
+     }
+    ]
+   },
+   "expect_exact": [
+    "[('超市', 300), ('便當店', 120)]"
+   ],
+   "hint": "KeyError: '消費日'：欄位明明有，名字前面卻多了一個看不見的字。打開檔案時 encoding 要寫哪一種（2-4）？",
+   "missing_hint": "fix.py 應該在帳本的 lessons/2-12/ 裡。還沒有的話，在課程資料夾打 uv run check.py start 2-12。"
+  },
+  {
+   "type": "run",
+   "id": "fix-minus",
+   "file": "lessons/2-12/fix.py",
+   "group": "修程式",
+   "stage": "修程式",
+   "timeout": 10,
+   "desc": "fix.py：to_int 拿掉千分位，負號留著（退款是負的）",
+   "sandbox": {
+    "copy": [
+     "fix.py"
+    ],
+    "probe": {
+     "probe_minus.py": "probe/probe_minus.py"
+    },
+    "steps": [
+     {
+      "run": "probe_minus.py",
+      "cwd": "lesson"
+     }
+    ]
+   },
+   "expect_exact": [
+    "[120, 2480, -90, -1300]"
+   ],
+   "hint": "to_int(\"-90\") 要交回 -90。只要拿掉逗號就好，其他的字不要動。",
+   "missing_hint": "fix.py 應該在帳本的 lessons/2-12/ 裡。還沒有的話，在課程資料夾打 uv run check.py start 2-12。"
+  },
+  {
+   "type": "run",
+   "id": "fix-blank",
+   "file": "lessons/2-12/fix.py",
+   "group": "修程式",
+   "stage": "修程式",
+   "timeout": 10,
+   "desc": "fix.py：中間的空白列跳過，後面的還要繼續讀",
+   "sandbox": {
+    "copy": [
+     "fix.py"
+    ],
+    "probe": {
+     "probe_blank.py": "probe/probe_blank.py"
+    },
+    "steps": [
+     {
+      "run": "probe_blank.py",
+      "cwd": "lesson"
+     }
+    ]
+   },
+   "expect_exact": [
+    "[('超市', 300), ('便當店', 120), ('書店', 250)]"
+   ],
+   "hint": "碰到空白列是「跳過這一列」，不是「不讀了」：想想 break、return 和 continue 差在哪（1-10、2-4）。",
+   "missing_hint": "fix.py 應該在帳本的 lessons/2-12/ 裡。還沒有的話，在課程資料夾打 uv run check.py start 2-12。"
+  },
+  {
+   "type": "run",
+   "id": "fix-big",
+   "file": "lessons/2-12/fix.py",
+   "group": "修程式",
+   "stage": "修程式",
+   "timeout": 10,
+   "desc": "fix.py：biggest 交回金額最大的那一筆",
+   "sandbox": {
+    "copy": [
+     "fix.py"
+    ],
+    "probe": {
+     "probe_big.py": "probe/probe_big.py"
+    },
+    "steps": [
+     {
+      "run": "probe_big.py",
+      "cwd": "lesson"
+     }
+    ]
+   },
+   "expect_exact": [
+    "('乙', 980)"
+   ],
+   "hint": "sorted 沒寫 reverse 是小的在前。拿第一個還是最後一個？",
+   "missing_hint": "fix.py 應該在帳本的 lessons/2-12/ 裡。還沒有的話，在課程資料夾打 uv run check.py start 2-12。"
+  },
+  {
+   "type": "pytest_chaff",
+   "id": "mine",
+   "file": "lessons/2-12/test_gift.py",
+   "module": "gift",
+   "reference": "reference/gift.py",
+   "mutants": "mutants/gift.json",
+   "teacher_file": "answers/test_gift.py",
+   "group": "寫測試",
+   "stage": "寫測試",
+   "wheat_desc": "test_gift.py 在對的版本上全部通過",
+   "mutant_desc": "你的測試抓到第 {i} 個寫錯的版本",
+   "missing_hint": "test_gift.py 應該在帳本的 lessons/2-12/ 裡。還沒有的話，在課程資料夾打 uv run check.py start 2-12。"
+  },
+  {
+   "type": "filled",
+   "id": "review",
+   "file": "lessons/2-12/REVIEW.md",
+   "gate_part": "第二部分",
+   "group": "第二部分",
+   "labels": [
+    "AI 說的：",
+    "我跑了什麼、看到什麼：",
+    "收不收：",
+    "為什麼："
+   ],
+   "count": 2,
+   "item": "第 {n} 個",
+   "min_chars": 1,
+   "desc": "REVIEW.md：AI 說的問題寫了兩個，每一個都有跑過、收不收、為什麼（自評：不擋升級）",
+   "hint": "先自己打一次指令，看是不是真的會這樣，再決定收不收。",
+   "missing_hint": "REVIEW.md 在第一部分交卷以後，才會放進帳本的 lessons/2-12/。先把考卷寫完、交卷：uv run check.py 2-12。"
+  },
+  {
+   "type": "filled",
+   "id": "talk",
+   "file": "lessons/2-12/REVIEW.md",
+   "gate_part": "第二部分",
+   "group": "第二部分",
+   "labels": [
+    "我講的函式：",
+    "怎麼講的：",
+    "它收什麼、交回什麼：",
+    "照執行的順序一行一行講：",
+    "舉一個例子，算出交回什麼：",
+    "一個特別的情況會怎樣：",
+    "為什麼這樣寫："
+   ],
+   "count": 1,
+   "item": "講解",
+   "min_chars": 1,
+   "desc": "REVIEW.md：講解 v2 的一個函式，五項自評都寫了（自評：不擋升級）",
+   "hint": "照補充.md 的評分量表，每一項寫 0、1 或 2。",
+   "missing_hint": "REVIEW.md 在第一部分交卷以後，才會放進帳本的 lessons/2-12/。先把考卷寫完、交卷：uv run check.py 2-12。"
+  },
+  {
+   "type": "filled",
+   "id": "spec",
+   "file": "lessons/2-12/v2/需求單.md",
+   "gate_part": "第三部分",
+   "group": "第三部分",
+   "labels": [
+    "## 目標",
+    "## 背景",
+    "## 限制",
+    "## 怎樣算做完"
+   ],
+   "count": 1,
+   "item": "",
+   "min_chars": 6,
+   "desc": "需求單.md：四段都寫了（目標、背景、限制、怎樣算做完）",
+   "hint": "照 README 的需求卡，用自己的話寫；背景要寫到誰會用、帳會記多久。",
+   "missing_hint": "需求單.md 在第一部分交卷以後，才會放進帳本的 lessons/2-12/。先把考卷寫完、交卷：uv run check.py 2-12。"
+  },
+  {
+   "type": "pytest_chaff",
+   "id": "r3",
+   "file": "lessons/2-12/v2/tests/test_export.py",
+   "module": "ledger",
+   "reference": "reference/ledger.py",
+   "mutants": "mutants/ledger.json",
+   "teacher_file": "answers/test_export.py",
+   "gate_part": "第三部分",
+   "group": "第三部分",
+   "wheat_desc": "test_export.py 在正確版上全部通過",
+   "mutant_desc": "你的測試抓到第 {i} 個壞版本",
+   "missing_hint": "test_export.py 在第一部分交卷以後，才會放進帳本的 lessons/2-12/。先把考卷寫完、交卷：uv run check.py 2-12。"
+  },
+  {
+   "type": "run",
+   "id": "v2",
+   "gate_part": "第三部分",
+   "group": "第三部分",
+   "file": "lessons/2-12/v2/ledger.py",
+   "desc": "v2 的 ledger.py：四道檢查裡的前三道都過、沒有把檢查關掉，舊的功能沒壞",
+   "timeout": 150,
+   "sandbox": {
+    "copy": [
+     "ledger.py"
+    ],
+    "probe": {
+     "cli_lib.py": "probe/cli_lib.py",
+     "v2_probe.py": "probe/v2_probe.py"
+    },
+    "steps": [
+     {
+      "run": "v2_probe.py",
+      "cwd": "lesson"
+     }
+    ]
+   },
+   "expect_contains": [
+    "v2 帳本：6/6 對"
+   ],
+   "hint": "看上面哪一項沒過。ruff、mypy 照它說的改；舊的功能壞了，看 AI 有沒有動到不該動的地方。",
+   "missing_hint": "v2 的 ledger.py 要放在帳本的 lessons/2-12/v2/ 裡。把 2-10 做好的帳本複製過來：cp lessons/2-10/ledger.py lessons/2-10/entries.csv lessons/2-12/v2/"
+  },
+  {
+   "type": "run",
+   "id": "holdout",
+   "gate_part": "第三部分",
+   "group": "第三部分",
+   "file": "lessons/2-12/v2/ledger.py",
+   "desc": "保留題：7 份你沒看過的帳，匯出的月報都對",
+   "timeout": 150,
+   "sandbox": {
+    "copy": [
+     "ledger.py"
+    ],
+    "probe": {
+     "cli_lib.py": "probe/cli_lib.py",
+     "holdout_probe.py": "probe/holdout_probe.py"
+    },
+    "steps": [
+     {
+      "run": "holdout_probe.py",
+      "cwd": "lesson"
+     }
+    ]
+   },
+   "expect_contains": [
+    "保留題：7/7 對"
+   ],
+   "hint": "先看是哪一份沒過，再看需求單有沒有寫到那個情況；補一句，再交給 AI 改一次。",
+   "missing_hint": "v2 的 ledger.py 要放在帳本的 lessons/2-12/v2/ 裡。把 2-10 做好的帳本複製過來：cp lessons/2-10/ledger.py lessons/2-10/entries.csv lessons/2-12/v2/"
+  }
+ ]
+}
