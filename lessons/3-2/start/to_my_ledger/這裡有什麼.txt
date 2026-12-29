@@ -1,0 +1,8 @@
+這個資料夾的檔，是要複製進 my-ledger 用的，不在作業本裡跑。
+
+test_report.py      課程寫好的測試：十一月只算 2026 年的。第一圈用。
+ai_ledger.py        範例示意：同一個衝突，課程真的交給 AI（Codex，2026-12-22）合一次，它交回來的 ledger.py，原樣。
+ai_test_report.py   同一次交回來的 test_report.py，原樣。
+ai_reply.txt        同一次的回覆，最後一段刪掉了（它說自己不能打 git add，請人自己打）。
+todo.txt            熊記下來的一件事，第三圈最後存進 my-ledger，後面的課會用到。
+沒有開 GitHub 帳號、不能用 Copilot 的同學，第三圈用 ai_ 開頭的三個檔接著做。

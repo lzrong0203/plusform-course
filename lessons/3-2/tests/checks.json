@@ -1,0 +1,77 @@
+{
+ "note": "3-2 的檢查：look.py（介面照 3-1）只讀 ~/code/my-ledger，把 main 最新存檔點的程式和測試抄到系統的暫存資料夾跑，不改 my-ledger、不連網。第一圈：年份（report --month 2026-11 只算 2026 年的）、sides.txt 對答 3 題。第二圈：main 有一次合併、年月和占比都印得出來、測試抓得到「占比不見了」和「每一類都寫 100%」、rescue.txt 對答 4 題。第三圈：ai-merge 分支上有一次 main 沒有的合併、改過的都存好了、ai_merge.md（filled 自評）。沒有新加 grader 欄位。",
+ "checks": [
+  {
+   "type": "run",
+   "id": "year",
+   "group": "第一圈",
+   "file": "lessons/3-2/look.py",
+   "timeout": 90,
+   "desc": "my-ledger 的 main：report --month 2026-11 只算 2026 年的",
+   "expect_contains": [
+    "[對] 年份"
+   ],
+   "missing_hint": "look.py 應該在作業本的 lessons/3-2/ 裡。還沒有的話，在課程資料夾打 uv run check.py start 3-2。"
+  },
+  {
+   "type": "answers",
+   "id": "sides_q",
+   "group": "第一圈",
+   "file": "lessons/3-2/sides.txt",
+   "key": "answers/sides.json"
+  },
+  {
+   "type": "run",
+   "id": "merged",
+   "group": "第二圈",
+   "file": "lessons/3-2/look.py",
+   "timeout": 90,
+   "desc": "my-ledger 的 main：合併過，年月和占比都在，測試看得到占比",
+   "expect_contains": [
+    "[對] 兩邊都在",
+    "[對] 合併",
+    "[對] 占比的測試"
+   ],
+   "missing_hint": "look.py 應該在作業本的 lessons/3-2/ 裡。還沒有的話，在課程資料夾打 uv run check.py start 3-2。"
+  },
+  {
+   "type": "answers",
+   "id": "rescue_q",
+   "group": "第二圈",
+   "file": "lessons/3-2/rescue.txt",
+   "key": "answers/rescue.json"
+  },
+  {
+   "type": "run",
+   "id": "ai",
+   "group": "第三圈",
+   "file": "lessons/3-2/look.py",
+   "timeout": 90,
+   "desc": "my-ledger：AI 合的那一份在 ai-merge 分支，改過的都存好了",
+   "expect_contains": [
+    "[對] AI 的合併",
+    "[對] 存好了"
+   ],
+   "missing_hint": "look.py 應該在作業本的 lessons/3-2/ 裡。還沒有的話，在課程資料夾打 uv run check.py start 3-2。"
+  },
+  {
+   "type": "filled",
+   "id": "ai_form",
+   "group": "第三圈",
+   "file": "lessons/3-2/ai_merge.md",
+   "labels": [
+    "兩邊的功能各跑一次，看到什麼：",
+    "它改了哪個測試、從什麼改成什麼：",
+    "這個測試為什麼可以改：",
+    "它這次有沒有多改別的（沒有就寫沒有）：",
+    "多改的，它在回覆裡有沒有講（沒有多改就寫沒有）：",
+    "我收不收，為什麼："
+   ],
+   "count": 1,
+   "item": "",
+   "desc": "ai_merge.md：AI 合的那一份，你怎麼確認的（自評，內容不改對錯）",
+   "hint": "照第③圈第 4 步：兩邊的功能各跑一次、看它改了哪個測試、跟 main 比有沒有多改別的。",
+   "missing_hint": "ai_merge.md 應該在作業本的 lessons/3-2/ 裡。還沒有的話，在課程資料夾打 uv run check.py start 3-2。"
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "note": "回顧題：學員通過這課以後，往後第 2 課和第 5 課的 check 會各帶一題。",
+ "questions": [
+  {
+   "id": "r1",
+   "q": "合併時衝突了，解完 12 個測試全過。哪一件事還不能確定？\nA. 程式跑得起來\nB. 兩邊的功能都還在\nC. 原本的測試沒有壞\n（寫 A、B 或 C）",
+   "accept": [
+    "B"
+   ],
+   "explain": "3-2：沒有測試在看的功能，不見了也是全過。兩邊的功能各跑一次，再幫沒有測試的那一邊補一個。",
+   "choices": {
+    "A": "程式跑得起來",
+    "B": "兩邊的功能都還在",
+    "C": "原本的測試沒有壞"
+   }
+  },
+  {
+   "id": "r2",
+   "q": "你站在 main 上，打 git merge percent，衝突了。Incoming 是哪一邊？\nA. percent\nB. main\nC. 比較晚改的那一邊\n（寫 A、B 或 C）",
+   "accept": [
+    "A"
+   ],
+   "explain": "3-2：Current 是你現在站的分支，Incoming 是要合進來的那一條。",
+   "choices": {
+    "A": "percent",
+    "B": "main",
+    "C": "比較晚改的那一邊"
+   }
+  },
+  {
+   "id": "r3",
+   "q": "已經給別人的存檔點，想取消那一次的改動。用哪一個？\nA. git reset --hard\nB. 把資料夾刪掉\nC. git revert\n（寫 A、B 或 C）",
+   "accept": [
+    "C"
+   ],
+   "explain": "3-2：revert 多存一個，把那次改的反過來，紀錄都留著。reset 會改掉紀錄，只用在還沒給別人的。",
+   "choices": {
+    "A": "git reset --hard",
+    "B": "把資料夾刪掉",
+    "C": "git revert"
+   }
+  }
+ ]
+}

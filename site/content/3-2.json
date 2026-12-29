@@ -1,0 +1,114 @@
+{
+ "_說明": "3-2 課頁的文字（手寫），照 content/3-1.json 的範本與 DESIGN.md「課頁導流原則」寫。影片 ID、章節、依據由 build.py 從 videos.json（sync 產生）與說明欄帶入，起點指令從 README 第 3 節帶入；影片公開前 site.json 已經列了這課也沒關係，產生網站時會先跳過，check 用製作稿的說明欄暫代。learn 第二段寫跳級來的人先看哪幾課（跟說明欄「從這一課開始看的」同一份）。五個猜題站收四個，選項照影片站卡原字；第三站（s055 再合一次，Git 會怎麼做）不收：題目材料和選項 C 會講出第二題的答案。三個換你做不收。第二題的程式、第四題 diff 的 for 與 if 兩行為了字數沒放。quiz 的 t＝題目畫面第一次出現那句的開始秒數取整數減 1（c302 時間軸：s020 127.03、s044 286.03、s078 478.95、s094 576.40；時間軸改版要重對）。看得到的地方不寫：占比弄丟了、測試舊了、合計是零的那一段；只在收起來的 key_points 寫。章名「存錯了，用 git reset 退回去」用 chapter_labels 換掉（會讓人知道第二題不能存）；YouTube 說明欄的章名照 script.json。作業時間照 README（55 分鐘）。範例不放（這一課沒有新的程式）。2026-12-27 上架包階段準備。",
+ "updated": "2026-12-27",
+ "seo_title": "Python Git 分支教學：程式改到一半，要先修別的怎麼辦？",
+ "title_suffix": "｜Python 零基礎課 3-2",
+ "h1": "Python Git 分支教學：程式改到一半，要先修別的怎麼辦？",
+ "meta_description": "免費 Python 零基礎教學 3-2：程式改到一半，用 git switch 開分支先放一邊，修好別的再用 git merge 合回來；兩邊改到同一個地方跳出 CONFLICT，看懂 Accept Current Change、Accept Incoming Change、Accept Both Changes 差在哪；合錯了用 git reset 回到合併以前；最後把同一個衝突交給 AI 解，自己驗收。附影片章節、思考站題目與作業。",
+ "teaches": [
+  "用 git switch 開分支，改到一半也能先去修別的",
+  "用 git merge 合併，看懂 CONFLICT、Current 和 Incoming",
+  "打 git reset 之前先看三樣，合錯了也回得去",
+  "請 AI 解衝突，自己驗收它有沒有多改別的"
+ ],
+ "homework_minutes": 55,
+ "watch_tip": "**先看影片、先猜再看。**影片裡出現「思考站」就按暫停，想好再看答案。",
+ "chapter_labels": {
+  "5:46": "第②圈 用 git reset 回到合併以前"
+ },
+ "learn": [
+  "**改到一半，也能先去修別的**：做到一半的先存進分支，修好別的再合回來；跳出 CONFLICT，看懂再合，合錯也回得去。",
+  "從這一課開始看的，先看 [[0-5|0-5]] 到 [[0-7|0-7]]、[[2-1|2-1]]（noreply 信箱）、[[2-3|2-3]]（pytest）、[[3-1|3-1]]。沒有 my-ledger，README 有指令可以做。"
+ ],
+ "quiz_intro": "先在紙上寫下答案，再按「從影片看這一題」，一兩分鐘內揭曉。這一頁不放解答。",
+ "quiz": [
+  {
+   "t": 126,
+   "q": "現在打開 ledger.py，占比還在嗎？",
+   "lead": "占比做到一半，存進 percent 分支，再打 git switch main 走回來。",
+   "options": [
+    "不在，檔案變回原來的樣子",
+    "還在，檔案是同一個",
+    "整個檔案都不見了"
+   ],
+   "spoilers": [
+    "答案是 A",
+    "內容就跟著換",
+    "占比沒有弄丟",
+    "它就回來了"
+   ]
+  },
+  {
+   "t": 285,
+   "q": "這樣可以存了嗎？",
+   "lead": "兩邊撞在一起，按了 Accept Current Change，十二個測試全過。",
+   "options": [
+    "可以，兩邊都在",
+    "不行，占比不見了",
+    "不行，年月不見了"
+   ],
+   "spoilers": [
+    "答案是 B",
+    "全部不見了",
+    "說好的占比",
+    "沒有寫測試",
+    "存錯了"
+   ]
+  },
+  {
+   "t": 477,
+   "q": "這次要改的是哪一個？",
+   "lead": "自己合好，年月和占比都有了，測試卻沒過。",
+   "code": "測試要看到：餐飲 65\n程式印的：餐飲 65 100%\n結果：1 failed, 11 passed",
+   "code_label": "pytest 說的",
+   "code_kind": "file",
+   "options": [
+    "程式，把占比拿掉",
+    "都不改，刪掉這個測試",
+    "測試，把占比寫進去"
+   ],
+   "spoilers": [
+    "答案是 C",
+    "它就舊了",
+    "測試舊了",
+    "功能變了"
+   ]
+  },
+  {
+   "t": 575,
+   "q": "哪一行，沒有人叫它改？",
+   "lead": "只跟 AI 說一句「幫我解開」，拿它合的跟熊合的比。",
+   "code": "-    print(category, total, f\"{total / whole:.0%}\")\n+    share = total / whole if whole else 0\n+    print(category, total, f\"{share:.0%}\")\n     print(year_month, end=\" \")  # 寫清楚是哪一年哪個月\n print(\"合計\", whole)",
+   "code_label": "git diff main",
+   "code_kind": "file",
+   "options": [
+    "印年月的那一行",
+    "印合計的那一行",
+    "算 share 的那一行"
+   ],
+   "spoilers": [
+    "答案是 C",
+    "不做除法",
+    "合計剛好是零",
+    "合計是零",
+    "多加了一段"
+   ]
+  }
+ ],
+ "homework_lead": "在終端機打這三行，作業檔會放進作業本，就是你一直在用的帳本 `ledger`：",
+ "homework_rows": [
+  "第①圈：占比加到一半，先存進 percent 分支；開 fix-year 修年份，合回 main；答 sides.txt。",
+  "第②圈：把占比做完再合併，衝突自己動手合，補一個測試；答 rescue.txt。",
+  "第③圈：開 ai-merge，同一個衝突請 AI 解，自己驗收，寫 ai_merge.md。"
+ ],
+ "windows": "指令在 Git Bash 照打（安裝見 0-W），⌘ 換成 Ctrl。",
+ "homework_ask": "**第③圈存檔前問自己：**它改的每一行，說得出是為了哪一邊嗎？",
+ "key_points": [
+  "做到一半先存進自己的分支，再去修別的；換分支，檔案的內容會跟著換。",
+  "Current 是你現在站的那條分支，Incoming 是要合進來的，跟新舊沒有關係。",
+  "測試全過，只代表有寫測試的沒壞；沒寫測試的功能弄丟了，也不會紅。",
+  "git reset --hard 會丟掉還沒存的；打之前看在哪條分支、都存了沒、最上面是哪個存檔點。",
+  "AI 說合好了，再看三件事：兩邊功能都在、測試為什麼改、有沒有多改別的。"
+ ],
+ "supplement": "restore、reset、revert 差在哪、忘了開分支怎麼搬"
+}

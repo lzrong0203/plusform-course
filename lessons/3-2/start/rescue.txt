@@ -1,0 +1,30 @@
+# 3-2 第②圈：Git 救援小考
+# 在「答：」後面寫 A、B 或 C，存檔。
+
+第 1 題：
+# 這次站在 percent 分支上，打 git merge main，衝突了。Accept Current Change 會留下哪一邊？
+#   A. main
+#   B. percent
+#   C. 比較新的那一邊
+答：
+
+第 2 題：
+# 忘了開分支，占比做到一半就存在 main 上了。還沒有給別人。要把它搬到 percent 分支，怎麼做？
+#   A. git branch percent，再 git reset --hard HEAD~1
+#   B. git revert HEAD，再重寫一次占比
+#   C. 把 my-ledger 刪掉重來
+答：
+
+第 3 題：
+# 三個存檔點以前改的東西不要了。後面兩個要留，而且都已經給別人了。用哪一個？
+#   A. git reset --hard HEAD~3
+#   B. git revert 那個存檔點的代號
+#   C. git merge --abort
+答：
+
+第 4 題：
+# ledger.py 改壞了，還沒存成存檔點。想回到最近那個存檔點的樣子，用哪一個？
+#   A. git revert HEAD
+#   B. git reset HEAD~1
+#   C. git restore ledger.py
+答：

@@ -1,0 +1,7 @@
+{
+ "id": "3-2",
+ "title": "分支、合併、衝突與回到過去",
+ "minutes": 55,
+ "fast_minutes": 15,
+ "after_start": "這一課改的是 my-ledger（上一課搬出來的帳本），作答檔在作業本的 lessons/3-2/。照 README 一步一步做：\n  1. 第一圈：占比改到一半，開 percent 分支存起來；回 main 開 fix-year 修年份，合回 main；sides.txt 3 題\n  2. 第二圈：把占比做完，合併會衝突，自己解；改舊的測試、補占比的測試；rescue.txt 4 題\n  3. 第三圈：從 fix-year 開 ai-merge 分支，同一個衝突請 AI 解，自己驗收；寫 ai_merge.md\n做完回到課程資料夾打：uv run check.py 3-2"
+}

@@ -1,0 +1,64 @@
+{
+ "note": "3-2 第②圈：反過來合併時 Current 是哪一邊，加上三種救援狀況（忘了開分支、給別人以後反悔、改壞還沒存）（對答，選擇題）。",
+ "normalize": "text",
+ "how": "A、B 或 C",
+ "strict_choice": true,
+ "questions": [
+  {
+   "id": "q1",
+   "title": "反過來合併，Current 是哪一邊",
+   "accept": [
+    "B"
+   ],
+   "choices": {
+    "A": "main",
+    "B": "percent",
+    "C": "比較新的那一邊"
+   },
+   "hint": "Current 是「你現在站的那條分支」。左下角寫的是哪一條？",
+   "explain": "用 git merge 的時候，Current 是你現在站的分支，Incoming 是要合進來的。站在 percent 上合併 main，Current 就換成 percent。看你站在哪裡，不是看哪邊比較新。"
+  },
+  {
+   "id": "q2",
+   "title": "忘了開分支",
+   "accept": [
+    "A"
+   ],
+   "choices": {
+    "A": "git branch percent，再 git reset --hard HEAD~1",
+    "B": "git revert HEAD，再重寫一次占比",
+    "C": "把 my-ledger 刪掉重來"
+   },
+   "hint": "先替現在這個存檔點取一個分支名字，它就不會不見。然後 main 才能退。",
+   "explain": "git branch percent 在現在的位置留一個名字，main 再退回一個存檔點，做到一半的就搬到 percent 了（Git 官方文件的例子也是這樣做）。前提是這個存檔點還沒給別人，而且 git status 是乾淨的。"
+  },
+  {
+   "id": "q3",
+   "title": "給別人以後才反悔",
+   "accept": [
+    "B"
+   ],
+   "choices": {
+    "A": "git reset --hard HEAD~3",
+    "B": "git revert 那個存檔點的代號",
+    "C": "git merge --abort"
+   },
+   "hint": "哪一個不會改掉已經有的紀錄？",
+   "explain": "revert 多存一個存檔點，把那一次改的反過來，前後的紀錄都還在，別人手上的也對得起來。reset 會讓那三個一起從清單上消失，別人手上卻還有，兩邊就對不起來了。"
+  },
+  {
+   "id": "q4",
+   "title": "改壞了，還沒存",
+   "accept": [
+    "C"
+   ],
+   "choices": {
+    "A": "git revert HEAD",
+    "B": "git reset HEAD~1",
+    "C": "git restore ledger.py"
+   },
+   "hint": "要丟的是還沒進存檔點的改動，存檔點本身沒有錯。0-7 按過的是哪個按鈕？",
+   "explain": "git restore 就是 0-7 按的 Discard Changes：把那個檔換回最近的存檔點。還沒存的改動會直接丟掉，救不回來，確定不要了才打。"
+  }
+ ]
+}

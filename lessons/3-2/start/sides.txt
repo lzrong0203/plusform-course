@@ -1,0 +1,23 @@
+# 3-2 第①圈：分支和合併
+# 在「答：」後面寫 A、B 或 C，存檔。
+
+第 1 題：
+# 改到一半還沒存，就打 git switch main，結果印出 Your local changes to the following files would be overwritten by checkout … Aborting。這是什麼意思？
+#   A. 剛剛改的已經不見了
+#   B. Git 沒有換，檔案也沒動；先存一個存檔點再換
+#   C. main 壞掉了，要重新建
+答：
+
+第 2 題：
+# 你站在 main 上，打 git merge fix-year。檔案和紀錄會變的，是哪一條分支？
+#   A. fix-year
+#   B. main
+#   C. 兩條都會變
+答：
+
+第 3 題：
+# 合併 fix-year 的時候，印出來的是 Fast-forward。這是什麼意思？
+#   A. 合併得比較快，有些改動先跳過
+#   B. 兩邊都有新的存檔點，Git 自己挑了一邊
+#   C. main 這段時間沒有新的存檔點，直接往前移過去
+答：
