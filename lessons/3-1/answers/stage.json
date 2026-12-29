@@ -1,0 +1,50 @@
+{
+ "note": "3-1 第②圈：add 之後又改（C）、restore 回到哪裡（A）、已經存過的檔 .gitignore 管不到（B）。都在 git 2.54 實際跑過，官方原句在補充.md。",
+ "normalize": "text",
+ "how": "A、B 或 C",
+ "strict_choice": true,
+ "questions": [
+  {
+   "id": "q1",
+   "title": "add 之後又改，存進去的是哪一個",
+   "accept": [
+    "C"
+   ],
+   "choices": {
+    "A": "資料夾裡現在的樣子",
+    "B": "上一個存檔點的樣子",
+    "C": "打 git add 那一刻的樣子"
+   },
+   "hint": "看 git status 的兩個標題：上面那一格是「等一下會存進去的」。後來改的那一行在哪一格？",
+   "explain": "git add 是把那一刻的樣子挑進去。後來又改的，要再 git add 一次。"
+  },
+  {
+   "id": "q2",
+   "title": "git restore 會回到哪裡",
+   "accept": [
+    "A"
+   ],
+   "choices": {
+    "A": "打 git add 那一刻的樣子",
+    "B": "上一個存檔點的樣子",
+    "C": "檔案被刪掉"
+   },
+   "hint": "這個檔已經挑進去過了。restore 先找「挑進去的那一份」，沒挑過才用上一個存檔點。",
+   "explain": "有挑進去過，就回到挑進去的樣子；沒有挑過，才是上一個存檔點的樣子。後來改的那幾行不見了，git 沒有留。"
+  },
+  {
+   "id": "q3",
+   "title": "存過的檔，.gitignore 擋得住嗎",
+   "accept": [
+    "B"
+   ],
+   "choices": {
+    "A": "不會，.gitignore 擋住了",
+    "B": "會，已經存過的檔，.gitignore 管不到",
+    "C": "不會，而且舊的存檔點裡也不見了"
+   },
+   "hint": "2-7 講過：.gitignore 只管「還沒存過的檔」。",
+   "explain": "git 官方文件：Files already tracked by Git are not affected。所以帳要在第一個存檔點之前就擋住，這也是開新專案的理由。"
+  }
+ ]
+}

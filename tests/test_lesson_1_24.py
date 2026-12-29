@@ -302,19 +302,19 @@ class Review(unittest.TestCase):
         start()
 
     def test_right_answers(self):
-        answer("review.txt", ["C", "A", "B"])
+        answer("review.txt", ["A", "A", "B"])
         out = ev(["review"])
         self.assertTrue(all(r.ok for r in out.results), [(r.id, r.detail) for r in out.results])
 
     def test_accept_because_tests_pass_is_wrong(self):
-        answer("review.txt", ["A", "B", "A"])
+        answer("review.txt", ["B", "B", "A"])
         out = ev(["review"])
         self.assertFalse(any(r.ok for r in out.results), [(r.id, r.ok) for r in out.results])
 
     def test_answers_match_python(self):
         """第 2、3 題真的跑 start/ledger_ai.py：MonthlyLedger 有 Ledger 的 biggest；12/01 那一筆默默沒收、沒有錯誤。"""
         key = json.loads((D / "answers" / "review.json").read_text(encoding="utf-8"))
-        self.assertEqual([q["accept"] for q in key["questions"]], [["C"], ["A"], ["B"]])
+        self.assertEqual([q["accept"] for q in key["questions"]], [["A"], ["A"], ["B"]])
         code = ("import sys; sys.path.insert(0, sys.argv[1]); from ledger_ai import Entry, Ledger, MonthlyLedger\n"
                 "book = MonthlyLedger('11'); book.add(Entry('12/01', '書', 450)); print(len(book.entries), book.biggest())\n"
                 "print(issubclass(MonthlyLedger, Ledger), MonthlyLedger.biggest is Ledger.biggest)")

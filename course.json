@@ -11,7 +11,8 @@
     {"name": "Lv0 新手村", "first": "0-0", "last": "0-C"},
     {"name": "Lv1 上 看得懂（上）", "first": "1-1", "last": "1-12"},
     {"name": "Lv1 下 看得懂（下）", "first": "1-13", "last": "1-27"},
-    {"name": "Lv2 做得出小工具", "first": "2-1", "last": "2-12"}
+    {"name": "Lv2 做得出小工具", "first": "2-1", "last": "2-12"},
+    {"name": "Lv3 跟別人一起改", "first": "3-1", "last": "3-6"}
   ],
   "lessons": [
     {"id": "0-0", "title": "AI 都會寫程式了，還要學程式嗎？"},
@@ -58,15 +59,21 @@
     {"id": "2-1", "title": "開 GitHub 帳號，第一次讓 AI 碰你的專案"},
     {"id": "2-2", "title": "套件與虛擬環境：uv add、pyproject、uv.lock"},
     {"id": "2-3", "title": "測試先行：pytest"},
-    {"id": "2-4", "title": "CSV 與 JSON：匯入台灣的銀行對帳單（假資料）"},
+    {"id": "2-4", "title": "CSV 與 JSON：匯入銀行對帳單（範例示意）"},
     {"id": "2-5", "title": "SQLite 與 SQL 基礎"},
-    {"id": "2-C1", "title": "檢核站 5（關掉 AI，30 分鐘）"},
+    {"id": "2-C1", "title": "檢核站 5"},
     {"id": "2-6", "title": "呼叫網路 API：狀態碼、逾時、假回應"},
-    {"id": "2-7", "title": "金鑰與環境變數"},
+    {"id": "2-7", "title": "金鑰與環境變數：.env、.gitignore、python-dotenv"},
     {"id": "2-8", "title": "需求單：目標、背景、限制、怎樣算做完"},
     {"id": "2-9", "title": "命令列程式與讀官方文件"},
     {"id": "2-10", "title": "讓機器先把關：ruff、型別提示、一行驗收指令"},
     {"id": "2-11", "title": "兩種做法選哪個：取捨的語言"},
-    {"id": "2-12", "title": "Lv2 關卡：帳本 v2"}
+    {"id": "2-12", "title": "Lv2 關卡：帳本 v2"},
+    {"id": "3-1", "title": "Git 在做什麼：從存檔按鈕到指令"},
+    {"id": "3-2", "title": "分支、合併、衝突與回到過去"},
+    {"id": "3-3", "title": "第一次推上 GitHub：push、README、擋住金鑰外洩"},
+    {"id": "3-4", "title": "PR 與審查：AI 改的，先看懂再合"},
+    {"id": "3-5", "title": "GitHub Actions：每次改動都自動檢查"},
+    {"id": "3-6", "title": "Lv3 關卡：帳本 v3"}
   ]
 }

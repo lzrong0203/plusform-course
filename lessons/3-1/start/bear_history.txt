@@ -1,0 +1,679 @@
+blob
+mark :1
+original-oid d268979461935f781ccf501e4a169e6f4d45a0c0
+data 239
+日期,分類,金額
+2026-10-05,餐飲,120
+2026-10-18,交通,500
+2026-10-26,餐飲,85
+2026-11-01,餐飲,65
+2026-11-02,交通,500
+2026-11-09,娛樂,320
+2026-11-15,餐飲,240
+2026-11-28,餐飲,150
+2026-12-03,交通,500
+2026-12-12,餐飲,180
+
+blob
+mark :2
+original-oid 610315bb066a131a03f9991a519567ef354d639f
+data 2913
+import argparse
+import csv
+from datetime import date
+from pathlib import Path
+
+DATA = Path(__file__).parent / "entries.csv"  # 帳就記在 ledger.py 旁邊的 entries.csv
+
+
+def load() -> list[dict[str, str]]:
+    try:
+        with open(DATA, encoding="utf-8", newline="") as f:
+            return list(csv.DictReader(f))
+    except FileNotFoundError:
+        return []  # 還沒有帳的時候
+
+
+def add(amount: int, category: str) -> None:
+    today = date.today().isoformat()
+    is_new = not DATA.exists()
+    with open(DATA, "a", encoding="utf-8", newline="") as f:
+        writer = csv.writer(f)
+        if is_new:  # 還沒有帳本檔：先寫欄位名稱
+            writer.writerow(["日期", "分類", "金額"])
+        writer.writerow([today, category, amount])
+    print(f"記好了：{today} {category} {amount} 元")
+
+
+def show_list() -> None:
+    for row in load():
+        print(row["日期"], row["分類"], row["金額"])
+
+
+def report(month: int | None = None) -> None:
+    rows = load()
+    totals: dict[str, int] = {}
+    for row in rows:
+        if month is not None and int(row["日期"][5:7]) != month:
+            continue  # 有給月份：不是那個月的不算
+        totals[row["分類"]] = totals.get(row["分類"], 0) + int(row["金額"])
+    for category, total in totals.items():
+        print(category, total)
+    print("合計", sum(totals.values()))
+
+
+def ask() -> None:
+    amount = input("金額：")
+    category = input("分類：")
+    add(int(amount), category)
+
+
+def last(category: str) -> dict[str, str] | None:
+    for row in reversed(load()):
+        if row["分類"] == category:
+            return row
+    return None  # 沒有這個分類的帳
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="帳本")
+    sub = parser.add_subparsers(dest="cmd", required=True)
+    p_add = sub.add_parser("add", help="記一筆")
+    p_add.add_argument("amount", type=int, help="金額")
+    p_add.add_argument("category", help="分類")
+    sub.add_parser("list", help="列出每一筆")
+    p_report = sub.add_parser("report", help="各分類合計")
+    p_report.add_argument(
+        "--month", type=int, choices=range(1, 13), help="只算這個月（1 到 12）"
+    )
+    sub.add_parser("ask", help="一題一題問")
+    p_last = sub.add_parser("last", help="這個分類最後一筆")
+    p_last.add_argument("category", help="分類")
+    args = parser.parse_args()
+    if args.cmd == "add":
+        add(args.amount, args.category)
+    elif args.cmd == "list":
+        show_list()
+    elif args.cmd == "report":
+        report(args.month)
+    elif args.cmd == "ask":
+        ask()
+    elif args.cmd == "last":
+        row = last(args.category)
+        if row is None:
+            print(f"還沒有「{args.category}」的帳")
+        else:
+            print(row["日期"], row["分類"], row["金額"])
+
+
+if __name__ == "__main__":
+    main()
+
+blob
+mark :3
+original-oid 93c8b85122954238cc82d9683d10bf32858e8dc1
+data 2180
+# 真的打一次指令，測 ledger.py 的每個子指令。
+# 每個測試把 ledger.py 複製到暫存資料夾、放一份三筆的 entries.csv 再跑，不動你帳本裡的帳。
+import os
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent.parent
+ROWS = "日期,分類,金額\n2026-10-05,餐飲,120\n2026-11-02,交通,500\n2026-11-15,餐飲,240\n"
+
+
+def ledger(
+    tmp_path: Path, *args: str, stdin: str = ""
+) -> subprocess.CompletedProcess[str]:
+    shutil.copyfile(HERE / "ledger.py", tmp_path / "ledger.py")
+    data = tmp_path / "entries.csv"
+    if not data.exists():
+        data.write_text(ROWS, encoding="utf-8")
+    env = dict(os.environ, PYTHONIOENCODING="utf-8")
+    return subprocess.run(
+        [sys.executable, str(tmp_path / "ledger.py"), *args],
+        input=stdin,
+        check=False,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        env=env,
+        timeout=30,
+    )
+
+
+def test_add(tmp_path: Path) -> None:
+    r = ledger(tmp_path, "add", "120", "餐飲")
+    assert r.returncode == 0, r.stderr
+    last = (tmp_path / "entries.csv").read_text(encoding="utf-8").splitlines()[-1]
+    assert last.endswith(",餐飲,120")
+
+
+def test_list(tmp_path: Path) -> None:
+    r = ledger(tmp_path, "list")
+    assert r.returncode == 0, r.stderr
+    assert "2026-11-15 餐飲 240" in r.stdout
+
+
+def test_report(tmp_path: Path) -> None:
+    r = ledger(tmp_path, "report")
+    assert r.returncode == 0, r.stderr
+    assert "餐飲 360" in r.stdout
+    assert "合計 860" in r.stdout
+
+
+def test_no_command(tmp_path: Path) -> None:
+    # 什麼子指令都沒打：要告訴使用的人該怎麼打（印出 usage、結束代碼不是 0），不是什麼都沒發生
+    r = ledger(tmp_path)
+    assert r.returncode != 0
+    assert "usage" in r.stdout + r.stderr
+
+
+def test_ask(tmp_path: Path) -> None:
+    # ask：一題一題問，先問金額、再問分類
+    r = ledger(tmp_path, "ask", stdin="120\n餐飲\n")
+    assert r.returncode == 0, r.stderr
+    last = (tmp_path / "entries.csv").read_text(encoding="utf-8").splitlines()[-1]
+    assert last.endswith(",餐飲,120")
+
+blob
+mark :4
+original-oid c976ab3358fc8a54365912997630027f2495ea4c
+data 963
+# 測 last：某個分類的最後一筆。
+# 把 ledger.py 複製到暫存資料夾、放一份三筆的 entries.csv，打 last 餐飲，看印出來的是不是餐飲最後一筆。
+import os
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent.parent
+ROWS = "日期,分類,金額\n2026-10-05,餐飲,120\n2026-11-02,交通,500\n2026-11-15,餐飲,240\n"
+
+
+def test_last(tmp_path: Path) -> None:
+    shutil.copyfile(HERE / "ledger.py", tmp_path / "ledger.py")
+    (tmp_path / "entries.csv").write_text(ROWS, encoding="utf-8")
+    env = dict(os.environ, PYTHONIOENCODING="utf-8")
+    r = subprocess.run(
+        [sys.executable, str(tmp_path / "ledger.py"), "last", "餐飲"],
+        check=False,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        env=env,
+        timeout=30,
+    )
+    assert r.returncode == 0, r.stderr
+    assert r.stdout.strip() == "2026-11-15 餐飲 240"
+
+reset refs/heads/main
+commit refs/heads/main
+mark :5
+original-oid e37f8ed3fc81694b390afa52f8f57efca7e4e2bc
+author bear <12345+bear@users.noreply.github.com> 1797682320 +0800
+committer bear <12345+bear@users.noreply.github.com> 1797682320 +0800
+data 10
+v2 開始
+M 100644 :1 entries.csv
+M 100644 :2 ledger.py
+M 100644 :3 tests/test_cli.py
+M 100644 :4 tests/test_last.py
+
+blob
+mark :6
+original-oid 497eb08aa8079d33eaa2551e49d6bfb7dc33a134
+data 267
+# AI 說的，我自己試過才算
+
+AI 說的：沒有帳本檔的時候，記的第一筆會不見
+收不收：收。照它說的試了一次，真的不見了
+
+AI 說的：不同年的同一個月，會加在一起
+收不收：先不收。我的帳都是今年的
+
+commit refs/heads/main
+mark :7
+original-oid 3a4966831597c7f42cddcb912f5ad6deb95229ae
+author bear <12345+bear@users.noreply.github.com> 1797684420 +0800
+committer bear <12345+bear@users.noreply.github.com> 1797684420 +0800
+data 10
+交辦前
+from :5
+M 100644 :6 REVIEW.md
+
+blob
+mark :8
+original-oid eb3e194cd610107a320a64a5c1f9d905d0ed6b4d
+data 3846
+import argparse
+import csv
+from datetime import date
+from pathlib import Path
+
+DATA = Path(__file__).parent / "entries.csv"  # 帳就記在 ledger.py 旁邊的 entries.csv
+
+
+def load() -> list[dict[str, str]]:
+    try:
+        with open(DATA, encoding="utf-8", newline="") as f:
+            return list(csv.DictReader(f))
+    except FileNotFoundError:
+        return []  # 還沒有帳的時候
+
+
+def add(amount: int, category: str) -> None:
+    today = date.today().isoformat()
+    is_new = not DATA.exists()
+    with open(DATA, "a", encoding="utf-8", newline="") as f:
+        writer = csv.writer(f)
+        if is_new:  # 還沒有帳本檔：先寫欄位名稱
+            writer.writerow(["日期", "分類", "金額"])
+        writer.writerow([today, category, amount])
+    print(f"記好了：{today} {category} {amount} 元")
+
+
+def show_list() -> None:
+    for row in load():
+        print(row["日期"], row["分類"], row["金額"])
+
+
+def report(month: int | None = None) -> None:
+    rows = load()
+    totals: dict[str, int] = {}
+    for row in rows:
+        if month is not None and int(row["日期"][5:7]) != month:
+            continue  # 有給月份：不是那個月的不算
+        totals[row["分類"]] = totals.get(row["分類"], 0) + int(row["金額"])
+    for category, total in totals.items():
+        print(category, total)
+    print("合計", sum(totals.values()))
+
+
+def export(month: int, output: str) -> None:
+    totals: dict[str, int] = {}
+    for row in load():
+        if int(row["日期"][5:7]) == month:
+            totals[row["分類"]] = totals.get(row["分類"], 0) + int(row["金額"])
+    path = DATA.parent / output
+    # utf-8-sig：用 Excel 點兩下打開，中文才看得懂（2-4）
+    with open(path, "w", encoding="utf-8-sig", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow(["分類", "金額"])
+        writer.writerows(totals.items())
+        writer.writerow(["合計", sum(totals.values())])
+    print(f"存好了：{path.name}")
+
+
+def ask() -> None:
+    amount = input("金額：")
+    category = input("分類：")
+    add(int(amount), category)
+
+
+def last(category: str) -> dict[str, str] | None:
+    for row in reversed(load()):
+        if row["分類"] == category:
+            return row
+    return None  # 沒有這個分類的帳
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="帳本")
+    sub = parser.add_subparsers(dest="cmd", required=True)
+    p_add = sub.add_parser("add", help="記一筆")
+    p_add.add_argument("amount", type=int, help="金額")
+    p_add.add_argument("category", help="分類")
+    sub.add_parser("list", help="列出每一筆")
+    p_report = sub.add_parser("report", help="各分類合計")
+    p_report.add_argument(
+        "--month", type=int, choices=range(1, 13), help="只算這個月（1 到 12）"
+    )
+    p_export = sub.add_parser("export", help="匯出一個月的月報 CSV")
+    p_export.add_argument("--month", type=int, choices=range(1, 13), required=True)
+    p_export.add_argument("-o", "--output", required=True, help="要存的檔名")
+    sub.add_parser("ask", help="一題一題問")
+    p_last = sub.add_parser("last", help="這個分類最後一筆")
+    p_last.add_argument("category", help="分類")
+    args = parser.parse_args()
+    if args.cmd == "add":
+        add(args.amount, args.category)
+    elif args.cmd == "list":
+        show_list()
+    elif args.cmd == "report":
+        report(args.month)
+    elif args.cmd == "export":
+        export(args.month, args.output)
+    elif args.cmd == "ask":
+        ask()
+    elif args.cmd == "last":
+        row = last(args.category)
+        if row is None:
+            print(f"還沒有「{args.category}」的帳")
+        else:
+            print(row["日期"], row["分類"], row["金額"])
+
+
+if __name__ == "__main__":
+    main()
+
+commit refs/heads/main
+mark :9
+original-oid d96f78b69af6f6b205494f08bfb2d5d7207eba5f
+author bear <12345+bear@users.noreply.github.com> 1797685500 +0800
+committer bear <12345+bear@users.noreply.github.com> 1797685500 +0800
+data 13
+AI 做好了
+from :7
+M 100644 :8 ledger.py
+
+blob
+mark :10
+original-oid de7c9ce359731215c0f48ee966d410bf25184714
+data 73
+﻿分類,金額
+餐飲,845
+交通,500
+娛樂,320
+居家,800
+合計,2465
+
+blob
+mark :11
+original-oid 7e1947b3df79a691550fd535ebbfe43ac1b995e9
+data 283
+日期,分類,金額
+2026-10-05,餐飲,120
+2026-10-18,交通,500
+2026-10-26,餐飲,85
+2026-11-01,餐飲,65
+2026-11-02,交通,500
+2026-11-09,娛樂,320
+2026-11-15,餐飲,240
+2026-11-28,餐飲,150
+2026-12-03,交通,500
+2026-12-12,餐飲,180
+2025-11-08,餐飲,390
+2025-11-22,居家,800
+
+commit refs/heads/main
+mark :12
+original-oid 7f2bbdf1ae8d7e51b01b2a0c356614e82538686a
+author bear <12345+bear@users.noreply.github.com> 1798032600 +0800
+committer bear <12345+bear@users.noreply.github.com> 1798032600 +0800
+data 7
+記帳
+from :9
+M 100644 :10 "11\346\234\210\346\234\210\345\240\261.csv"
+M 100644 :11 entries.csv
+
+blob
+mark :13
+original-oid 03f8b22614a294cca012ad7bcfc33ff3b22704ab
+data 514
+# 匯出月報 CSV
+
+## 目標
+打 export 2026-11，把那個月每個分類的合計存成一個 CSV 檔。
+
+## 背景
+每個月傳給家人看，他們用 Excel 打開。帳會一直記下去，明年也會有 11 月。退款記成負數。
+
+## 限制
+- 檔名是 report-2026-11.csv，存在 ledger.py 旁邊
+- 第一列「分類,合計」，合計大的在上面，最後一列「總計」
+- 那個月沒有帳：不要存檔，印「2026-11 沒有帳」
+
+## 怎樣算做完
+測試全部通過，附上輸出。
+
+commit refs/heads/main
+mark :14
+original-oid bdc87bb6659c6258169074625c514e6bac7d9bc4
+author bear <12345+bear@users.noreply.github.com> 1798165200 +0800
+committer bear <12345+bear@users.noreply.github.com> 1798165200 +0800
+data 10
+交辦前
+from :12
+M 100644 :13 "\351\234\200\346\261\202\345\226\256.md"
+
+blob
+mark :15
+original-oid 79550c7cc2a4541ece909005d43d257c96e86249
+data 2098
+# 測 export：匯出一個月的月報 CSV。
+# export_month 是課程寫好的（不用改）：把 ledger.py 複製到暫存資料夾、放你給的帳，真的打一次 export。不動你帳本裡的帳。
+# 它交回 CSV 的每一列；那個月沒有存檔，就交回 None。
+import csv
+import os
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent.parent
+
+
+def export_month(tmp_path: Path, rows: list[str], month: str) -> list[list[str]] | None:
+    shutil.copyfile(HERE / "ledger.py", tmp_path / "ledger.py")
+    text = "\n".join(["日期,分類,金額", *rows]) + "\n"
+    (tmp_path / "entries.csv").write_text(text, encoding="utf-8")
+    cmd = [sys.executable, str(tmp_path / "ledger.py"), "export", month]
+    env = dict(os.environ, PYTHONIOENCODING="utf-8")
+    r = subprocess.run(
+        cmd, capture_output=True, encoding="utf-8", check=False, env=env, timeout=30
+    )
+    assert r.returncode == 0, r.stderr
+    out = tmp_path / f"report-{month}.csv"
+    if not out.exists():
+        return None
+    with open(out, encoding="utf-8-sig", newline="") as f:
+        return list(csv.reader(f))
+
+
+def test_one_month(tmp_path: Path) -> None:
+    rows = ["2026-11-02,交通,500", "2026-11-01,餐飲,65", "2026-11-15,餐飲,240"]
+    assert export_month(tmp_path, rows, "2026-11") == [
+        ["分類", "合計"],
+        ["交通", "500"],
+        ["餐飲", "305"],
+        ["總計", "805"],
+    ]
+
+
+def test_other_year(tmp_path: Path) -> None:
+    rows = ["2025-11-08,餐飲,90", "2026-11-01,餐飲,65"]
+    assert export_month(tmp_path, rows, "2026-11") == [
+        ["分類", "合計"],
+        ["餐飲", "65"],
+        ["總計", "65"],
+    ]
+
+
+def test_refund(tmp_path: Path) -> None:
+    rows = ["2026-11-02,娛樂,320", "2026-11-05,娛樂,-100"]
+    assert export_month(tmp_path, rows, "2026-11") == [
+        ["分類", "合計"],
+        ["娛樂", "220"],
+        ["總計", "220"],
+    ]
+
+
+def test_no_entries(tmp_path: Path) -> None:
+    assert export_month(tmp_path, ["2026-10-05,餐飲,120"], "2026-11") is None
+
+commit refs/heads/main
+mark :16
+original-oid f79db449eca9574c9712e430db88a029213e7c2d
+author bear <12345+bear@users.noreply.github.com> 1798167120 +0800
+committer bear <12345+bear@users.noreply.github.com> 1798167120 +0800
+data 10
+改一下
+from :14
+M 100644 :15 tests/test_export.py
+
+blob
+mark :17
+original-oid 9fcf61d30a2c1859a2bb0e2a000810166e426240
+data 3914
+import argparse
+import csv
+from datetime import date
+from pathlib import Path
+
+DATA = Path(__file__).parent / "entries.csv"  # 帳就記在 ledger.py 旁邊的 entries.csv
+
+
+def load() -> list[dict[str, str]]:
+    try:
+        with open(DATA, encoding="utf-8", newline="") as f:
+            return list(csv.DictReader(f))
+    except FileNotFoundError:
+        return []  # 還沒有帳的時候
+
+
+def add(amount: int, category: str) -> None:
+    today = date.today().isoformat()
+    is_new = not DATA.exists()
+    with open(DATA, "a", encoding="utf-8", newline="") as f:
+        writer = csv.writer(f)
+        if is_new:  # 還沒有帳本檔：先寫欄位名稱
+            writer.writerow(["日期", "分類", "金額"])
+        writer.writerow([today, category, amount])
+    print(f"記好了：{today} {category} {amount} 元")
+
+
+def show_list() -> None:
+    for row in load():
+        print(row["日期"], row["分類"], row["金額"])
+
+
+def report(month: int | None = None) -> None:
+    rows = load()
+    totals: dict[str, int] = {}
+    for row in rows:
+        if month is not None and int(row["日期"][5:7]) != month:
+            continue  # 有給月份：不是那個月的不算
+        totals[row["分類"]] = totals.get(row["分類"], 0) + int(row["金額"])
+    for category, total in totals.items():
+        print(category, total)
+    print("合計", sum(totals.values()))
+
+
+def export(year_month: str) -> None:
+    totals: dict[str, int] = {}
+    for row in load():
+        if row["日期"][:7] == year_month:  # 年和月都要一樣
+            totals[row["分類"]] = totals.get(row["分類"], 0) + int(row["金額"])
+    if not totals:
+        print(f"{year_month} 沒有帳")
+        return
+    rows = sorted(totals.items(), key=lambda pair: pair[1], reverse=True)
+    path = DATA.parent / f"report-{year_month}.csv"
+    # utf-8-sig：用 Excel 點兩下打開，中文才看得懂（2-4）
+    with open(path, "w", encoding="utf-8-sig", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow(["分類", "合計"])
+        writer.writerows(rows)
+        writer.writerow(["總計", sum(totals.values())])
+    print(f"存好了：{path.name}")
+
+
+def ask() -> None:
+    amount = input("金額：")
+    category = input("分類：")
+    add(int(amount), category)
+
+
+def last(category: str) -> dict[str, str] | None:
+    for row in reversed(load()):
+        if row["分類"] == category:
+            return row
+    return None  # 沒有這個分類的帳
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="帳本")
+    sub = parser.add_subparsers(dest="cmd", required=True)
+    p_add = sub.add_parser("add", help="記一筆")
+    p_add.add_argument("amount", type=int, help="金額")
+    p_add.add_argument("category", help="分類")
+    sub.add_parser("list", help="列出每一筆")
+    p_report = sub.add_parser("report", help="各分類合計")
+    p_report.add_argument(
+        "--month", type=int, choices=range(1, 13), help="只算這個月（1 到 12）"
+    )
+    p_export = sub.add_parser("export", help="匯出一個月的月報 CSV")
+    p_export.add_argument("month", help="哪一個月，寫成 2026-11")
+    sub.add_parser("ask", help="一題一題問")
+    p_last = sub.add_parser("last", help="這個分類最後一筆")
+    p_last.add_argument("category", help="分類")
+    args = parser.parse_args()
+    if args.cmd == "add":
+        add(args.amount, args.category)
+    elif args.cmd == "list":
+        show_list()
+    elif args.cmd == "report":
+        report(args.month)
+    elif args.cmd == "export":
+        export(args.month)
+    elif args.cmd == "ask":
+        ask()
+    elif args.cmd == "last":
+        row = last(args.category)
+        if row is None:
+            print(f"還沒有「{args.category}」的帳")
+        else:
+            print(row["日期"], row["分類"], row["金額"])
+
+
+if __name__ == "__main__":
+    main()
+
+blob
+mark :18
+original-oid de562e0d13a96d683207c29cec05f1de4cd0a634
+data 62
+﻿分類,合計
+交通,500
+餐飲,455
+娛樂,320
+總計,1275
+
+commit refs/heads/main
+mark :19
+original-oid 76dea587567fdff5f7773f5ecc3222078bb3cb77
+author bear <12345+bear@users.noreply.github.com> 1798168680 +0800
+committer bear <12345+bear@users.noreply.github.com> 1798168680 +0800
+data 12
+2-12 完成
+from :16
+M 100644 :17 ledger.py
+M 100644 :18 report-2026-11.csv
+
+blob
+mark :20
+original-oid 1ffe431737c602816ff67c2f292cd9699e1c6a50
+data 303
+# AI 說的，我自己試過才算
+
+AI 說的：沒有帳本檔的時候，記的第一筆會不見
+收不收：收。照它說的試了一次，真的不見了
+
+AI 說的：不同年的同一個月，會加在一起
+收不收：後來收了。補了去年的帳，月報就多了一千一百九十元
+
+commit refs/heads/main
+mark :21
+original-oid 2c5ce290a6055e36a0e64d8c21ed09f8c6d1f092
+author bear <12345+bear@users.noreply.github.com> 1798249200 +0800
+committer bear <12345+bear@users.noreply.github.com> 1798249200 +0800
+data 13
+再存一次
+from :19
+M 100644 :20 REVIEW.md
+

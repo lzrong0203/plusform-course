@@ -132,21 +132,21 @@ class Read(unittest.TestCase):
         start()
 
     def test_right_answers(self):
-        answer("read.txt", ["B", "A", "C", "A", "A", "C", "B", "B", "A", "B"])
+        answer("read.txt", ["B", "A", "C", "A", "B", "C", "B", "B", "A", "A"])
         out = ev(["read"])
         self.assertTrue(all(r.ok for r in out.results), [(r.id, r.detail) for r in out.results])
         self.assertEqual(len(out.results), 10)
 
     def test_common_mistakes(self):
         """從第 1 行讀起、以為 add 會讀檔、把 @ 想反、以為 Python 自己找同名函式、yield 當成 return、日期在後面也行、以為會當掉、info 會印、編號當索引。"""
-        answer("read.txt", ["A", "B", "A", "B", "C", "A", "C", "A", "B", "A"])
+        answer("read.txt", ["A", "B", "A", "B", "A", "A", "C", "A", "B", "B"])
         out = ev(["read"])
         self.assertFalse(any(r.ok for r in out.results), [(r.id, r.ok) for r in out.results])
 
     def test_answers_match_python(self):
         """能跑的都真的跑：@ 等於 f = command(f)、COMMANDS 用名字查得到、yield 一次一筆、re 只對得上 B、WARNING 照樣子印、info 不印、第 2 筆是 entries[1]。"""
         key = json.loads((D / "answers" / "read.json").read_text(encoding="utf-8"))
-        self.assertEqual([q["accept"][0] for q in key["questions"]], ["B", "A", "C", "A", "A", "C", "B", "B", "A", "B"])
+        self.assertEqual([q["accept"][0] for q in key["questions"]], ["B", "A", "C", "A", "B", "C", "B", "B", "A", "A"])
         code = r'''
 import io, logging, re, contextlib, sys
 sys.path.insert(0, sys.argv[1])

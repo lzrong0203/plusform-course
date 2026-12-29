@@ -1,0 +1,8 @@
+{
+ "id": "3-1",
+ "title": "Git 在做什麼：從存檔按鈕到指令",
+ "minutes": 60,
+ "fast_minutes": 10,
+ "validate_packages": ["ruff"],
+ "after_start": "接下來照 README 一步一步做（影片裡熊也是這個順序）：\n  1. 第一圈：uv run lessons/3-1/make_bear.py 做出熊的紀錄，查 2,465 和 1,275 哪一份對、根據在哪裡；find.txt 4 題。再開自己的新專案 my-ledger，先確認 ledger.py 有 if is_new: 那兩行，再按下第一個存檔點\n  2. 第二圈：補一個測試、試著弄壞再退回來、挑檔案；stage.txt 3 題\n  3. 第三圈：請 AI 照差異寫存檔說明，一句一句對；notes.txt 3 題、message.md\n做完回到課程資料夾打：uv run check.py 3-1"
+}

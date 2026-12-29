@@ -1,0 +1,44 @@
+{
+ "note": "回顧題：學員通過這課以後，往後第 2 課和第 5 課的 check 會各帶一題。",
+ "questions": [
+  {
+   "id": "r1",
+   "q": "打了 git add ledger.py 以後，又改了一行，直接 git commit。後來改的那一行會怎樣？\nA. 一起存進去了\nB. 沒有存進去，還留在資料夾裡\nC. 不見了\n（寫 A、B 或 C）",
+   "accept": [
+    "B"
+   ],
+   "explain": "3-1：git add 挑進去的是那一刻的樣子。後來改的還在資料夾裡，git status 看得到，要再 git add、git commit 一次。",
+   "choices": {
+    "A": "一起存進去了",
+    "B": "沒有存進去，還留在資料夾裡",
+    "C": "不見了"
+   }
+  },
+  {
+   "id": "r2",
+   "q": "想知道 ledger.py 哪幾次被改過，打哪一個？\nA. git log --oneline -- ledger.py\nB. git status ledger.py\nC. git restore ledger.py\n（寫 A、B 或 C）",
+   "accept": [
+    "A"
+   ],
+   "explain": "git log 列出存檔點，後面接兩條短線和檔名，就只留跟那個檔有關的。git status 只看現在，git restore 會把還沒存的改動丟掉。",
+   "choices": {
+    "A": "git log --oneline -- ledger.py",
+    "B": "git status ledger.py",
+    "C": "git restore ledger.py"
+   }
+  },
+  {
+   "id": "r3",
+   "q": "AI 寫的存檔說明是「修好匯出，並補上測試」，差異裡只有 ledger.py。這則說明怎麼了？\nA. 太短\nB. 少寫了檔名\nC. 補上測試那一半，差異裡找不到\n（寫 A、B 或 C）",
+   "accept": [
+    "C"
+   ],
+   "explain": "3-1：一句一句對，每一句都要指得出差異裡的哪一行。指不出來的，刪掉，或回去看是不是漏了 git add。",
+   "choices": {
+    "A": "太短",
+    "B": "少寫了檔名",
+    "C": "補上測試那一半，差異裡找不到"
+   }
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+# 3-1 第③圈：說明跟差異對得上嗎
+# 下面三則是課程準備的練習（範例示意，不是 AI 交回來的）。每一題先看差異，再看說明。
+#   A. 對得上
+#   B. 寫了差異裡沒有的事
+#   C. 漏了一件該講的事
+# 在「答：」後面寫 A、B 或 C，存檔。
+
+第 1 題：
+#   說明：修好月報沒有依金額排序的問題，並補上測試
+#   差異：
+#     ledger.py
+#     -    rows = list(totals.items())
+#     +    rows = sorted(totals.items(), key=lambda pair: pair[1], reverse=True)
+答：
+
+第 2 題：
+#   說明：月報最後一列，「合計」改寫成「總計」
+#   差異：
+#     ledger.py
+#     -    with open(path, "w", encoding="utf-8-sig", newline="") as f:
+#     +    with open(path, "w", encoding="utf-8", newline="") as f:
+#     -        writer.writerow(["合計", sum(totals.values())])
+#     +        writer.writerow(["總計", sum(totals.values())])
+答：
+
+第 3 題：
+#   說明：last 找不到那個分類時，印一句話，不當掉
+#   差異：
+#     ledger.py
+#     -        print(row["日期"], row["分類"], row["金額"])
+#     +        if row is None:
+#     +            print(f"還沒有「{args.category}」的帳")
+#     +        else:
+#     +            print(row["日期"], row["分類"], row["金額"])
+答：

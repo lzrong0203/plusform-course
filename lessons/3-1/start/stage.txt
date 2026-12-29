@@ -1,0 +1,31 @@
+# 3-1 第②圈：挑進去的是哪一個版本
+# 在「答：」後面寫 A、B 或 C，存檔。
+
+第 1 題：
+# git status 印出這樣（同一個檔，兩邊都有）：
+#
+#   Changes to be committed:
+#           modified:   ledger.py
+#   Changes not staged for commit:
+#           modified:   ledger.py
+#
+# 現在打 git commit，存進去的是哪一個樣子？
+#   A. 資料夾裡現在的樣子
+#   B. 上一個存檔點的樣子
+#   C. 打 git add 那一刻的樣子
+答：
+
+第 2 題：
+# 接著上一題，先不 commit，改打 git restore ledger.py。ledger.py 會變成哪一個樣子？
+#   A. 打 git add 那一刻的樣子
+#   B. 上一個存檔點的樣子
+#   C. 檔案被刪掉
+答：
+
+第 3 題：
+# 作業本的 entries.csv 早就在存檔點裡了。現在才把 entries.csv 寫進作業本的 .gitignore，再記一筆帳，
+# git status 還會不會列出 entries.csv？
+#   A. 不會，.gitignore 擋住了
+#   B. 會，已經存過的檔，.gitignore 管不到
+#   C. 不會，而且舊的存檔點裡也不見了
+答：

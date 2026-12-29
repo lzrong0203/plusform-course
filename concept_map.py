@@ -68,6 +68,7 @@ CONCEPTS: dict[str, tuple[str, str | None]] = {
     "sqlite": ("SQLite", "2-5"),
     "http": ("呼叫網路 API", "2-6"),
     "environ": ("環境變數", "2-7"),
+    "argparse": ("命令列參數", "2-9"),
     "unknown": ("課程沒教的寫法", None),
 }
 
@@ -75,7 +76,7 @@ CONCEPTS: dict[str, tuple[str, str | None]] = {
 MODULE_TOPICS = {
     "json": "json", "csv": "json", "sqlite3": "sqlite", "httpx": "http", "requests": "http",
     "urllib": "http", "dotenv": "environ", "os.environ": "environ", "os.getenv": "environ",
-    "os.putenv": "environ", "environ": "environ", "getenv": "environ",
+    "os.putenv": "environ", "environ": "environ", "getenv": "environ", "argparse": "argparse",
 }
 
 # CONCEPTS.md 裡可以用的別名
@@ -91,7 +92,7 @@ ALIASES = {
     "型別提示": "hints", "lambda": "hints", "模組與 import": "import", "模組": "import", "import": "import",
     "例外處理": "exception", "例外": "exception", "檔案讀寫": "file", "檔案": "file", "class": "class",
     "類別": "class", "CSV 與 JSON": "json", "JSON": "json", "CSV": "json", "SQLite": "sqlite",
-    "呼叫網路 API": "http", "環境變數": "environ",
+    "呼叫網路 API": "http", "環境變數": "environ", "命令列參數": "argparse", "argparse": "argparse",
 }
 
 STR_METHODS = {

@@ -1,6 +1,6 @@
 {
  "_說明": "由 site/build.py sync 從製作專案產生（只收已公開的課），手改會被蓋掉。",
- "synced_at": "2026-12-26T15:07+08:00",
+ "synced_at": "2026-12-29T16:34+08:00",
  "lessons": {
   "0-0": {
    "youtube_id": "WXXZDcxTIgI",
@@ -1903,7 +1903,7 @@
      ]
     ],
     "stations": "影片裡有七個思考站：出現「思考站」或「換你做」的時候可以按暫停，想好、做完再回來看答案。片中的練習題和範例講解都不在作答檔裡。",
-    "windows": "指令在 Git Bash 照打；VS Code 裡 ⌘ 換成 Ctrl。"
+    "windows": "指令在 Git Bash 照打；VS Code 裡 ⌘ 換成 Ctrl。save 只差 \\r\\n 被判錯：檢查程式已修好，git pull 再交。"
    }
   },
   "1-3": {
@@ -2705,12 +2705,15 @@
      "一、第①圈：在帳本打 uv add --dev ruff mypy；uv run ruff check lessons/2-10 修到只剩測試檔的 PLW1510，那一條先留著、第②圈再處理（--fix 先修有星號的）、uv run ruff format lessons/2-10 排版、uv run mypy --strict lessons/2-10 補型別提示到 Success；ask 打國字的一百要被擋下來；lint.txt 三題。",
      "二、第②圈：ruff 說 tests/test_cli.py 有 PLW1510。只問 AI 這條規則的官方說明在哪一頁（README 有那段話可以照打），自己讀規則頁，決定 check 寫 True 還是 False；寫 seal.md、seal.txt 三題。",
      "三、第③圈：把四道檢查用 && 接成一行，寫進需求單.md 的「怎樣算做完」，按存檔點再交辦 last；全過之後，換上課程準備的 ledger_b.py（範例示意，不是 AI 交的），跑同一行會怎樣、為什麼；需求單的限制加一條「不准用 # noqa、# type: ignore 把檢查關掉」；gate.txt 三題，按存檔點。",
+     "更正：9 分 29 秒的卡片問的是驗收那一行；在那之前，它已經先跑過一個看狀態的 git 指令，沒有問（畫面寫 ran 1 command）。",
+     "刪掉 entries.csv 的「一百」時，最後留一個空行，不然下一筆會黏在同一行。",
+     "# ruff: ignore、# ruff: disable 也是關檢查。",
      "做完回到課程資料夾打 uv run check.py 2-10。"
     ],
     "stations": "影片裡有六個思考站：出現「思考站」或「換你做」的時候可以按暫停，想好、做完再回來看答案。",
     "before": "在課程資料夾打 git pull，再打 uv run check.py start 2-10，把作業複製到帳本的 lessons/2-10。第一次看這門課：課程資料夾和帳本在 0-5 到 0-7 建好（從 0-1 課程導覽開始看最完整）。",
     "windows": "指令在 Git Bash 照打（安裝見 0-W），⌘ 換成 Ctrl；一行驗收指令的 && 在 Git Bash 一模一樣（舊的 Windows PowerShell 5 不認得）。",
-    "sources": "ruff 官方文件（Linter 的 Error suppression 與 Exit codes、Formatter、規則頁 subprocess-run-without-check (PLW1510)）、mypy 2.5.0 官方文件（Getting started、Common issues 的 # type: ignore），2026-12-20 擷取。ruff 0.17.8、mypy 2.5.0、pytest 與 check 2-10 在練習用的資料夾實際跑過（uv 0.13.8、Python 3.13.18）。型別檢查選 mypy：uv add --dev 就能裝、不用另外裝 Node.js（pyright 也是常見的選擇，比較寫在 lessons/2-10/補充.md）。"
+    "sources": "ruff 官方文件（Linter 的 Error suppression 與 Exit codes、Formatter、規則頁 subprocess-run-without-check (PLW1510)）、mypy 2.5.0 官方文件（Getting started、Common issues 的 # type: ignore），2026-12-20 擷取。ruff 0.17.8、mypy 2.5.0、pytest 與 check 2-10 在練習用的資料夾實際跑過（uv 0.13.8、Python 3.13.18）。"
    }
   },
   "2-11": {
@@ -2802,6 +2805,8 @@
      "一、第①圈：biggest.py 寫一個迴圈版（這個月每個分類最大的一筆）；補測試 test_two_digits，先看它紅，再用 int 修到三個都過；plain.txt 三題。",
      "二、第②圈：同一份測試換一行 import，測 AI 寫的兩個版本；把一行版自己講一遍，寫 explain.md，請 AI 只指出哪裡講錯；補測試 test_same_amount；pick.txt 三題。",
      "三、第③圈：照需求單請 AI 寫 bench.py，看懂它量了什麼；跑 bench_more.py、try_order.py；numbers.txt 三題，寫取捨卡.md（沒有標準答案），按存檔點。",
+     "8 分 46 秒的 bench_more.py 最後一行要等一下：影片把等待剪掉了，你的電腦可能要十幾秒到一分鐘，不是當掉。",
+     "你的 AI 選的人數可能跟影片不一樣，倍數就差很多：4 個人大約 3 倍、1,000 個人大約 300 倍。先看它量幾個人，再看幾倍。",
      "做完回到課程資料夾打 uv run check.py 2-11。"
     ],
     "stations": "影片裡有六個思考站：出現「思考站」或「換你做」的時候可以按暫停，想好、做完再回來看答案。",
@@ -2904,6 +2909,8 @@
      "第一部分 考卷（關掉 AI，參考 60 分鐘，只記錄）：read.txt 讀報告 10 題、fix.py 修程式 4 題、test_gift.py 寫測試 3 題。寫好回到課程資料夾打 uv run check.py 2-12，就是交卷；成績照第一次交卷算，14 題以上算過，之後再打是訂正。",
      "第二部分 帳本第二版（自評，不擋升級）：交卷以後，把 2-10 的帳本複製到 lessons/2-12/v2，請 AI 只看不改、列出問題；挑兩個自己試過，寫進 REVIEW.md（收不收、為什麼），再挑一個函式講 3 分鐘。",
      "第三部分 匯出月報：寫需求單.md 和三個測試，交給 AI 加上 export，再用課程準備的七份帳驗收。沒開 GitHub 帳號的，用課程放好的 ledger_ai.py 照樣驗收。",
+     "第二部分找不到 Chat：設定搜尋 disable ai，把勾拿掉。",
+     "7 分 21 秒再匯出前，先刪了舊的 11月月報.csv；那支程式不蓋同名的檔。",
      "每一部分做完，都打 uv run check.py 2-12。第一、三部分都過，再加上練習滿 14 天，就升級。"
     ],
     "stations": "影片裡有六個思考站：出現「思考站」或「換你做」的時候可以按暫停，想好、做完再回來看答案。片中的練習題都不在作答檔裡。",
@@ -2971,6 +2978,8 @@
      "一、第①圈：到 PyPI 查 rich、寫 pypi.md；uv add rich，看 pyproject.toml 和 uv.lock；刪掉 .venv 再裝回來。",
      "二、第②圈：deps.txt 3 題（哪一份 pyproject 少了依賴、同學裝到的版本、uv pip install 的套件在乾淨複本會怎樣）。",
      "三、第③圈：先按存檔點，再請 Copilot 的 agent 用 rich 把報表改成表格（套件一律用 uv add），看它怎麼裝套件、跑檢查，寫 decision.md，收了再按一個存檔點。用聊天版 AI 的同學：一樣先按存檔點，把 report.py 和交辦的話一起貼給 AI，改好的程式貼回 report.py，再自己用 uv run 跑報表。",
+     "12 月中以後裝，markdown-it-py 會是 4.4.0、pygments 2.21.1，跟影片不同是正常的。",
+     "Windows 刪 .venv 出現 Permission denied：關掉 VS Code 再開，重打一次。",
      "做完回到課程資料夾打 uv run check.py 2-2（它會在乾淨複本上打 uv sync --locked 再跑你的 report.py）。"
     ],
     "stations": "影片裡有七個思考站：出現「思考站」或「換你做」的時候可以按暫停，想好、做完再回來看答案。",
@@ -2985,7 +2994,7 @@
    "duration_s": 1058.6,
    "yt_title": "Python pytest 測試教學：先寫測試再寫程式，AI 寫的測試全部都過就能收下嗎？｜AI 時代的 Python 零基礎課 2-3",
    "desc": {
-    "intro": "Python pytest 測試教學：這一課用 pytest 寫測試，而且先寫測試、再寫程式。第 1 級的 assert 一條一條寫在最外層，第一條不成立程式就停了，後面的根本沒跑。換成 pytest，一個指令跑完 test_ 開頭的檔，報告會長什麼樣子？先紅後綠：先寫測試、跑一次看它紅，再改程式讓它變綠（沒紅過的測試，你不知道它抓不抓得到錯）。零頭的情況很多，用 parametrize 讓同一個測試跑六組資料；日期直接按 Enter 就用今天，這種程式怎麼測？用 monkeypatch 把「今天」暫時換掉，測完 pytest 自動換回來。第②圈請 AI 家教用問題帶我們想漏了哪些邊界情況：人數是 0 時，Python 自己也會丟錯，那還要自己寫 raise 嗎？決定要擋，就先用 pytest.raises 寫測試。第③圈請 Copilot 的 agent 幫 monthly_total 寫測試，我們來審：看它讀了哪些檔、改了什麼、要執行的指令看懂才按同意、有沒有附上輸出。它寫的三個測試，有沒有「不管程式怎麼寫錯都照樣會過」的？拿四個寫錯的版本去跑，它抓得到幾個？再對照課程固定的一份 AI 測試：漏算一筆也照樣會過的測試、照程式的算法算期望值的測試。期望值要自己手算。影片裡都先猜，再跑給你看。",
+    "intro": "Python pytest 測試教學：這一課用 pytest 寫測試，而且先寫測試、再寫程式。第 1 級的 assert 一條一條寫在最外層，第一條不成立程式就停了，後面的根本沒跑。換成 pytest，一個指令跑完 test_ 開頭的檔，報告會長什麼樣子？先紅後綠：先寫測試、跑一次看它紅，再改程式讓它變綠。零頭的情況很多，用 parametrize 讓同一個測試跑六組資料；日期直接按 Enter 就用今天，這種程式怎麼測？用 monkeypatch 把「今天」暫時換掉，測完 pytest 自動換回來。第②圈請 AI 家教用問題帶我們想漏了哪些邊界情況：人數是 0 時，Python 自己也會丟錯，那還要自己寫 raise 嗎？決定要擋，就先用 pytest.raises 寫測試。第③圈請 Copilot 的 agent 幫 monthly_total 寫測試，我們來審：看它讀了哪些檔、改了什麼、要執行的指令看懂才按同意、有沒有附上輸出。它寫的三個測試，有沒有「不管程式怎麼寫錯都照樣會過」的？拿四個寫錯的版本去跑，它抓得到幾個？再對照課程固定的一份 AI 測試：漏算一筆也照樣會過的測試、照程式的算法算期望值的測試。期望值要自己手算。",
     "chapters": [
      [
       0,
@@ -3038,6 +3047,7 @@
      "一、第①圈：uv add --dev pytest；把 checks_split.py 的 assert 搬進 tests/test_split.py，先紅後綠（修好 split.py 的零頭）；改成 parametrize 寫六組；tests/test_dates.py 寫兩個測試（有填日期就保留原值、空的用 monkeypatch 換掉今天）。",
      "二、第②圈：問家教漏了哪些邊界情況，一條一條決定加、不加、還是先問需求（edges.md）；人數是 0 先用 pytest.raises 寫測試，再改 split.py。",
      "三、第③圈：打開課程固定的 ai_test_monthly.py，回答 review.txt 兩題；先按存檔點，再請 Copilot 的 agent 幫 monthly_total 寫測試，用 check 跑四個壞版本、改到四個都抓到；自己收到的測試收不收寫在 decision.md，收了再按一個存檔點。",
+     "Windows 裝 pytest 會多一個 colorama；存檔時多出幾個 .pyc 暫存檔，一起存也行，都正常。",
      "做完回到課程資料夾打 uv run check.py 2-3（它會拿你的測試去跑正確版和每一個壞版本）。"
     ],
     "stations": "影片裡有七個思考站：出現「思考站」或「換你做」的時候可以按暫停，想好、做完再回來看答案。",
@@ -3115,7 +3125,7 @@
     "stations": "影片裡有七個思考站：出現「思考站」或「換你做」的時候可以按暫停，想好、做完再回來看答案。",
     "before": "在課程資料夾打 git pull，再打 uv run check.py start 2-4，把作業複製到帳本的 lessons/2-4。第一次看這門課：課程資料夾和帳本在 0-5 到 0-7 建好（從 0-1 課程導覽開始看最完整）。",
     "windows": "指令在 Git Bash 照打（安裝見 0-W），⌘ 換成 Ctrl。",
-    "sources": "Python 3.13 官方文件（docs.python.org：csv、json、codecs、re），2026-11-20 擷取；uv add pandas、uv run pytest、check 2-4 在練習用的資料夾實際跑過（uv 0.13.8、Python 3.13.18、pandas 3.1.1）。12-05 再核對：原句都還在，再跑一次輸出一樣。"
+    "sources": "Python 3.13 官方文件（docs.python.org：csv、json、codecs、re），2026-11-20 擷取；uv add pandas、uv run pytest、check 2-4 在練習用的資料夾實際跑過（uv 0.13.8、Python 3.13.18、pandas 3.1.1）。csv 夠用是指這份對帳單，Excel 檔（.xlsx）它讀不了。"
    }
   },
   "2-5": {
@@ -3273,7 +3283,7 @@
     "homework": [
      "一、第①圈：rate.py 印出匯率；網址故意少打一個 s，看程式停在哪一行，再加上 r.raise_for_status()；timeout 改成 0.001 看會怎樣（看完改回 5）；tests/test_rates.py 補上 test_429（假回應）；api.txt 三題。",
      "二、第②圈：jpy.py 的參數名字是憑印象寫的，跑跑看，再請家教帶你查官方文件、改好；codes.txt 三題、寫 docs.md。",
-     "三、第③圈：先在 tests/test_cache.py 補上 API 掛掉時的兩行 assert，按存檔點，再請 Copilot 的 agent 寫 rate_cache.py；uv run pytest lessons/2-6 驗收，改到全過，寫 decision.md，收了再按一個存檔點。",
+     "三、第③圈（看不到 Chat：2-C1 勾了 disable ai，拿掉）：先在 tests/test_cache.py 補上 API 掛掉時的兩行 assert，按存檔點，再請 Copilot 的 agent 寫 rate_cache.py；uv run pytest lessons/2-6 驗收，改到全過，寫 decision.md，收了再按一個存檔點。",
      "做完回到課程資料夾打 uv run check.py 2-6（它還會拿另一組你沒看過的情況試你的 rate_cache.py：503、429、連不上）。",
      "5 分 58 秒說「連不上也算這一種」，是說同樣沒拿到回應：把網路關掉試，看到的名字會是 httpx.ConnectError，不是 TimeoutException；都可以用 httpx.HTTPError 接住。",
      "課程的 conftest.py 只擋 httpx。AI 要是改用別的套件上網，它擋不到：同意之前，先看檔案最上面 import 了什麼。"
@@ -3281,7 +3291,7 @@
     "stations": "影片裡有七個思考站：出現「思考站」或「換你做」的時候可以按暫停，想好、做完再回來看答案。",
     "before": "在課程資料夾打 git pull，再打 uv run check.py start 2-6，把作業複製到帳本的 lessons/2-6；再在帳本資料夾打 uv add httpx。第一次看這門課：課程資料夾和帳本在 0-5 到 0-7 建好（從 0-1 課程導覽開始看最完整）。",
     "windows": "指令在 Git Bash 照打（安裝見 0-W），⌘ 換成 Ctrl。",
-    "sources": "HTTPX 0.28 官方文件（python-httpx.org：QuickStart 的 Response Status Codes 與 Exceptions、Timeouts、Transports 的 Mock transports）、Frankfurter 官方說明與常見問題（frankfurter.dev：不用金鑰、quotes 參數、錯誤狀態碼、限流與快取、預設的混合匯率（blended rates）可免費使用；程式碼 MIT 授權），2026-11-21 擷取；rate.py、jpy.py、uv run pytest、check 2-6 在練習用的資料夾實際跑過（uv 0.13.8、Python 3.13.18、httpx 0.28.1）。12-05 再核對：httpx 新版 0.29.0，這一課的寫法一樣。"
+    "sources": "HTTPX 0.28 官方文件（python-httpx.org 的 QuickStart、Timeouts、Transports）、Frankfurter 官方說明與常見問題（frankfurter.dev：不用金鑰、quotes 參數、錯誤狀態碼、限流與快取、預設的混合匯率（blended rates）可免費使用；程式碼 MIT 授權），2026-11-21 擷取；rate.py、jpy.py、uv run pytest、check 2-6 在練習用的資料夾實際跑過（uv 0.13.8、Python 3.13.18、httpx 0.28.1）。12-05 再核對：httpx 新版 0.29.0，這一課的寫法一樣。"
    }
   },
   "2-7": {
@@ -3582,7 +3592,10 @@
      "一、第①圈：在帳本打 uv run lessons/2-9/argv.py add 120 餐飲 看 sys.argv；在 ledger.py 的 main 用 argparse 做出 add、list、report；uv run pytest lessons/2-9 三個過；argv.txt 三題。",
      "二、第②圈：什麼子指令都不打時要被擋下來。只問 AI 該去官方文件的哪一節找（README 有那段話可以照打），自己在文件找到那一句；寫 seal.md、seal.txt 三題。",
      "三、第③圈（計時題）：準備好了在課程資料夾打 uv run check.py timer 2-9，十五分鐘只查 docs.python.org，讓 report 接得到 --month（先打 uv run python --version 對版本）；再打開 ai_summary.md，跟文件一句一句對；寫 compare.md、passport.md、docs.txt 三題，按存檔點。",
-     "做完回到課程資料夾打 uv run check.py 2-9（計時只記錄、不扣分）。"
+     "照著做的時候（12/26 補充）",
+     "・10 分 33 秒那題：文件寫 Any sequence（任何序列都行），range 也是序列，所以摘要沒錯，只是那一節沒寫出 range 這個字。",
+     "・文件頁看不到左邊的目錄和左上角的版本：把瀏覽器視窗拉寬，或按左上角的三條線。",
+     "・搜 add_subparsers 第一個停在 prog 那一節的話，再按一次 Enter，就到 Subcommands。"
     ],
     "stations": "影片裡有六個思考站：出現「思考站」或「換你做」的時候可以按暫停，想好、做完再回來看答案。",
     "before": "在課程資料夾打 git pull，再打 uv run check.py start 2-9，把作業複製到帳本的 lessons/2-9。第一次看這門課：課程資料夾和帳本在 0-5 到 0-7 建好（從 0-1 課程導覽開始看最完整）。",
@@ -3641,6 +3654,103 @@
     ],
     "stations": "影片裡有五個思考站：出現「思考站」或「暫停」的卡片時可以按暫停，想好、做完再回來看。影片裡的練習題都不在作答檔裡，作答檔的題目要自己做。",
     "windows": "指令在 Git Bash 照打；VS Code 裡 ⌘ 換成 Ctrl。"
+   }
+  },
+  "3-1": {
+   "youtube_id": "0yvIhXM0_Ko",
+   "published_at": "2026-12-29T16:33:00+08:00",
+   "duration_s": 678.53,
+   "yt_title": "Python 新手 Git 教學：這一行是哪一次改的，你查得出來嗎？｜AI 時代的 Python 零基礎課 3-1",
+   "desc": {
+    "intro": "Python 新手 Git 教學：家人手上有兩份十一月月報，一份 2,465、一份 1,275，問怎麼會多一千多塊、哪一份對。熊記得自己改過程式，可是拿不出根據。這一課把 0-7 按過的存檔按鈕換成七個指令：git log、git diff、git init、git status、git add、git commit、git restore。第①圈查出是哪一次、改了哪一行，再替帳本開一個新的專案，自己挑要存哪些檔，帳不放進去。第②圈補一個測試，故意弄壞程式再退回來，打指令以前先看會丟掉什麼。第③圈請 AI 照改動寫存檔說明，再逐點核對。",
+    "chapters": [
+     [
+      0,
+      "0:00",
+      "這一課要解決的問題：兩份月報，哪一份對"
+     ],
+     [
+      36,
+      "0:36",
+      "這一課怎麼走"
+     ],
+     [
+      48,
+      "0:48",
+      "第①圈 git log：存檔點的紀錄怎麼看"
+     ],
+     [
+      95,
+      "1:35",
+      "第①圈 git log 加檔名：哪一次動過它"
+     ],
+     [
+      149,
+      "2:29",
+      "第①圈 git diff：改了哪一行"
+     ],
+     [
+      191,
+      "3:11",
+      "第①圈 為什麼要開一個新的專案"
+     ],
+     [
+      223,
+      "3:43",
+      "第①圈 git init、git status"
+     ],
+     [
+      249,
+      "4:09",
+      "第①圈 .gitignore、git add、git commit"
+     ],
+     [
+      339,
+      "5:39",
+      "第②圈 補一個測試，再弄壞它"
+     ],
+     [
+      368,
+      "6:08",
+      "第②圈 git restore 會丟掉什麼"
+     ],
+     [
+      414,
+      "6:54",
+      "第②圈 git add 以後又改了一行"
+     ],
+     [
+      496,
+      "8:16",
+      "第③圈 請 AI 寫存檔說明"
+     ],
+     [
+      540,
+      "9:00",
+      "第③圈 一點一點對"
+     ],
+     [
+      617,
+      "10:17",
+      "作業"
+     ],
+     [
+      648,
+      "10:48",
+      "技能樹與下一課"
+     ]
+    ],
+    "homework_heading": "作業（大約 60 分鐘；完整步驟在課程資料夾的 lessons/3-1/README.md）",
+    "homework": [
+     "一、第①圈：跑 make_bear.py 做出熊的紀錄，用 git log、git diff 查，答 find.txt 四題；開新專案 my-ledger，寫 .gitignore，存第一個存檔點，帳不放進去。",
+     "二、第②圈：貼上 test_first_add，弄壞程式看測試變紅，用 git restore 退回來；git add 以後再改一行，答 stage.txt 三題。",
+     "三、第③圈：請 AI 照改動寫存檔說明，一句一句對過，用自己的話存檔；答 notes.txt 三題，寫 message.md。",
+     "做完回到課程資料夾打 uv run check.py 3-1。它會讀作業本外面的 my-ledger，只看，不改你的檔，也不連網。"
+    ],
+    "stations": "影片裡有七個思考站：出現「思考站」或「換你做」的時候可以按暫停，想好、做完再回來看答案。",
+    "before": "在課程資料夾打 git pull，再打 uv run check.py start 3-1，作業檔會放進作業本的 lessons/3-1。作業本就是前兩級一直在用的帳本 ledger。",
+    "windows": "指令在 Git Bash 照打（安裝見 0-W），⌘ 換成 Ctrl。",
+    "sources": "git 官方文件（git-add、git-restore、gitignore、git-status）、VS Code 官方文件（Staging and committing changes），2026-12-22 擷取；Copilot 送出什麼，照 VS Code 1.149 的原始碼。指令在練習用的資料夾實際跑過（git 2.54、uv 0.13.8、Python 3.13.18、pytest 9.2.0）。"
    }
   }
  }

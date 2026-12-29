@@ -2,3 +2,6 @@ __pycache__/
 *.py[oc]
 .venv/
 .DS_Store
+# 金鑰與 log 不進課程資料夾（2-7：有人在這裡建了 .env、開了練習站也不會存進去）
+.env
+*.log

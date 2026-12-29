@@ -1,0 +1,128 @@
+{
+ "note": "3-1 的檢查。find／stage／notes 是對答（10 題）；my-ledger 用課程的 look.py 看（只讀 ~/code/my-ledger 或環境變數 MY_LEDGER，不改、不連網），一項一題，比「[對] 名稱」；look_tests.py 把最新存檔點的 .py 拿到暫存資料夾跑 pytest。message.md 自評。沒有新加 grader 欄位。look.py 的介面說明在 production/3-1/handoff_stage1.md，3-2 以後照抄。",
+ "checks": [
+  {
+   "type": "answers",
+   "id": "find_q",
+   "group": "第一圈",
+   "file": "lessons/3-1/find.txt",
+   "key": "answers/find.json"
+  },
+  {
+   "type": "run",
+   "id": "ignore",
+   "group": "第一圈",
+   "file": "lessons/3-1/look.py",
+   "timeout": 30,
+   "desc": "my-ledger 的 .gitignore 擋住帳和月報",
+   "expect_contains": [
+    "[對] 擋住的檔"
+   ],
+   "missing_hint": "look.py 應該在作業本的 lessons/3-1/ 裡。還沒有的話，在課程資料夾打 uv run check.py start 3-1。"
+  },
+  {
+   "type": "run",
+   "id": "private",
+   "group": "第一圈",
+   "file": "lessons/3-1/look.py",
+   "timeout": 30,
+   "desc": "my-ledger 每一個存檔點裡都沒有帳",
+   "expect_contains": [
+    "[對] 帳沒進去"
+   ],
+   "missing_hint": "look.py 應該在作業本的 lessons/3-1/ 裡。還沒有的話，在課程資料夾打 uv run check.py start 3-1。"
+  },
+  {
+   "type": "run",
+   "id": "needed",
+   "group": "第一圈",
+   "file": "lessons/3-1/look.py",
+   "timeout": 30,
+   "desc": "ledger.py、三個測試檔、pyproject.toml、uv.lock、.gitignore 都進存檔點了",
+   "expect_contains": [
+    "[對] 該存的檔"
+   ],
+   "missing_hint": "look.py 應該在作業本的 lessons/3-1/ 裡。還沒有的話，在課程資料夾打 uv run check.py start 3-1。"
+  },
+  {
+   "type": "answers",
+   "id": "stage_q",
+   "group": "第二圈",
+   "file": "lessons/3-1/stage.txt",
+   "key": "answers/stage.json"
+  },
+  {
+   "type": "run",
+   "id": "newtest",
+   "group": "第二圈",
+   "file": "lessons/3-1/look.py",
+   "timeout": 30,
+   "desc": "test_first_add 進存檔點了",
+   "expect_contains": [
+    "[對] 新的測試"
+   ],
+   "missing_hint": "look.py 應該在作業本的 lessons/3-1/ 裡。還沒有的話，在課程資料夾打 uv run check.py start 3-1。"
+  },
+  {
+   "type": "run",
+   "id": "tests",
+   "group": "第二圈",
+   "file": "lessons/3-1/look_tests.py",
+   "timeout": 120,
+   "desc": "拿最新的存檔點跑測試，全部通過",
+   "expect_contains": [
+    "[對] 測試"
+   ],
+   "missing_hint": "look_tests.py 應該在作業本的 lessons/3-1/ 裡。還沒有的話，在課程資料夾打 uv run check.py start 3-1。"
+  },
+  {
+   "type": "answers",
+   "id": "notes_q",
+   "group": "第三圈",
+   "file": "lessons/3-1/notes.txt",
+   "key": "answers/notes.json"
+  },
+  {
+   "type": "filled",
+   "id": "message",
+   "group": "第三圈",
+   "file": "lessons/3-1/message.md",
+   "labels": [
+    "AI 寫的說明：",
+    "一句一句對，每一句在差異的哪裡：",
+    "差異裡找不到的、或它沒講到的：",
+    "我最後寫的說明："
+   ],
+   "count": 1,
+   "item": "",
+   "min_chars": 1,
+   "desc": "message.md：AI 寫的說明、每一句對到哪裡、你最後寫的（自評，內容不改對錯）",
+   "hint": "照第③圈。都對得上，第三格就寫「沒有」。",
+   "missing_hint": "message.md 應該在作業本的 lessons/3-1/ 裡。還沒有的話，在課程資料夾打 uv run check.py start 3-1。"
+  },
+  {
+   "type": "run",
+   "id": "two",
+   "group": "第三圈",
+   "file": "lessons/3-1/look.py",
+   "timeout": 30,
+   "desc": "my-ledger 至少有兩個存檔點",
+   "expect_contains": [
+    "[對] 存檔點"
+   ],
+   "missing_hint": "look.py 應該在作業本的 lessons/3-1/ 裡。還沒有的話，在課程資料夾打 uv run check.py start 3-1。"
+  },
+  {
+   "type": "run",
+   "id": "clean",
+   "group": "第三圈",
+   "file": "lessons/3-1/look.py",
+   "timeout": 30,
+   "desc": "my-ledger 改過的都存進存檔點了",
+   "expect_contains": [
+    "[對] 存好了"
+   ],
+   "missing_hint": "look.py 應該在作業本的 lessons/3-1/ 裡。還沒有的話，在課程資料夾打 uv run check.py start 3-1。"
+  }
+ ]
+}

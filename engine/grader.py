@@ -514,6 +514,12 @@ def show_stdin(stdin: str) -> str:
     return "、".join(parts) if parts else "（什麼都不輸入）"
 
 
+def book_name(lesson_id: str) -> str:
+    """學員寫作業的資料夾叫什麼。3-1 把帳本程式搬成 my-ledger，原本那個就改叫作業本；前兩級的影片都叫帳本，不改。"""
+    level = lesson_id.split("-")[0]
+    return "作業本（ledger）" if level.isdigit() and int(level) >= 3 else "帳本"
+
+
 def spaced(text: str) -> str:
     """數字開頭的前面空一格（「一共 40 分鐘」），中文開頭的不空（「一共不到 1 分鐘」）。"""
     return (" " + text) if text[:1].isdigit() else text
@@ -566,7 +572,7 @@ class Ctx:
         hint = hint or self.lesson.meta.get("missing_hint")
         if hint:
             return f"找不到 {rel}。{hint}"
-        return f"找不到 {rel}。先打：uv run check.py start {self.lesson.id}，把這課的起點檔複製到帳本。"
+        return f"找不到 {rel}。先打：uv run check.py start {self.lesson.id}，把這課的起點檔複製到{book_name(self.lesson.id)}。"
 
 
 class Check:
@@ -695,7 +701,7 @@ class AnswersCheck(Check):
             how = (or_list(sorted(choices)) if q.get("choices") else None) or key.get("how") or (or_list(sorted(choices)) if choices else "你的答案")
             given = answers[i - 1] if i - 1 < len(answers) else ""
             if not given.strip():
-                r.detail = f"還沒作答：打開帳本裡的 {rel}，在第 {i} 題的「答：」後面寫{how}，存檔。"
+                r.detail = f"還沒作答：打開{book_name(self.ctx.lesson.id)}裡的 {rel}，在第 {i} 題的「答：」後面寫{how}，存檔。"
                 continue
             accepted = {norm_answer(a, kind, home) for a in q["accept"]}
             if choices:

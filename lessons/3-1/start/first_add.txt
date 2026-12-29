@@ -1,0 +1,14 @@
+def test_first_add(tmp_path: Path) -> None:
+    shutil.copyfile(HERE / "ledger.py", tmp_path / "ledger.py")
+    for args in (["add", "120", "餐飲"], ["report"]):
+        r = subprocess.run(
+            [sys.executable, str(tmp_path / "ledger.py"), *args],
+            check=False,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            env=dict(os.environ, PYTHONIOENCODING="utf-8"),
+            timeout=30,
+        )
+        assert r.returncode == 0, r.stderr
+    assert "合計 120" in r.stdout

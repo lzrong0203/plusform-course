@@ -297,7 +297,7 @@ def cmd_start(args: list[str], opts: dict) -> int:
     copied, kept = copy_start(lesson, ledger)
     print(f"━━ {lesson.id}  {lesson.title} ━━")
     if copied:
-        print("複製到你的帳本：")
+        print(f"複製到你的{book(lesson)}：")
         for rel in copied:
             print(f"  + {rel}")
     if kept:
@@ -669,6 +669,10 @@ def paper_of(lesson: grader.Lesson) -> str:
     return lesson.meta.get("paper") or "A"
 
 
+def book(lesson: grader.Lesson) -> str:
+    return grader.book_name(lesson.id)
+
+
 def checkpoint_name(lesson: grader.Lesson) -> str:
     """「檢核站 1」：卷 B 的標題是「檢核站 1（卷 B）」，拿掉括號那一段。"""
     return lesson.title.split("（")[0]
@@ -829,13 +833,13 @@ def start_checkpoint(lesson: grader.Lesson, ledger: Path, opts: dict) -> int:
             return 1
         if state.day_of(sub["time"]) >= state.now().date().isoformat():
             print(f"卷 {paper_of(lesson)} 要隔天以後才能考（你在 {mmdd(sub['time'])} 交了卷 A）。")
-            print(f"今天先做矯正包：帳本的 lessons/{base}/矯正包.md。")
+            print(f"今天先做矯正包：{book(lesson)}的 lessons/{base}/矯正包.md。")
             return 1
         if a.get("first_pass"):
             print(f"（你在 {mmdd(a['first_pass'])} 就過了{checkpoint_name(lesson)}，卷 {paper_of(lesson)} 不用考；想多練一次也可以。）")
     copied, kept = copy_start(lesson, ledger)
     if copied:
-        print("複製到你的帳本：")
+        print(f"複製到你的{book(lesson)}：")
         for rel in copied:
             print(f"  + {rel}")
     if kept:
@@ -967,7 +971,7 @@ def cmd_checkpoint(lesson: grader.Lesson, ledger: Path, opts: dict) -> int:
     if ok:
         print(f"✓ 過了！{checkpoint_name(lesson)} 通過。")
         if summary:
-            print(f"錯的那 {len(summary)} 題，矯正包一樣寫好了：帳本的 {rel}")
+            print(f"錯的那 {len(summary)} 題，矯正包一樣寫好了：{book(lesson)}的 {rel}")
         fast = float(lesson.meta.get("fast_minutes", 0))
         if fast and minutes is not None and minutes < fast:
             info["fast_warning_minutes"] = round(minutes, 1)
@@ -976,12 +980,12 @@ def cmd_checkpoint(lesson: grader.Lesson, ledger: Path, opts: dict) -> int:
             print("  如果是你自己做的，很好，這段可以忽略。如果剛剛有用 AI，這次的成績就不準：關掉 AI 自己再做一次。")
             print("  （這只是提醒，不扣分。）")
     elif paper_of(lesson) == "A":
-        print(f"這次沒過。矯正包在帳本的 {rel}：")
+        print(f"這次沒過。矯正包在{book(lesson)}的 {rel}：")
         for ln in summary:
             print(ln)
         print(f"練完，明天以後考卷 B：uv run check.py start {base}B")
     else:
-        print(f"卷 {paper_of(lesson)} 也沒過。矯正包在帳本的 {rel}：")
+        print(f"卷 {paper_of(lesson)} 也沒過。矯正包在{book(lesson)}的 {rel}：")
         for ln in summary:
             print(ln)
         print("照矯正包把那幾段再看一次、練習做完。檢核站不擋你往下上課。")
@@ -1063,11 +1067,11 @@ def gate_progress(base: grader.Lesson, ledger: Path, records: state.Records, now
     later = parts[1:]
     if just_copied:
         names = "第" + "、".join(p["part"].removeprefix("第").removesuffix("部分") for p in later) + "部分"   # 第二、三部分
-        line = f"{names}的檔案放進帳本了：{'、'.join(just_copied)}"
+        line = f"{names}的檔案放進{book(base)}了：{'、'.join(just_copied)}"
         if sum(2 if unicodedata.east_asian_width(ch) in ("W", "F") else 1 for ch in line) <= 70:
             print(line)
         else:   # 1-27 起（檔名多、70 欄寫不下的才會走到）：檔名換到下一行
-            print(f"{names}的檔案放進帳本了：")
+            print(f"{names}的檔案放進{book(base)}了：")
             print("  " + "、".join(just_copied))
         print(f"做完再打一次 uv run check.py {base.id}，檢查{names}和升級。")
         records.save_progress(prog)
@@ -1230,7 +1234,7 @@ def cmd_exam_gate(lesson: grader.Lesson, ledger: Path, opts: dict) -> int:
         if ok:
             print(f"✓ 過了！{exam_part}通過。")
             if summary:
-                print(f"錯的那 {len(summary)} 題，矯正包一樣寫好了：帳本的 {rel}")
+                print(f"錯的那 {len(summary)} 題，矯正包一樣寫好了：{book(lesson)}的 {rel}")
             fast = float(exam.meta.get("fast_minutes", 0))
             if fast and minutes is not None and minutes < fast:
                 info["fast_warning_minutes"] = round(minutes, 1)
@@ -1239,11 +1243,11 @@ def cmd_exam_gate(lesson: grader.Lesson, ledger: Path, opts: dict) -> int:
                 print("  如果是你自己做的，很好，這段可以忽略。如果剛剛有用 AI，這次的成績就不準：關掉 AI 自己再做一次。")
                 print("  （這只是提醒，不扣分。）")
         elif paper_of(lesson) == "A":
-            print(f"這次沒過。矯正包在帳本的 {rel}：")
+            print(f"這次沒過。矯正包在{book(lesson)}的 {rel}：")
             print_remedial(exam, summary)
             print(f"練完，明天以後考卷 B：uv run check.py start {base.id}B")
         else:
-            print(f"卷 {paper_of(lesson)} 也沒過。矯正包在帳本的 {rel}：")
+            print(f"卷 {paper_of(lesson)} 也沒過。矯正包在{book(lesson)}的 {rel}：")
             print_remedial(exam, summary)
             print("照矯正包把那幾段再看一次、練習做完。關卡不擋你往下上課。")
         if predicted is not None and abs(calibration_line(predicted, passed, outcome.total)[1]) >= BIG_GAP:
